@@ -20,6 +20,9 @@ const AGENTE = 'Mozilla/5.0 (compatible; cade-o-busao)'
 const RAIZ_DADOS = resolve(import.meta.dirname, '..')
 const CACHE = join(RAIZ_DADOS, '.cache', 'mobilibus')
 const SAIDA = resolve(RAIZ_DADOS, '../extensao/public/dados/rmbh.json')
+const BH = resolve(RAIZ_DADOS, '../extensao/public/dados/bh.json')
+/** Ponto metropolitano a até isto de um ponto de BH é o mesmo ponto físico (lados opostos da rua ficam a 15 m ou mais). */
+export const MESMO_PONTO_M = 10
 
 /** Uma linha da lista da página: `<option value="hf7q">3948 - Água Limpa / Belo Horizonte`. */
 export interface RotaListada {
@@ -101,6 +104,49 @@ export function montarPadrao(
   }
 }
 
+/** Célula de ~100 m da grade de busca dos pontos de BH. */
+const celula = (lat: number, lon: number) => `${Math.floor(lat / 0.001)}:${Math.floor(lon / 0.001)}`
+
+/** Distância aproximada em metros (suficiente para alguns metros). */
+const metros = (a: Ponto, b: Ponto) =>
+  Math.hypot((b.lon - a.lon) * 111_320 * Math.cos((a.lat * Math.PI) / 180), (b.lat - a.lat) * 110_574)
+
+/**
+ * Troca o código do ponto metropolitano pelo do ponto de BH a até `MESMO_PONTO_M`: os dois sistemas
+ * cadastram a mesma parada com códigos diferentes, e sem isso a busca mostraria o ponto duas vezes, cada
+ * um com só parte das linhas. Devolve os pontos que sobram (sem par em BH) e quantos foram unificados.
+ */
+export function unificarPontos(
+  pontos: Ponto[],
+  padroes: Padrao[],
+  deBH: readonly Ponto[],
+): { pontos: Ponto[]; unificados: number } {
+  const grade = new Map<string, Ponto[]>()
+  for (const p of deBH) {
+    const c = celula(p.lat, p.lon)
+    grade.set(c, [...(grade.get(c) ?? []), p])
+  }
+  const troca = new Map<string, string>()
+  for (const p of pontos) {
+    const i = Math.floor(p.lat / 0.001)
+    const j = Math.floor(p.lon / 0.001)
+    let melhor: Ponto | null = null
+    let menor = MESMO_PONTO_M
+    for (let di = -1; di <= 1; di++)
+      for (let dj = -1; dj <= 1; dj++)
+        for (const b of grade.get(`${i + di}:${j + dj}`) ?? []) {
+          const d = metros(p, b)
+          if (d <= menor) {
+            menor = d
+            melhor = b
+          }
+        }
+    if (melhor) troca.set(p.id, melhor.id)
+  }
+  for (const pd of padroes) pd.pontos = pd.pontos.map((id) => troca.get(id) ?? id)
+  return { pontos: pontos.filter((p) => !troca.has(p.id)), unificados: troca.size }
+}
+
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const mediana = (v: number[]) => v.toSorted((a, b) => a - b)[Math.floor(v.length / 2)] ?? 0
 
@@ -170,10 +216,13 @@ async function main() {
     }
   }
 
+  const deBH = (JSON.parse(readFileSync(BH, 'utf8')) as DadosBH).pontos
+  const { pontos: proprios, unificados } = unificarPontos([...pontos.values()], padroes, deBH)
+  console.log(`pontos unificados com os de BH (até ${MESMO_PONTO_M} m): ${unificados}`)
   const dados: DadosBH = {
     versao: `mobilibus-${new Date().toISOString().slice(0, 10)}`,
     geradoEm: new Date().toISOString(),
-    pontos: [...pontos.values()],
+    pontos: proprios,
     linhas: [...linhas.values()],
     padroes,
   }

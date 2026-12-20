@@ -7,7 +7,7 @@ import { juntarDados } from './dados'
 import { montarTracado, projetar } from './rota'
 import { lerVeiculos } from './feed-mobilibus'
 import { passoDoCiclo } from './passo'
-import { lerListaDeRotas, montarPadrao, type SentidoMobilibus } from '../../dados/src/rmbh'
+import { lerListaDeRotas, montarPadrao, unificarPontos, type SentidoMobilibus } from '../../dados/src/rmbh'
 
 const sentidos = JSON.parse(
   readFileSync(new URL('../../dados/fixtures/mobilibus-3948.json', import.meta.url), 'utf8'),
@@ -126,5 +126,18 @@ describe('projetar com rumo', () => {
     expect(primeira).toBeCloseTo(556, -1)
     expect(projetar(tracado, meio, 0, 60, 0)!.metros).toBeCloseTo(primeira, 0)
     expect(projetar(tracado, meio, 0, 60, 180)!.metros).toBeCloseTo(primeira + 1112, -1)
+  })
+})
+
+describe('unificarPontos', () => {
+  it('ponto metropolitano a até 10 m de um de BH passa a usar o código de BH; o do outro lado da rua não', () => {
+    const deBH = [{ id: 'bh1', nome: 'Avenida X 100', lat: -19.9, lon: -43.9 }]
+    const mesmo = { id: 'm1', nome: 'Av. X, 100', lat: -19.90005, lon: -43.9 } // ~5,5 m
+    const outroLado = { id: 'm2', nome: 'Av. X, 101', lat: -19.9002, lon: -43.9 } // ~22 m
+    const padroes = [{ ...ida!.padrao, pontos: ['m1', 'm2'] }]
+    const r = unificarPontos([mesmo, outroLado], padroes, deBH)
+    expect(r.unificados).toBe(1)
+    expect(r.pontos.map((p) => p.id)).toEqual(['m2'])
+    expect(padroes[0]!.pontos).toEqual(['bh1', 'm2'])
   })
 })

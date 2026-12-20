@@ -96,6 +96,19 @@ O que a tabela mostra:
 - **Comparação com BH:** em BH o D30 dá 1,47 min em 5–15 min. Nas metropolitanas, a previsão é cerca de 2× menos precisa nesse horizonte.
 - **Ponta a ponta** (`privado/ponta-a-ponta.ts`): com os dados gravados, escolher um ponto, a linha e rodar o ciclo da extensão (`passoDoCiclo`) dá a sequência de chegadas esperada nas linhas 3832 e 3160.
 
+**Pontos unificados com os de BH:**
+
+- A PBH e o sistema metropolitano cadastram a mesma parada com códigos diferentes: 1.558 pontos metropolitanos ficam a até 10 m de um ponto de BH (Rua Ivan Ferreira Alves, 250, por exemplo, está nas duas bases a 1 m).
+- Sem tratar isso, a busca mostraria o ponto duas vezes, um com as linhas de BH e outro com as metropolitanas.
+- O gerador (`unificarPontos`) troca o código pelo de BH quando a distância é de até 10 m. Pontos em lados opostos da rua ficam a 15 m ou mais. Restam 15.452 pontos próprios.
+- **Simulação da tela** (`privado/tela.ts`): "Afonso Pena 1162" lista 29 linhas (6 de BH e 23 metropolitanas, como as de Nova Lima 3830–3837); "Amazonas 3155" lista 41; os pontos da Av. João César de Oliveira, em Contagem, listam de 39 a 45 metropolitanas.
+
+**Comparação com a Mobilibus** (`privado/comparar.ts`, 16 pontos em 8 linhas, 10 ciclos de 40 s):
+
+- A Mobilibus não publicou previsão "online" em nenhum desses pontos, só o horário programado, então não há segunda opinião ao vivo.
+- A extensão listou o próximo ônibus em todos os 16 pontos, com contagem regressiva coerente (21 → 15 min e 15 → 10 min em 6 min).
+- Algumas linhas andaram mais rápido que o programado (24 → 12 min), o mesmo viés de domingo à noite visto acima.
+
 ## Limites e o que falta
 
 - **Ônibus sem rumo:** se a leitura vier sem `dir`, a primeira leitura numa linha de ida e volta pela mesma avenida ainda pode cair no trecho errado. A leitura seguinte corrige.
