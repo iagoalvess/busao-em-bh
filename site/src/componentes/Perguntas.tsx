@@ -9,7 +9,7 @@ const PERGUNTAS: { pergunta: string; resposta: ReactNode }[] = [
   {
     pergunta: 'Funciona fora de BH?',
     resposta:
-      'Não. Só as linhas municipais de Belo Horizonte, que são as que estão no feed da Prefeitura. As linhas metropolitanas não estão nesse feed, então ficam de fora.',
+      'Funciona nas linhas municipais de Belo Horizonte e nas linhas metropolitanas do DER-MG (as que ligam BH a Contagem, Betim, Nova Lima, Neves e às outras cidades da Grande BH). As linhas municipais das outras cidades ainda não entram.',
   },
   {
     pergunta: 'De onde vêm os dados?',
@@ -24,16 +24,16 @@ const PERGUNTAS: { pergunta: string; resposta: ReactNode }[] = [
         >
           portal de dados abertos da PBH
         </a>
-        , com licença CC-BY: a posição dos ônibus e a tabela de pontos e linhas. O tempo que aparece no ícone
-        é uma estimativa feita com a distância até o ponto e a velocidade do ônibus. Trânsito e semáforo podem
-        mudar a conta.
+        , com licença CC-BY: a posição dos ônibus e a tabela de pontos e linhas. Nas linhas metropolitanas, da
+        página pública de horários da Mobilibus. O tempo que aparece no ícone é uma estimativa feita com a
+        distância até o ponto e a velocidade do ônibus. Trânsito e semáforo podem mudar a conta.
       </>
     ),
   },
   {
     pergunta: 'Coleta meus dados?',
     resposta:
-      'Não. Não existe servidor nosso no meio: a extensão consulta a PBH direto e guarda seu ponto, sua linha e seus horários só no seu navegador.',
+      'Não. Não existe servidor nosso no meio: a extensão consulta a fonte dos dados direto e guarda seu ponto, sua linha e seus horários só no seu navegador.',
   },
   {
     pergunta: 'Dá para instalar sem a loja?',

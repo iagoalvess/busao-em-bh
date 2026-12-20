@@ -155,13 +155,14 @@
       >
 
       <h1>Privacidade</h1>
-      <p class="data">Atualizada em 1º de dezembro de 2026.</p>
+      <p class="data">Atualizada em 20 de dezembro de 2026.</p>
 
       <section class="cartao resumo">
         <p>
           <strong>Em uma frase:</strong> a extensão não coleta nenhum dado seu. O que você configura fica só
-          no seu navegador, e a única coisa que ela busca na internet é o feed público dos ônibus da
-          Prefeitura de Belo Horizonte.
+          no seu navegador, e a única coisa que ela busca na internet é a posição dos ônibus: no feed público
+          da Prefeitura de Belo Horizonte ou, nas linhas metropolitanas, na página pública de horários da
+          Mobilibus.
         </p>
       </section>
 
@@ -192,8 +193,15 @@
           endereço IP da conexão.
         </p>
         <p>
-          Os dados de pontos e linhas já vêm dentro da extensão. Os dados são da Prefeitura de Belo Horizonte
-          / SUMOB, em dados abertos com licença CC-BY.
+          Nas <strong>linhas metropolitanas</strong> (DER-MG), a leitura vai para a página pública de horários
+          da Mobilibus (<code>editor.mobilibus.com</code>), com a mesma frequência e só enquanto acompanha.
+          Essa leitura é feita por linha, então leva o código da linha escolhida (não leva o ponto nem dado
+          seu). O servidor da Mobilibus também recebe o endereço IP da conexão.
+        </p>
+        <p>
+          Os dados de pontos e linhas já vêm dentro da extensão. Os de Belo Horizonte são da Prefeitura de
+          Belo Horizonte / SUMOB, em dados abertos com licença CC-BY; os das linhas metropolitanas vêm da
+          página pública de horários da Mobilibus, que opera os dados do sistema metropolitano.
         </p>
       </section>
 
@@ -208,7 +216,7 @@
         <p>
           As permissões pedidas são só <code>storage</code> (guardar a configuração),
           <code>alarms</code> (consultar a cada 30 segundos) e acesso a
-          <code>https://temporeal.pbh.gov.br/*</code>.
+          <code>https://temporeal.pbh.gov.br/*</code> e <code>https://editor.mobilibus.com/*</code>.
         </p>
       </section>
 

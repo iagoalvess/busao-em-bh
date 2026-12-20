@@ -8,11 +8,12 @@ const MOTIVOS = [
   {
     titulo: 'Dados abertos da PBH, ao vivo',
     texto:
-      'A posição dos ônibus vem direto do feed público da Prefeitura, atualizado a cada meio minuto enquanto você acompanha.',
+      'A posição dos ônibus vem direto do feed público da Prefeitura (e, nas linhas metropolitanas, da página pública da Mobilibus), a cada meio minuto enquanto você acompanha.',
   },
   {
     titulo: 'Sem servidor, sem cadastro, sem coleta',
-    texto: 'A extensão fala direto com a PBH. Seu ponto e sua linha ficam salvos só no seu navegador.',
+    texto:
+      'A extensão fala direto com a fonte dos dados. Seu ponto e sua linha ficam salvos só no seu navegador.',
   },
   {
     titulo: 'Feito em BH',

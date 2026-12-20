@@ -26,7 +26,7 @@ const PASSOS: { titulo: string; texto: ReactNode }[] = [
   {
     titulo: 'Confirme em "Adicionar extensão"',
     texto:
-      'O Chrome mostra o que a extensão pode fazer: guardar suas preferências e ler a posição dos ônibus da PBH.',
+      'O Chrome mostra o que a extensão pode fazer: guardar suas preferências e ler a posição dos ônibus (PBH e Mobilibus).',
   },
   {
     titulo: 'Fixe o ícone na barra',
