@@ -31,13 +31,16 @@ export function passoDoCiclo(
     return { descartado: false, estado, situacao: classificarSituacao(feed, []), alvoSemSinal: false }
   }
   // Caso 2.4: resposta pela metade. É como se o ciclo não existisse.
-  if (respostaParcial(feed.totalLinhas, estado.totais)) {
+  if (feed.totalLinhas !== null && respostaParcial(feed.totalLinhas, estado.totais)) {
     return { descartado: true, estado, situacao: null, alvoSemSinal: false }
   }
 
   const memoria = atualizarMemoria(estado.memoria, alvos, feed.leituras, agora)
   const chegadas = estimarChegadasDoGrupo(alvos, feed.leituras, memoria, agora)
-  const totais = [...estado.totais, feed.totalLinhas].slice(-PARAMETROS_ETA.respostasNaMediana)
+  const totais =
+    feed.totalLinhas === null
+      ? estado.totais
+      : [...estado.totais, feed.totalLinhas].slice(-PARAMETROS_ETA.respostasNaMediana)
 
   let manual = estado.manual
   let alvoSemSinal = false

@@ -142,10 +142,14 @@ export function atualizarMemoria(
       ignorado,
     }
 
+    // Avanço impossível (mais rápido que `velocidadeMaximaMs`) não é trajeto: é a projeção trocando de
+    // trecho (linhas metropolitanas, docs/rmbh.md). Não vira tempo de trecho nem "passou" pelo GPS.
     const continua =
       anterior !== undefined &&
       !viagemNova &&
-      leitura.instante - anterior.instante <= P.intervaloMaxCruzamentoMs
+      leitura.instante - anterior.instante <= P.intervaloMaxCruzamentoMs &&
+      leitura.distancia - anterior.dt <=
+        (P.velocidadeMaximaMs * (leitura.instante - anterior.instante)) / 1000
     if (alvo && !ignorado) {
       if (continua && leitura.distancia > anterior.dt) {
         registrarCruzamentos(nova, alvo.padrao, anterior, leitura, veiculo)

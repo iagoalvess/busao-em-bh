@@ -19,6 +19,12 @@ export function lerHorarioFeed(hr: string): number | null {
   return Date.UTC(ano, mes - 1, dia, hora, minuto, segundo) - FUSO_BRASILIA_MS
 }
 
+/**
+ * O `pt` da Mobilibus é o relógio de Brasília escrito como se fosse UTC (às 19:33 de Brasília vem
+ * 19:33Z, 3 h "no passado"; conferido em 20/12/2026). Devolve o epoch de verdade.
+ */
+export const epochDaHoraDeBrasilia = (pt: number): number => pt - FUSO_BRASILIA_MS
+
 /** Minutos desde 00:00 em Brasília (0–1439). */
 export function minutosDoDia(agora: number): number {
   const local = Math.floor((agora + FUSO_BRASILIA_MS) / MINUTO_MS)

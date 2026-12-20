@@ -11,6 +11,7 @@ import {
 } from './armazenamento'
 import { alvosDoRecorte, carregarDados, garantirRecorte } from './dados'
 import { buscarFeed } from './feed'
+import { buscarFeedMobilibus } from './feed-mobilibus'
 import { passoDoCiclo } from './passo'
 import { VERSAO_DADOS } from './versao-dados'
 import {
@@ -94,12 +95,19 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
 
   // Lê os dois sentidos dos NL do grupo: a troca de SV sem zerar o DT (2.3) só aparece assim.
   const nl = [...new Set(alvos.flatMap((a) => a.filtro.nl))]
-  const feed = await buscarFeed({ nl, sv: [1, 2] }, agora)
   const [memoria, totais, manual] = await Promise.all([
     memoriaEta.getValue(),
     totaisFeed.getValue(),
     estadoManual.getValue(),
   ])
+  // Linha da Região Metropolitana: tempo real da Mobilibus, por linha, com o DT pela projeção no traçado.
+  const feed = alvos[0]?.padrao.mobilibus
+    ? await buscarFeedMobilibus(
+        alvos.map((a) => a.padrao),
+        memoria,
+        agora,
+      )
+    : await buscarFeed({ nl, sv: [1, 2] }, agora)
   const passo = passoDoCiclo({ memoria, totais, manual }, alvos, feed, agora)
   // Resposta parcial: nada muda (nem badge, nem memória).
   if (passo.descartado || !passo.situacao) return ultimaConsulta.getValue()

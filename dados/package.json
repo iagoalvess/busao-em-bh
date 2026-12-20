@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "gerar": "node src/gerar.ts",
+    "rmbh": "node src/rmbh.ts",
     "typecheck": "tsc --noEmit"
   }
 }

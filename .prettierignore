@@ -5,6 +5,7 @@ package-lock.json
 dist
 coverage
 extensao/public/dados
+dados/.cache
 
 # Fora do escopo do código: cuidados à mão
 marca

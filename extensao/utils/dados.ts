@@ -8,15 +8,40 @@ export type ResultadoDados = { ok: true; dados: DadosBH } | { ok: false; detalhe
 
 let emCache: Promise<ResultadoDados> | null = null
 
-/** Carrega `public/dados/bh.json` uma vez por contexto (popup ou service worker). */
+/** Junta as linhas da Região Metropolitana (rmbh.json) às de BH. Ponto com o mesmo id fica uma vez só. */
+export function juntarDados(bh: DadosBH, rmbh: DadosBH | null): DadosBH {
+  if (!rmbh) return bh
+  const ids = new Set(bh.pontos.map((p) => p.id))
+  // 23 linhas do projeto metropolitano têm o número de uma linha de BH (ex.: 101 de Neves e 101 de BH):
+  // ganham " RM" para não se misturarem na escolha da linha nem no filtro do sentido.
+  const deBH = new Set(bh.linhas.map((l) => l.numero))
+  const numero = (n: string) => (deBH.has(n) ? `${n} RM` : n)
+  return {
+    ...bh,
+    pontos: [...bh.pontos, ...rmbh.pontos.filter((p) => !ids.has(p.id))],
+    linhas: [...bh.linhas, ...rmbh.linhas.map((l) => ({ ...l, numero: numero(l.numero) }))],
+    padroes: [
+      ...bh.padroes,
+      ...rmbh.padroes.map((p) => ({ ...p, linha: numero(p.linha), sublinha: numero(p.sublinha) })),
+    ],
+  }
+}
+
+/** Carrega `public/dados/bh.json` e `rmbh.json` uma vez por contexto (popup ou service worker). */
 export function carregarDados(): Promise<ResultadoDados> {
   emCache ??= (async (): Promise<ResultadoDados> => {
     try {
-      // getURL é tipado pelos arquivos de public/; o bh.json é gerado à parte.
-      const endereco = (browser.runtime.getURL as (caminho: string) => string)('/dados/bh.json')
-      const resposta = await fetch(endereco)
+      // getURL é tipado pelos arquivos de public/; os JSON são gerados à parte.
+      const url = browser.runtime.getURL as (caminho: string) => string
+      // Sem rmbh.json (build sem as linhas metropolitanas), segue só com BH: arquivo ausente dentro da
+      // extensão faz o fetch rejeitar, não responder 404.
+      const [resposta, respostaRmbh] = await Promise.all([
+        fetch(url('/dados/bh.json')),
+        fetch(url('/dados/rmbh.json')).catch(() => null),
+      ])
       if (!resposta.ok) return { ok: false, detalhe: `bh.json: HTTP ${resposta.status}` }
-      return { ok: true, dados: (await resposta.json()) as DadosBH }
+      const rmbh = respostaRmbh?.ok ? ((await respostaRmbh.json()) as DadosBH) : null
+      return { ok: true, dados: juntarDados((await resposta.json()) as DadosBH, rmbh) }
     } catch (erro) {
       return { ok: false, detalhe: erro instanceof Error ? erro.message : String(erro) }
     }
@@ -76,9 +101,17 @@ export function indicesDoPonto(padrao: Padrao, pontoId: string): number[] {
   return indices
 }
 
+/** Metros do padrão inteiro. */
+const extensao = (p: Padrao) => p.dist.at(-1) ?? 0
+
 /**
  * Linhas que passam no ponto, juntando os padrões de mesma linha e sentido num item só.
  * O ponto final de um padrão não conta (o ônibus termina ali).
+ *
+ * Linha metropolitana (Mobilibus): todos os padrões da linha que passam no ponto viram um item só,
+ * sem olhar o sentido. Lá muitos ônibus informam a viagem de ida e volta inteira, que tem outro
+ * sentido que a de ida; como o ponto é de um lado da rua, quem passa nele vai para o mesmo lado.
+ * O destino mostrado é o do padrão mais curto (a viagem só de ida, quando existe).
  */
 export function linhasDoPonto(dados: DadosBH, pontoId: string): OpcaoDeLinha[] {
   const linhas = new Map<string, Linha>(dados.linhas.map((l) => [l.numero, l]))
@@ -87,10 +120,13 @@ export function linhasDoPonto(dados: DadosBH, pontoId: string): OpcaoDeLinha[] {
     .filter((p) => indicesDoPonto(p, pontoId).length > 0)
     .toSorted((a, b) => a.id.localeCompare(b.id))
   for (const padrao of padroes) {
-    const chave = `${padrao.linha}:${padrao.sentido}`
+    const chave = `${padrao.linha}:${padrao.mobilibus ? 'm' : padrao.sentido}`
     const grupo = grupos.get(chave)
-    if (grupo) grupo.padroes.push(padrao)
-    else {
+    if (grupo) {
+      grupo.padroes.push(padrao)
+      if (padrao.mobilibus && extensao(padrao) < Math.min(...grupo.padroes.slice(0, -1).map(extensao)))
+        grupo.destino = padrao.destino
+    } else {
       grupos.set(chave, {
         chave,
         numero: padrao.linha,

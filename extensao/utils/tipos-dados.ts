@@ -51,6 +51,21 @@ export interface Padrao {
   dist: number[]
   /** tempos programados (stop_times) por faixa horária, para estimar velocidade sem histórico */
   perfis: PerfilHorario[]
+  /**
+   * Só nas linhas da região metropolitana (rmbh.json, página pública da Mobilibus). O tempo real delas
+   * vem por linha, com latitude e longitude e o `tid` da viagem (que fica em `nl`); o DT é a
+   * projeção no `tracado` (utils/rota.ts) e o SV sai do `sentido`.
+   */
+  mobilibus?: FonteMobilibus
+}
+
+export interface FonteMobilibus {
+  /** chave do projeto na Mobilibus, ex.: "1sb79" (metropolitano) */
+  projeto: string
+  /** código da linha no projeto, ex.: "hf7q" */
+  rota: string
+  /** polyline codificada (precisão 5) do traçado deste sentido */
+  tracado: string
 }
 
 export interface PerfilHorario {

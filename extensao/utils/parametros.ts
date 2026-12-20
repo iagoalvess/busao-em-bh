@@ -20,6 +20,8 @@ export const PARAMETROS_ETA = {
   amostrasPorTrecho: 3,
   /** Cruzamento só é interpolado entre leituras com até este intervalo. */
   intervaloMaxCruzamentoMs: 180_000,
+  /** Avanço de DT acima disto entre duas leituras não é trajeto (salto da projeção): não registra trechos. */
+  velocidadeMaximaMs: 100 / 3.6,
   /** Sem perfil nem histórico: 15 km/h. */
   velocidadeReservaMs: 15 / 3.6,
   /** Resposta do feed com menos que esta fração da mediana recente é parcial e descartada. */

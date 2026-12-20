@@ -2,13 +2,10 @@ import { readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'wxt'
 
-/**
- * Identidade do bh.json empacotado ("feed_version|geradoEm"), para o service worker saber se o
- * recorte salvo ainda vale sem abrir o arquivo inteiro (utils/versao-dados.ts).
- */
-function versaoDosDados(): string {
+/** "versao|geradoEm" de um JSON de public/dados/. */
+function versaoDoArquivo(arquivo: string): string {
   try {
-    const caminho = new URL('./public/dados/bh.json', import.meta.url)
+    const caminho = new URL(`./public/dados/${arquivo}`, import.meta.url)
     const { versao, geradoEm } = JSON.parse(readFileSync(caminho, 'utf8')) as {
       versao: string
       geradoEm: string
@@ -17,6 +14,14 @@ function versaoDosDados(): string {
   } catch {
     return 'desconhecida'
   }
+}
+
+/**
+ * Identidade dos dados empacotados, para o service worker saber se o recorte salvo ainda vale sem
+ * abrir os arquivos inteiros (utils/versao-dados.ts). O rmbh.json (linhas metropolitanas) entra junto.
+ */
+function versaoDosDados(): string {
+  return `${versaoDoArquivo('bh.json')}|${versaoDoArquivo('rmbh.json')}`
 }
 
 // Referência: https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
@@ -28,9 +33,10 @@ export default defineConfig({
   }),
   manifest: {
     name: 'Uai, cadê o busão?',
-    description: 'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH.',
+    description:
+      'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH e região metropolitana.',
     permissions: ['storage', 'alarms'],
-    host_permissions: ['https://temporeal.pbh.gov.br/*'],
+    host_permissions: ['https://temporeal.pbh.gov.br/*', 'https://editor.mobilibus.com/*'],
     // Ícones em public/icon/ (fontes em marca/icones/). O de 24 px é só da barra, para telas em 150%.
     action: {
       default_icon: { 16: 'icon/16.png', 24: 'icon/24.png', 32: 'icon/32.png' },

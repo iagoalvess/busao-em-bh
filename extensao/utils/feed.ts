@@ -42,8 +42,8 @@ export interface FeedLido {
   daLinha: number
   /** do sentido pedido, mas com HR velho ou no futuro */
   semSinal: number
-  /** todas as linhas de ônibus do CSV, antes do filtro (para detectar resposta parcial) */
-  totalLinhas: number
+  /** todas as linhas de ônibus do CSV, antes do filtro (para detectar resposta parcial); null = fonte sem esse controle (Mobilibus) */
+  totalLinhas: number | null
 }
 
 export interface FalhaFeed {
