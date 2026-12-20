@@ -109,6 +109,18 @@ O que a tabela mostra:
 - A extensão listou o próximo ônibus em todos os 16 pontos, com contagem regressiva coerente (21 → 15 min e 15 → 10 min em 6 min).
 - Algumas linhas andaram mais rápido que o programado (24 → 12 min), o mesmo viés de domingo à noite visto acima.
 
+## Pendente: validar num dia útil, no pico
+
+A validação de 20/12/2026 foi só de domingo à noite. Falta repetir num dia útil, de manhã (7h–9h) e no pico da tarde (17h–19h), como nas rodadas 1 e 2 de BH (`algoritmo-eta.md`). O que conferir:
+
+1. **Comando:** `npx jiti privado/validar-rmbh.ts coletar 60` em cada faixa, depois `analisar`.
+   - Conferir o erro em 0–5 e 5–15 min e o viés: no pico ele deve inverter, com o ônibus mais lento que o programado.
+2. **Linhas de muito movimento:** se o D30 passa a valer (mais de um ônibus por trecho em 30 min), por exemplo MOVE Metropolitano 5xxx e as de Contagem e Neves para BH.
+3. **Viés no pico:** se o perfil único da Mobilibus pede folga no pico, como a de BH.
+4. **"Ritmo do próprio ônibus"** (corrigir o programado pelo andamento dos últimos 10 min): entra ou não.
+5. **Primeira leitura com rumo** (`privado/primeira-leitura.ts`) e recuos com mais ônibus rodando.
+6. **Tela:** instalar a versão da loja, escolher um ponto metropolitano (ex.: Av. Afonso Pena, 1162) e conferir o número no ícone contra o ônibus chegando.
+
 ## Limites e o que falta
 
 - **Ônibus sem rumo:** se a leitura vier sem `dir`, a primeira leitura numa linha de ida e volta pela mesma avenida ainda pode cair no trecho errado. A leitura seguinte corrige.
