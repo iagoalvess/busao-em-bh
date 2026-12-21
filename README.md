@@ -1,6 +1,6 @@
 # Uai, cadê o busão?
 
-Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem servidor, cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
+Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem servidor, cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
 Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
 
@@ -42,7 +42,7 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 extensao/   a extensão (WXT, React, TypeScript, Tailwind, Manifest V3)
   entrypoints/   service worker (background.ts) e popup
   utils/         leitura do feed, conta do tempo, regras do ícone e do popup e armazenamento
-  public/        ícones, poses do mascote, fonte e dados/bh.json
+  public/        ícones, poses do mascote, fonte, dados/bh.json e dados/rmbh.json
 dados/      scripts que transformam o GTFS da PBH (bh.json) e as linhas metropolitanas da Mobilibus (rmbh.json) nos JSON da extensão
 site/       página de apresentação (Vite, React, Tailwind), no Cloudflare Pages
 marca/      identidade visual: manual, tokens, mascote, ícones, logos e criativos
@@ -79,4 +79,4 @@ Para testar a build no navegador: `chrome://extensions` → Modo do desenvolvedo
 
 ## Aviso
 
-Este não é um aplicativo oficial da Prefeitura de Belo Horizonte, da SUMOB ou da BHTrans, e não tem vínculo com elas. Ele só usa os dados abertos que a Prefeitura publica.
+Este não é um aplicativo oficial da Prefeitura de Belo Horizonte, da SUMOB, da BHTrans, do DER-MG ou da Mobilibus, e não tem vínculo com eles. Ele só usa os dados abertos que a Prefeitura publica e a página pública de horários da Mobilibus.

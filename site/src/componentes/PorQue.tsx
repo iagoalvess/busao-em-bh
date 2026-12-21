@@ -6,7 +6,7 @@ const MOTIVOS = [
     texto: 'Sem mapa, sem notícia, sem tela de propaganda. Um número no ícone e a hora de sair no popup.',
   },
   {
-    titulo: 'Dados abertos da PBH, ao vivo',
+    titulo: 'Dados públicos, ao vivo',
     texto:
       'A posição dos ônibus vem direto do feed público da Prefeitura (e, nas linhas metropolitanas, da página pública da Mobilibus), a cada meio minuto enquanto você acompanha.',
   },

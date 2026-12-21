@@ -25,7 +25,7 @@ export function Hero() {
         <div>
           <p className="border-linha bg-cartao text-suave mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold">
             <span aria-hidden="true" className="bg-acao h-2.5 w-4 rounded-full" />
-            Grátis · sem cadastro · só para BH
+            Grátis · sem cadastro · BH e Grande BH
           </p>
           <h1 id="titulo-hero" className="text-[3.25rem] leading-[0.95] sm:text-7xl lg:text-[5.5rem]">
             Uai, cadê o <span className="sublinhado">busão</span>?

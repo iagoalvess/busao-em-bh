@@ -38,8 +38,8 @@ export function Rodape() {
             Uai, cadê o busão?
           </p>
           <p className="mt-3 max-w-sm">
-            Projeto independente. Não é um app oficial da Prefeitura de Belo Horizonte, da SUMOB nem das
-            empresas de ônibus.
+            Projeto independente. Não é um app oficial da Prefeitura de Belo Horizonte, da SUMOB, do DER-MG
+            nem das empresas de ônibus.
           </p>
         </div>
         <div>
@@ -54,7 +54,8 @@ export function Rodape() {
             >
               Prefeitura de Belo Horizonte, SUMOB
             </a>
-            , em dados abertos com licença CC-BY. O tempo mostrado é uma estimativa.
+            , em dados abertos com licença CC-BY. Linhas metropolitanas: página pública de horários da
+            Mobilibus. O tempo mostrado é uma estimativa.
           </p>
         </div>
         <div>
