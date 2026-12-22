@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'wxt'
 
 /** "versao|geradoEm" de um JSON de public/dados/. */
@@ -28,7 +27,6 @@ function versaoDosDados(): string {
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
-    plugins: [tailwindcss()],
     define: { VERSAO_DADOS_EMPACOTADOS: JSON.stringify(versaoDosDados()) },
   }),
   manifest: {

@@ -70,15 +70,17 @@ export function buscarPontos(pontos: readonly Ponto[], termo: string, limite = L
     .split(/[\s,]+/)
     .filter(Boolean)
   if (trechos.length === 0 || trechos.join('').length < 2) return []
-  const achados: Ponto[] = []
+  // Primeiro quem começa pelo que foi digitado: "amazonas 15" traz o 1518 antes do 5154.
+  const comeco: Ponto[] = []
+  const meio: Ponto[] = []
   for (const ponto of pontos) {
     const nome = normalizar(ponto.nome)
-    if (trechos.every((t) => nome.includes(t) || ponto.id === t)) {
-      achados.push(ponto)
-      if (achados.length >= limite) break
-    }
+    if (!trechos.every((t) => nome.includes(t) || ponto.id === t)) continue
+    const noComeco = trechos.every((t) => ` ${nome}`.includes(` ${t}`) || ponto.id === t)
+    ;(noComeco ? comeco : meio).push(ponto)
+    if (comeco.length >= limite) break
   }
-  return achados
+  return [...comeco, ...meio].slice(0, limite)
 }
 
 /** Uma linha num sentido, com todas as sublinhas (padrões) que passam no ponto. */

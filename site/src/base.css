@@ -1,0 +1,490 @@
+/* Igual ao começo do CSS do Morar onde, uai? e do Vida em BH: é o que deixa os projetos com a mesma cara.
+   Mudou lá, mude aqui. O que é só do Busão fica em estilo.css. */
+/* Fontes auto-hospedadas (OFL, licenças em public/fontes/). */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fontes/inter.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Serifa';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fontes/serifa.woff2') format('woff2');
+}
+/* Preto e branco, inspirado no america.gov. A cor vem das fotos (e dos tons das regionais no mapa).
+   Tema: o script do index.html põe data-tema="claro" ou "escuro" no <html> (segue o sistema no automático).
+   Cores pontuais usam light-dark(claro, escuro), que segue o color-scheme definido aqui. */
+:root {
+  color-scheme: dark;
+  --sans: Inter, Arial, sans-serif;
+  --serif: Serifa, Georgia, serif;
+  --largura: min(1200px, max(912px, 62vw));
+  --fundo: #080808;
+  --moldura-a: #141414;
+  --moldura-b: #0b0b0b;
+  --texto: #fff;
+  --texto-2: #c3c3c3;
+  --texto-3: #9a9a9a;
+  --caixa: #0b0b0b;
+  --anel: #ffffff1a;
+  --superficie: #141414;
+  --superficie-2: #1f1f1f;
+  --botao: #222;
+  --botao-hover: #383838;
+  --forte: #fff;
+  --forte-hover: #ddd;
+  --contra: #0b0b0b;
+  --borda: #333;
+  --foco: #fff;
+}
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #fff;
+  --moldura-a: #f5f5f5;
+  --moldura-b: #efefef;
+  --texto: #111;
+  --texto-2: #454545;
+  --texto-3: #5e5e5e;
+  --caixa: #fff;
+  --anel: #0000001a;
+  --superficie: #e8e8e8;
+  --superficie-2: #e2e2e2;
+  --botao: #e6e6e6;
+  --botao-hover: #d2d2d2;
+  --forte: #111;
+  --forte-hover: #383838;
+  --contra: #fff;
+  --borda: #d0d0d0;
+  --foco: #111;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--texto);
+  background: var(--fundo);
+  font: 400 16px/1.45 var(--sans);
+  letter-spacing: -0.025em;
+}
+button,
+input,
+a {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+}
+button,
+input,
+.link {
+  text-decoration: none;
+  border: 0;
+  background: var(--botao);
+  color: var(--texto);
+  padding: 11px 17px;
+  border-radius: 28px;
+  min-height: 44px;
+  max-width: 100%;
+}
+button:hover,
+.link:hover {
+  background: var(--botao-hover);
+  color: var(--texto);
+}
+button:active {
+  transform: scale(0.98);
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+.blue,
+.link,
+button[aria-pressed='true'] {
+  background: var(--forte);
+  color: var(--contra);
+}
+.blue:hover,
+button[aria-pressed='true']:hover {
+  background: var(--forte-hover);
+  color: var(--contra);
+}
+[hidden] {
+  display: none !important;
+}
+.notice {
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+.frame {
+  background: linear-gradient(115deg, var(--moldura-a), var(--moldura-b));
+  border-radius: 48px;
+  margin: 0 40px;
+  padding: 24px 0 72px;
+  min-height: 1030px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 60px;
+  height: 100px;
+}
+header > button {
+  width: 100px;
+  height: 54px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 30px var(--serif);
+  letter-spacing: -0.06em;
+}
+.brand svg {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+h1,
+h2 {
+  font: 400 min(96px, 9.6vw) / 1 var(--serif);
+  letter-spacing: -0.06em;
+  margin: 0;
+  text-align: center;
+}
+h2 {
+  font-size: 36px;
+  text-align: left;
+}
+main {
+  padding: 36px 0 0;
+}
+p {
+  margin: 0;
+}
+.brand {
+  text-decoration: none;
+  border-radius: 8px;
+}
+/* Crédito da foto: ⓘ de 32 px, 14 px da borda. Fica sobre a foto: claro nos dois temas. */
+.attr {
+  --foco: #fff;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+}
+.attr .info,
+.attr .info:hover {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  color: rgb(255 255 255 / 0.82);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.info svg {
+  filter: drop-shadow(0 1px 2px #000b) drop-shadow(0 0 1px #0008);
+}
+.attr span {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 215px;
+  background: #101010ed;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 14px;
+  border-radius: 15px;
+  display: none;
+}
+.attr:hover span,
+.attr.shown span,
+.attr:focus-within span {
+  display: block;
+}
+.attr span a {
+  color: #fff;
+}
+/* Menu: painel escuro, links grandes no centro (como o america.gov) */
+dialog.menu {
+  background: light-dark(#fff, #0e0f12);
+  color: var(--texto);
+  border: 0;
+  padding: 28px 28px 56px;
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  border-radius: 32px;
+  /* painel ancorado no canto superior direito, como na inspiração */
+  margin: 16px 16px auto auto;
+  box-shadow: 0 0 0 1px light-dark(#00000014, #ffffff14);
+}
+dialog.menu::backdrop {
+  background: light-dark(#0004, #0008);
+  backdrop-filter: blur(14px);
+}
+.menu-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+}
+.menu-topo .menu-x:last-child {
+  margin-left: auto;
+}
+/* Seletor de tema: cápsula escura com três botões redondos, a mesma nos dois temas */
+.tema {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #1f2024;
+}
+.tema button,
+.tema button:hover,
+.tema button[aria-pressed='true'] {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+}
+.tema button:hover {
+  background: #383838;
+}
+.tema button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.menu-x {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  background: light-dark(#ebebeb, #1f2024);
+  font-size: 20px;
+}
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+}
+.menu-links :is(button, a) {
+  color: var(--texto);
+  text-decoration: none;
+  min-height: 0;
+  padding: 2px 8px;
+  background: none;
+  border-radius: 12px;
+  font-size: clamp(22px, 6.2vw, 42px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.menu-links :is(button, a):hover {
+  background: none;
+  color: light-dark(#555, #bbb);
+}
+.menu-pe {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 36px;
+}
+.menu-pe button {
+  min-height: 0;
+  padding: 4px 2px;
+  background: none;
+  color: var(--texto-3);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.menu-pe button:hover {
+  background: none;
+  color: var(--texto);
+}
+.menu-texto {
+  max-width: 44ch;
+  margin: 16px auto 0;
+}
+.menu-texto h2 {
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+.menu-texto p {
+  margin: 14px 0;
+  color: var(--texto-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background 0.25s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 950px) {
+  .frame {
+    margin: 0;
+  }
+  h1 {
+    font-size: 72px;
+  }
+}
+@media (max-width: 760px) {
+  .notice {
+    font-size: 11px;
+  }
+}
+@media (max-width: 720px) {
+  .frame {
+    border-radius: 40px;
+    min-height: 930px;
+    padding-bottom: 36px;
+  }
+  header {
+    margin: 0 24px;
+    height: 68px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  main {
+    padding-top: 76px;
+  }
+  h1 {
+    font-size: 10.6vw;
+    letter-spacing: -0.055em;
+  }
+}
+@media (max-width: 380px) {
+  header {
+    margin: 0 16px;
+  }
+  .brand {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+  header > button {
+    width: 80px;
+    height: 44px;
+    font-size: 16px;
+  }
+  dialog.menu {
+    padding: 24px 20px 44px;
+  }
+  /* "De onde vêm os dados" cabe numa linha só */
+  .menu-links :is(button, a) {
+    font-size: 20px;
+    padding: 2px 0;
+  }
+}
+/* Rodapé, no desenho do america.gov: selo à esquerda, links no centro e "Feito em BH" à direita. */
+.rodape {
+  margin: 0 auto;
+  padding: 64px 80px 40px;
+  color: var(--texto);
+}
+.rodape-linha {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.rodape-selo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 280px;
+}
+.selo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--texto-3);
+}
+.selo svg {
+  width: 26px;
+  height: 26px;
+}
+.rodape-feito {
+  justify-self: end;
+  text-align: right;
+}
+.rodape-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.rodape-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: none;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 16px;
+}
+.rodape-links :is(a, button):hover {
+  background: var(--botao);
+}
+@media (max-width: 760px) {
+  .rodape {
+    padding: 48px 20px 32px;
+  }
+  .rodape-linha {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+  .rodape-feito {
+    justify-self: center;
+    text-align: center;
+  }
+  .rodape-selo {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

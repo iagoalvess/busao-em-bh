@@ -1,109 +1,157 @@
-/**
- * Demonstração em HTML/CSS: a barra do Chrome com o ícone e o badge contando, o popup e a hora de sair.
- * A contagem é só CSS (estilo.css, .contador-faixa) e para com prefers-reduced-motion.
- */
+import { useEffect, useState } from 'react'
+import { Ajustes } from '@/entrypoints/popup/Ajustes'
+import { Configurar } from '@/entrypoints/popup/Configurar'
+import { Principal } from '@/entrypoints/popup/Principal'
+import { Topo } from '@/entrypoints/popup/componentes'
+import type { Configuracao, UltimaConsulta } from '@/utils/armazenamento'
+import { linhasDoPonto, padroesPorId } from '@/utils/dados'
+import { textoBadge } from '@/utils/regras'
+import { DADOS, PONTO_INICIAL } from './amostra'
 
-const MINUTOS = ['4', '3', '2', '1', 'já']
+type Tela = 'ponto' | 'linha' | 'tempo' | 'principal' | 'ajustes'
 
-function Contador({ valores, className = '' }: { valores: string[]; className?: string }) {
+const PASSOS: { tela: Tela; titulo: string; texto: string }[] = [
+  { tela: 'ponto', titulo: 'Escolha o ponto', texto: 'Procure pelo endereço, do jeito que você fala.' },
+  { tela: 'linha', titulo: 'Escolha a linha', texto: 'Só aparecem as que passam no seu ponto.' },
+  { tela: 'tempo', titulo: 'Diga quanto anda', texto: 'Os minutos a pé até o ponto entram na conta.' },
+  { tela: 'principal', titulo: 'Saia na hora certa', texto: 'Veja quando o ônibus chega e quando levantar.' },
+]
+
+const MINUTO_MS = 60_000
+/** Cada minuto da demonstração dura isto. */
+const PASSO_MS = 3000
+const COMECO = { agora: Date.UTC(2026, 11, 22, 18, 46), minutos: [8, 16, 27] }
+
+function umMinutoDepois({ agora, minutos }: typeof COMECO): typeof COMECO {
+  const restantes = minutos.map((m) => m - 1).filter((m) => m >= 0)
+  while (restantes.length < 3) restantes.push((restantes.at(-1) ?? 0) + 10)
+  return { agora: agora + MINUTO_MS, minutos: restantes }
+}
+
+/** O ícone como fica na barra do navegador, com o selo dos minutos. */
+export function SeloDaBarra({ texto, grande = false }: { texto: string; grande?: boolean }) {
   return (
-    <span aria-hidden="true" className={`contador ${className}`}>
-      <span className="contador-faixa">
-        {valores.map((v) => (
-          <span key={v}>{v}</span>
-        ))}
-      </span>
+    <span className={`selo-barra ${grande ? 'grande' : ''}`}>
+      <img src="/icone-barra.svg" alt="" />
+      {texto && <b>{texto}</b>}
     </span>
   )
 }
 
-function BarraChrome() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-[#dadce0] bg-white shadow-[0_24px_48px_-32px_rgb(18_38_63/0.5)]">
-      {/* Abas */}
-      <div className="flex items-end gap-2 bg-[#dee1e6] px-3 pt-2">
-        <span aria-hidden="true" className="mr-1 mb-2.5 flex gap-1.5">
-          <i className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <i className="size-2.5 rounded-full bg-[#febc2e]" />
-          <i className="size-2.5 rounded-full bg-[#28c840]" />
-        </span>
-        <span className="truncate rounded-t-lg bg-white px-4 py-2 text-xs font-semibold text-[#3c4043]">
-          Planilha do trabalho
-        </span>
-      </div>
-      {/* Barra de endereço e ícones de extensão */}
-      <div className="flex items-center gap-3 px-3 py-2.5">
-        <span className="min-w-0 flex-1 truncate rounded-full bg-[#f1f3f4] px-4 py-1.5 text-xs text-[#5f6368]">
-          docs.exemplo.com/planilha
-        </span>
-        <span aria-hidden="true" className="size-4 rounded-full bg-[#dadce0]" />
-        <span className="relative grid size-8 place-items-center rounded-full bg-[#e8eaed] ring-2 ring-[#1a73e8]/40">
-          <img src="/icones/icone-32.png" alt="" width={20} height={20} className="size-5" />
-          <span className="bg-acao text-texto absolute -right-1.5 -bottom-1 rounded px-1 py-0.5 text-[10px] font-extrabold">
-            <Contador valores={MINUTOS} />
-          </span>
-        </span>
-        <span aria-hidden="true" className="size-6 rounded-full bg-[#c58af9]/50" />
-      </div>
-    </div>
-  )
-}
-
-function Popup() {
-  return (
-    <div className="bg-cartao border-linha w-full rounded-2xl border p-5 shadow-[0_24px_48px_-32px_rgb(18_38_63/0.5)]">
-      <p className="text-suave flex items-center gap-2 text-sm">
-        <span className="bg-texto text-acao rounded-lg px-2 py-0.5 font-extrabold">9202</span>
-        Av. Amazonas, 1500
-      </p>
-      <p className="mt-3 text-6xl font-extrabold tracking-tighter">
-        <Contador valores={MINUTOS.map((m) => (m === 'já' ? 'agora' : `${m} min`))} />
-      </p>
-      <p className="mt-3 flex flex-wrap gap-1.5 text-sm">
-        <span className="bg-fundo rounded-full px-3 py-1">depois 12 min</span>
-        <span className="bg-fundo rounded-full px-3 py-1">25 min</span>
-      </p>
-      {/* Igual ao card da extensão: o balão acende (creme → azul-escuro) quando faltam 2 min. */}
-      <p className="aviso-sair mt-4 rounded-2xl rounded-bl-sm px-3.5 py-2 text-[15px] font-extrabold tracking-tight">
-        Corre que o trem já vem!
-      </p>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <div className="bg-acao rounded-xl px-3 py-1.5">
-          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
-            Saia a pé às
-          </small>
-          <b className="text-xl font-extrabold tracking-tight">15:48</b>
-        </div>
-        <div className="bg-fundo rounded-xl px-3 py-1.5">
-          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
-            Ônibus chega
-          </small>
-          <b className="text-xl font-extrabold tracking-tight">15:50</b>
-        </div>
-      </div>
-    </div>
-  )
-}
-
+/** As telas de verdade da extensão, com pontos e linhas de amostra e um relógio que corre sozinho. */
 export function Demonstracao() {
+  const [tela, setTela] = useState<Tela>('principal')
+  const [config, setConfig] = useState<Configuracao>(() => ({
+    pontoId: PONTO_INICIAL,
+    padraoIds: ['9202'],
+    caminhadaMin: 5,
+    horarioHabitual: null,
+  }))
+  const [relogio, setRelogio] = useState(COMECO)
+  const [mexendo, setMexendo] = useState(false)
+  /** Muda quando a pessoa clica num passo, para a tela de escolha recomeçar dali. */
+  const [vez, setVez] = useState(0)
+
+  const andando = tela === 'principal' && !mexendo
+  useEffect(() => {
+    if (!andando || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setRelogio(umMinutoDepois), PASSO_MS)
+    return () => clearInterval(id)
+  }, [andando])
+
+  const ponto = DADOS.pontos.find((p) => p.id === config.pontoId)
+  const padrao = padroesPorId(DADOS, config.padraoIds)[0]
+  const opcao = linhasDoPonto(DADOS, config.pontoId).find((o) => o.numero === padrao?.linha)
+  const consulta: UltimaConsulta = {
+    instante: relogio.agora,
+    situacao: {
+      tipo: 'chegadas',
+      chegadas: relogio.minutos.map((m, i) => ({
+        veiculo: String(i),
+        segundos: m * 60,
+        metros: m * 300,
+        situacao: 'a-caminho',
+        padraoId: padrao?.id ?? '',
+        indice: 0,
+      })),
+    },
+  }
+
   return (
-    <figure className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
-      <div className="min-w-0 space-y-6">
-        <BarraChrome />
-        <div className="bg-cartao border-linha flex items-start gap-3 rounded-2xl border p-4 shadow-[0_24px_48px_-32px_rgb(18_38_63/0.5)] sm:max-w-sm">
-          <img src="/icones/icone-48.png" alt="" width={40} height={40} className="size-10" />
-          <div className="text-sm">
-            <p className="font-bold">Linha 9202 chega em 4 min</p>
-            <p className="text-suave">Saia a pé às 15:48</p>
+    <div className="demo">
+      <div className="passos">
+        {PASSOS.map((p) => (
+          <button
+            key={p.tela}
+            type="button"
+            aria-pressed={tela === p.tela}
+            onClick={() => {
+              setTela(p.tela)
+              setVez((v) => v + 1)
+            }}
+          >
+            <b>{p.titulo}</b>
+            <span>{p.texto}</span>
+          </button>
+        ))}
+      </div>
+      <div
+        className="janela"
+        onPointerEnter={() => setMexendo(true)}
+        onPointerLeave={() => setMexendo(false)}
+        onFocus={() => setMexendo(true)}
+        onBlur={() => setMexendo(false)}
+      >
+        <div className="barra" aria-hidden="true">
+          <i />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 3a2.3 2.3 0 0 1 4.5 1H19a1 1 0 0 1 1 1v4.5a2.5 2.5 0 1 1 0 5V20a1 1 0 0 1-1 1h-4.5a2.5 2.5 0 1 0-5 0H5a1 1 0 0 1-1-1v-4.5a2.5 2.5 0 1 0 0-5V5a1 1 0 0 1 1-1h5z" />
+          </svg>
+          <SeloDaBarra texto={textoBadge(consulta.situacao)} />
+        </div>
+        <div className="folha">
+          <i />
+          <div className="pop">
+            <Topo titulo="div" aoAbrirAjustes={tela === 'principal' ? () => setTela('ajustes') : undefined} />
+            {tela === 'principal' ? (
+              <Principal
+                caminhadaMin={config.caminhadaMin}
+                ponto={ponto}
+                padrao={padrao}
+                consulta={consulta}
+                consultando={false}
+                agora={relogio.agora}
+              />
+            ) : tela === 'ajustes' ? (
+              <Ajustes
+                config={config}
+                resumo={[padrao?.linha, ponto?.nome].filter(Boolean).join(' · ')}
+                aoMudar={setConfig}
+                aoTrocarPonto={() => setTela('ponto')}
+                aoVoltar={() => setTela('principal')}
+              />
+            ) : (
+              <Configurar
+                key={vez}
+                dados={DADOS}
+                atual={config}
+                inicio={
+                  tela === 'ponto'
+                    ? { termo: 'avenida' }
+                    : { ponto, opcao: tela === 'tempo' ? opcao : undefined }
+                }
+                aoMudarPasso={setTela}
+                aoSalvar={(nova) => {
+                  setConfig(nova)
+                  setRelogio(COMECO)
+                  setTela('principal')
+                }}
+                aoCancelar={() => setTela('principal')}
+              />
+            )}
           </div>
         </div>
       </div>
-      <Popup />
-      <figcaption className="sr-only">
-        Exemplo: o ícone da extensão na barra do Chrome mostra 4, os minutos até o próximo ônibus da linha
-        9202 chegar ao ponto da Av. Amazonas, 1500. O popup mostra os próximos ônibus, em 12 e 25 minutos, e a
-        hora de sair.
-      </figcaption>
-    </figure>
+    </div>
   )
 }

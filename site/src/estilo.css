@@ -1,291 +1,491 @@
-@import 'tailwindcss';
+@import './base.css';
+@import '../../extensao/entrypoints/popup/popup.css';
 
-/* Plus Jakarta Sans variável (OFL), copiada de marca/fontes para public/fontes. */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+html {
+  scroll-behavior: smooth;
+}
+.pular {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 9;
+  padding: 12px 18px;
+  border-radius: 28px;
+  background: var(--forte);
+  color: var(--contra);
+}
+.pular:focus {
+  top: 12px;
+}
+.brand svg {
+  fill: currentColor;
+}
+.frame {
+  min-height: 0;
+  padding-bottom: 60px;
+}
+main:not(.pop) {
+  padding: 0 60px;
 }
 
-/* Paleta da marca (marca/marca.json). Os mesmos tokens estão em extensao/entrypoints/popup/estilo.css. */
-@theme {
-  --color-fundo: #f5f1e8;
-  --color-cartao: #fffdf8;
-  --color-texto: #12263f;
-  --color-marca: #12263f;
-  --color-suave: #55606b;
-  --color-linha: #d9d3c7;
-  --color-acao: #ffb020;
-  --color-cinza: #a7a59d;
-
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    background: var(--color-fundo);
-    color: var(--color-texto);
-    font-weight: 500;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-texto);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-}
-
-/* Sublinhado âmbar levemente torto, por trás da palavra em destaque. */
-.sublinhado {
+/* Cartão de foto. Claro sobre a foto nos dois temas. */
+.projeto {
+  --foco: #fff;
   position: relative;
-  z-index: 0;
-  white-space: nowrap;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: clamp(520px, 72vh, 800px);
+  padding: 64px;
+  border-radius: 64px;
+  color: #fff;
 }
-
-.sublinhado::after {
-  content: '';
+.projeto picture,
+.projeto picture::after,
+.projeto picture img {
   position: absolute;
-  inset-inline: -0.04em;
-  bottom: 0.02em;
-  height: 0.2em;
-  border-radius: 999px;
-  background: var(--color-acao);
-  transform: rotate(-1.5deg);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* A máscara junta a foto e o escurecido antes de arredondar: um a um, a foto clara vaza num fio na borda. */
+.projeto picture {
   z-index: -1;
+  border-radius: inherit;
+  background: #171717;
+  mask: linear-gradient(#000 0 0);
+}
+.projeto picture img {
+  object-fit: cover;
+}
+.projeto picture::after {
+  content: '';
+  background: linear-gradient(90deg, #000b, transparent 86%), linear-gradient(0deg, #0008, transparent 85%);
+}
+.projeto :is(h1, h2) {
+  max-width: 12ch;
+  font-size: clamp(46px, 6vw, 82px);
+  line-height: 1;
+  text-align: left;
+  text-wrap: balance;
+}
+.projeto p {
+  max-width: 42ch;
+  margin: 20px 0 28px;
+  font-size: 19px;
+}
+.projeto p:last-child {
+  margin-bottom: 0;
+}
+.projeto .attr {
+  right: 24px;
+  bottom: 24px;
+}
+.abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 22px 0 18px;
+  border-radius: 28px;
+  background: #fff;
+  color: #0b0b0b;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.abrir:hover {
+  background: #ddd;
+}
+.abrir:active {
+  transform: scale(0.98);
 }
 
-/* Contagem regressiva da demonstração: uma faixa de valores que sobe um degrau a cada 2 s. */
-.contador {
-  display: inline-block;
-  /* 1.2em: deixa espaço para letras que descem da linha (g, p, q) */
-  height: 1.2em;
-  line-height: 1.2;
-  overflow: hidden;
-  vertical-align: top;
+/* Seções */
+.bloco {
+  padding-top: 112px;
 }
-
-.contador-faixa {
-  display: block;
-  animation: contar 10s steps(5, jump-end) infinite;
-}
-
-.contador-faixa > span {
-  display: block;
-  height: 1.2em;
-}
-
-@keyframes contar {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-6em);
-  }
-}
-
-/* O aviso "hora de sair" acende quando faltam 2 min ou menos. */
-.aviso-sair {
-  /* sem animação (movimento reduzido) fica no estado final, igual à extensão */
-  background-color: var(--color-texto);
-  color: var(--color-acao);
-  animation: acender 10s infinite;
-}
-
-@keyframes acender {
-  0%,
-  39% {
-    background-color: var(--color-fundo);
-    color: var(--color-texto);
-  }
-  40%,
-  100% {
-    background-color: var(--color-texto);
-    color: var(--color-acao);
-  }
-}
-
-/* Hero: letreiro de LED por cima do letreiro desenhado na pose "chegando" (medido na imagem de 640 px). */
-.letreiro-led {
-  position: absolute;
-  left: 20.3%;
-  top: 18.3%;
-  width: 59.1%;
-  height: 12.7%;
-  overflow: hidden;
-  border-radius: 14% / 45%;
-  background: #16191d;
-  container-type: size;
-}
-
-.letreiro-faixa {
-  display: block;
-  animation: letreiro 12s infinite;
-}
-
-.letreiro-faixa > span {
-  display: block;
-  height: 100cqh;
-  line-height: 100cqh;
+.titulo {
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(38px, 5.2vw, 72px);
+  line-height: 1.02;
   text-align: center;
-  color: #f7a21b;
-  font-weight: 800;
-  font-size: 88cqh;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 52ch;
+  margin: 20px auto 44px;
+  color: var(--texto-2);
+  font-size: 19px;
+  text-align: center;
+  text-wrap: balance;
+}
+h3 {
+  margin: 0 0 8px;
+  font: 400 26px/1.12 var(--serif);
+  letter-spacing: -0.05em;
 }
 
-@keyframes letreiro {
-  0%,
-  18% {
-    transform: translateY(0);
-  }
-  22%,
-  38% {
-    transform: translateY(-100cqh);
-  }
-  42%,
-  58% {
-    transform: translateY(-200cqh);
-  }
-  62%,
-  78% {
-    transform: translateY(-300cqh);
-  }
-  82%,
-  96% {
-    transform: translateY(-400cqh);
-  }
-  100% {
-    transform: translateY(-500cqh);
-  }
+/* Demonstração: os passos e a tela do computador com a janelinha de verdade */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 24px;
 }
-
-/* Com o mouse no ônibus, o letreiro pausa na linha em que estiver. */
-.mascote-hero:hover .letreiro-faixa {
-  animation-play-state: paused;
+.passos {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
 }
-
-/* Hero: pontos de BH flutuando em volta do mascote, cada um contando até "agora". */
-.ponto-flutuante {
-  position: absolute;
-  z-index: 2;
+.passos button {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 24px 28px;
+  border-radius: 32px;
+  background: var(--superficie);
+  text-align: left;
+}
+.passos button:hover {
+  background: var(--superficie-2);
+}
+.passos button[aria-pressed='true'] {
+  background: var(--forte);
+  color: var(--contra);
+}
+.passos b {
+  font: 400 28px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.passos span {
+  color: var(--texto-2);
+}
+.passos [aria-pressed='true'] span {
+  color: inherit;
+  opacity: 0.8;
+}
+.janela {
+  min-height: 660px;
+  border-radius: 40px;
+  background: var(--superficie);
+  overflow: hidden;
+}
+.barra {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1rem 0.6rem 0.6rem;
-  white-space: nowrap;
-  border: 1px solid var(--color-linha);
-  border-radius: 1.1rem;
-  background: var(--color-cartao);
-  box-shadow: 0 18px 30px -20px rgb(18 38 63 / 0.5);
-  animation: flutuar 6s ease-in-out infinite;
+  gap: 14px;
+  height: 68px;
+  padding: 0 24px;
+  background: var(--superficie-2);
+}
+.barra > i {
+  flex: 1;
+  height: 38px;
+  border-radius: 19px;
+  background: var(--superficie);
+}
+.barra > svg {
+  flex: none;
+  color: var(--texto-3);
+}
+.folha {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 20px 28px;
+}
+.folha > i {
+  position: absolute;
+  top: 44px;
+  left: 40px;
+  width: calc(100% - 460px);
+  height: calc(100% - 88px);
+  border-radius: 12px;
+  background: repeating-linear-gradient(var(--superficie-2) 0 14px, transparent 14px 40px);
+}
+.folha .pop {
+  align-self: flex-start;
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 1px var(--anel),
+    0 24px 60px -20px #0007;
 }
 
-.ponto-min {
+/* O ícone na barra, com os minutos */
+.selo-barra {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.selo-barra.grande {
+  width: 60px;
+  height: 60px;
+}
+.selo-barra img {
   display: block;
-  height: 1.25em;
-  overflow: hidden;
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  width: 100%;
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #ffffff2e;
+}
+.selo-barra b {
+  position: absolute;
+  right: -9px;
+  bottom: -7px;
+  min-width: 20px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #ffb020;
+  color: #0b0b0b;
+  font: 700 13px/18px var(--sans);
+  letter-spacing: 0;
+  text-align: center;
 }
 
-.ponto-min > span {
-  display: block;
-  animation: contar-ponto 8s steps(4, jump-none) infinite;
+.duo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+.duo .projeto {
+  min-height: 560px;
+  padding: 44px;
+}
+.duo .projeto h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+}
+.fatos,
+.inst {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fatos {
+  grid-auto-rows: 1fr;
+}
+.fatos li {
+  display: grid;
+  align-content: center;
+  padding: 28px 32px;
+  border-radius: 32px;
+  background: var(--superficie);
+}
+:is(.fatos, .inst, .pergs) p {
+  color: var(--texto-2);
+}
+.inst {
+  grid-template-columns: repeat(4, 1fr);
+}
+.inst li {
+  padding: 12px 12px 28px;
+  border-radius: 32px;
+  background: var(--superficie);
+}
+.inst li > div {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin-bottom: 24px;
+  border-radius: 22px;
+  background: var(--fundo);
+}
+.inst :is(h3, p) {
+  padding: 0 14px;
+}
+.falso {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--forte);
+  color: var(--contra);
+  font-size: 15px;
+  font-weight: 500;
+}
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+  color: var(--texto-3);
+  font-size: 15px;
+  text-align: center;
+}
+.centro .abrir {
+  background: var(--forte);
+  color: var(--contra);
+}
+.centro .abrir:hover {
+  background: var(--forte-hover);
+}
+.pergs {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+  margin: 44px auto 0;
+}
+details {
+  border-radius: 28px;
+  background: var(--superficie);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  border-radius: 28px;
+  font: 400 24px/1.15 var(--serif);
+  letter-spacing: -0.04em;
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '+';
+  font: 300 28px/1 var(--sans);
+}
+details[open] summary::after {
+  content: '–';
+}
+details p {
+  max-width: 66ch;
+  padding: 0 28px 26px;
+  font-size: 17px;
+}
+.final {
+  margin-top: 112px;
 }
 
-.ponto-min > span > span {
-  display: block;
-  height: 1.25em;
+/* Página de privacidade */
+.artigo {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.artigo h1 {
+  font-size: clamp(46px, 7vw, 82px);
+  text-align: left;
+}
+.artigo h2 {
+  margin: 44px 0 12px;
+  font-size: 32px;
+}
+.artigo :is(p, ul) {
+  margin: 14px 0;
+  color: var(--texto-2);
+}
+.artigo li {
+  margin: 8px 0;
+}
+.artigo strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+.artigo code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.menu-texto a {
+  color: var(--texto);
 }
 
-@keyframes contar-ponto {
-  from {
-    transform: translateY(0);
+@media (max-width: 1080px) {
+  .demo,
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
   }
-  to {
-    transform: translateY(-3.75em);
+  .inst {
+    grid-template-columns: 1fr 1fr;
   }
 }
-
-@keyframes flutuar {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--giro, 0deg));
-  }
-  50% {
-    transform: translateY(-10px) rotate(var(--giro, 0deg));
+@media (max-width: 950px) {
+  main:not(.pop) {
+    padding: 0 24px;
   }
 }
-
-.ponto-1 {
-  --giro: -3deg;
-  top: -10%;
-  left: -12%;
-}
-
-.ponto-2 {
-  --giro: 2deg;
-  top: 56%;
-  right: -30%;
-  animation-delay: -2s;
-}
-
-.ponto-3 {
-  --giro: 2deg;
-  bottom: -9%;
-  left: -6%;
-  animation-delay: -4s;
-}
-
-.ponto-2 .ponto-min > span {
-  animation-delay: -3s;
-}
-
-.ponto-3 .ponto-min > span {
-  animation-delay: -6s;
-}
-
-/* No celular não há espaço em volta: os cartões encostam no mascote e o do meio sai. */
-@media (max-width: 640px) {
-  .ponto-1 {
-    left: -4%;
+@media (max-width: 720px) {
+  .frame {
+    padding-bottom: 24px;
   }
-
-  .ponto-2 {
+  main:not(.pop) {
+    padding: 0 12px;
+  }
+  .artigo {
+    padding: 24px 12px;
+  }
+  .projeto {
+    min-height: 400px;
+    padding: 24px;
+    border-radius: 40px;
+  }
+  .projeto picture::after {
+    background: linear-gradient(0deg, #000e, #0007 65%, #0001);
+  }
+  .projeto :is(h1, h2) {
+    font-size: clamp(34px, 10.6vw, 52px);
+  }
+  .projeto p {
+    margin: 14px 0 20px;
+    font-size: 16px;
+  }
+  .projeto .attr {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+  }
+  .projeto .attr span {
+    top: 100%;
+    bottom: auto;
+  }
+  .bloco {
+    padding-top: 72px;
+  }
+  .lead {
+    margin-bottom: 28px;
+    font-size: 17px;
+  }
+  .inst {
+    grid-template-columns: 1fr;
+  }
+  .passos button {
+    padding: 18px 22px;
+    border-radius: 26px;
+  }
+  .janela {
+    min-height: 0;
+    border-radius: 32px;
+  }
+  .barra {
+    height: 60px;
+    padding: 0 20px;
+  }
+  .folha {
+    justify-content: center;
+    padding: 8px;
+  }
+  .folha > i {
     display: none;
   }
-
-  .ponto-3 {
-    left: 0;
+  .duo .projeto {
+    min-height: 380px;
+    padding: 24px;
+  }
+  .final {
+    margin-top: 72px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .contador-faixa,
-  .aviso-sair,
-  .letreiro-faixa,
-  .ponto-flutuante,
-  .ponto-min > span {
-    animation: none;
   }
 }

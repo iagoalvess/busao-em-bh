@@ -1,0 +1,158 @@
+import { useImperativeHandle, useRef, useState, type Ref } from 'react'
+
+type Tela = 'links' | 'sobre' | 'privacidade'
+type Tema = 'auto' | 'claro' | 'escuro'
+export interface MenuAberto {
+  abrir: (tela: Tela) => void
+}
+
+const TEMAS: { id: Tema; nome: string; desenho: string }[] = [
+  { id: 'auto', nome: 'Tema automático', desenho: 'M3 5h18v11H3zM8 20h8M12 16v4' },
+  {
+    id: 'claro',
+    nome: 'Tema claro',
+    desenho:
+      'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  },
+  { id: 'escuro', nome: 'Tema escuro', desenho: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' },
+]
+
+const LINKS = [
+  { href: '#inicio', nome: 'Início' },
+  { href: '#como', nome: 'Como funciona' },
+  { href: '#instalar', nome: 'Instalar' },
+  { href: '#perguntas', nome: 'Perguntas' },
+]
+
+function temaSalvo(): Tema {
+  try {
+    const t = localStorage.getItem('tema')
+    if (t === 'claro' || t === 'escuro') return t
+  } catch {
+    // sem armazenamento: fica no automático
+  }
+  return 'auto'
+}
+
+/** O script do index.html aplica o tema antes da primeira pintura e escuta este evento para reaplicar. */
+function salvarTema(tema: Tema) {
+  try {
+    if (tema === 'auto') localStorage.removeItem('tema')
+    else localStorage.setItem('tema', tema)
+  } catch {
+    // sem armazenamento: a escolha não fica guardada
+  }
+  dispatchEvent(new Event('tema'))
+}
+
+export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
+  const dialogo = useRef<HTMLDialogElement>(null)
+  const [tela, setTela] = useState<Tela>('links')
+  const [tema, setTema] = useState(temaSalvo)
+  const fechar = () => dialogo.current?.close()
+
+  useImperativeHandle(ref, () => ({
+    abrir: (nova) => {
+      setTela(nova)
+      dialogo.current?.showModal()
+    },
+  }))
+
+  return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- clique no fundo; o Esc já fecha o dialog
+    <dialog
+      ref={dialogo}
+      className="menu"
+      aria-label="Menu"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) fechar()
+      }}
+    >
+      <div className="menu-topo">
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- o desenho do seletor é o mesmo dos outros projetos */}
+        <div className="tema" role="group" aria-label="Tema">
+          {TEMAS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-label={t.nome}
+              aria-pressed={tema === t.id}
+              onClick={() => {
+                salvarTema(t.id)
+                setTema(t.id)
+              }}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d={t.desenho} />
+              </svg>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="menu-x" aria-label="Fechar menu" onClick={fechar}>
+          ✕
+        </button>
+      </div>
+      {tela === 'links' && (
+        <>
+          <nav className="menu-links">
+            {LINKS.map((l) => (
+              <a key={l.href} href={l.href} onClick={fechar}>
+                {l.nome}
+              </a>
+            ))}
+          </nav>
+          <div className="menu-pe">
+            <button type="button" onClick={() => setTela('sobre')}>
+              Sobre
+            </button>
+            <button type="button" onClick={() => setTela('privacidade')}>
+              Privacidade
+            </button>
+          </div>
+        </>
+      )}
+      {tela === 'sobre' && (
+        <div className="menu-texto">
+          <h2>Sobre o Busão</h2>
+          <p>
+            O Uai, cadê o busão? mostra quantos minutos faltam para o ônibus chegar ao seu ponto e a que horas
+            sair.
+          </p>
+          <p>É um projeto independente. Não é da Prefeitura, do DER-MG nem das empresas de ônibus.</p>
+          <p>
+            A posição dos ônibus, os pontos e as linhas de BH são da{' '}
+            <a href="https://dados.pbh.gov.br/">Prefeitura de Belo Horizonte / SUMOB</a> (licença CC BY). As
+            linhas metropolitanas vêm da página pública de horários da Mobilibus.
+          </p>
+        </div>
+      )}
+      {tela === 'privacidade' && (
+        <div className="menu-texto">
+          <h2>Privacidade</h2>
+          <p>
+            Seu ponto, sua linha e seus horários ficam guardados só no seu computador. Não há cadastro e
+            ninguém acompanha o que você faz.
+          </p>
+          <p>
+            Para saber onde os ônibus estão, ele consulta a Prefeitura de Belo Horizonte. Nas linhas
+            metropolitanas, consulta a Mobilibus, que recebe qual é a linha, mas não o seu ponto.
+          </p>
+          <p>Para apagar tudo, basta desinstalar.</p>
+          <p>
+            <a href="/privacidade">Ler a política completa</a>
+          </p>
+        </div>
+      )}
+    </dialog>
+  )
+}

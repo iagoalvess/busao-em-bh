@@ -7,6 +7,14 @@ import mini from './__fixtures__/bh-mini.json'
 const dados = mini as DadosBH
 
 describe('buscarPontos', () => {
+  it('põe primeiro o número que começa pelo que foi digitado', () => {
+    const pontos = [
+      { ...dados.pontos[0]!, id: '1', nome: 'Avenida Amazonas 5154' },
+      { ...dados.pontos[0]!, id: '2', nome: 'Avenida Amazonas 1518' },
+    ]
+    expect(buscarPontos(pontos, 'amazonas 15').map((p) => p.id)).toEqual(['2', '1'])
+  })
+
   it('acha por trecho, sem acento e sem diferenciar maiúsculas', () => {
     expect(buscarPontos(dados.pontos, 'PRACA sete').map((p) => p.id)).toEqual(['104'])
     expect(buscarPontos(dados.pontos, 'afonso 1500').map((p) => p.id)).toEqual(['102'])

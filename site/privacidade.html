@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacidade · Uai, cadê o busão?</title>
+    <meta
+      name="description"
+      content="Política de privacidade da extensão Uai, cadê o busão?: nada é coletado, a configuração fica só no seu navegador."
+    />
+    <script src="/tema.js"></script>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://cadeobusao.pages.dev/privacidade" />
+    <link rel="stylesheet" href="/src/estilo.css" />
+  </head>
+  <body>
+    <p class="notice">Ônibus de Belo Horizonte e da Grande BH</p>
+    <div class="frame">
+      <header>
+        <a class="brand" href="/" aria-label="Uai, cadê o busão? · início"
+          ><svg aria-hidden="true" viewBox="0 0 100 100" fill-rule="evenodd">
+            <path d="M2 96L98 63V96Z" />
+            <g transform="rotate(-19 50 50)">
+              <path
+                d="M18 20H78Q88 20 90 30L93 46V60H85A12 12 0 0 0 61 60H39A12 12 0 0 0 15 60H8V30Q8 20 18 20ZM16 29V42H29V29ZM34 29V42H47V29ZM52 29V42H65V29ZM70 29V42H84L82 32Q81 29 78 29Z"
+              />
+              <path
+                d="M18.5 61a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0ZM23.94 61a3.06 3.06 0 1 0 6.12 0a3.06 3.06 0 1 0-6.12 0ZM64.5 61a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0ZM69.94 61a3.06 3.06 0 1 0 6.12 0a3.06 3.06 0 1 0-6.12 0Z"
+              />
+            </g></svg
+          >Uai, cadê o busão?</a
+        >
+        <a class="link" href="/">Voltar</a>
+      </header>
+      <main>
+        <article class="artigo">
+          <h1>Privacidade</h1>
+          <p>Atualizada em 22 de dezembro de 2026.</p>
+
+          <p>
+            <strong>Em uma frase:</strong> a extensão não coleta nenhum dado seu. O que você configura fica só
+            no seu navegador, e a única coisa que ela busca na internet é a posição dos ônibus: no feed
+            público da Prefeitura de Belo Horizonte ou, nas linhas metropolitanas, na página pública de
+            horários da Mobilibus.
+          </p>
+
+          <h2>O que a extensão guarda, e onde</h2>
+          <ul>
+            <li>
+              <strong>A sua configuração</strong>: o ponto, a linha, os minutos a pé até o ponto e o horário
+              habitual (se você informar). Fica no armazenamento local da extensão no seu navegador
+              (<code>chrome.storage.local</code>).
+            </li>
+            <li>
+              <strong>O estado do acompanhamento</strong>: a última leitura dos ônibus da sua linha e a
+              memória que a conta do tempo usa. Fica no armazenamento de sessão
+              (<code>chrome.storage.session</code>) e some quando você fecha o navegador.
+            </li>
+          </ul>
+          <p>Nada disso é enviado para lugar nenhum.</p>
+
+          <h2>O que sai do navegador</h2>
+          <p>
+            Só a leitura do feed público de posição dos ônibus da PBH (<code>temporeal.pbh.gov.br</code>), a
+            cada 30 segundos e apenas enquanto a extensão está acompanhando: por 30 minutos depois que você
+            abre o popup, ou na janela do seu horário habitual. É um pedido de leitura comum, sem o seu ponto,
+            a sua linha ou qualquer dado seu. Como em qualquer acesso a um site, o servidor da Prefeitura
+            recebe o endereço IP da conexão.
+          </p>
+          <p>
+            Nas <strong>linhas metropolitanas</strong> (DER-MG), a leitura vai para a página pública de
+            horários da Mobilibus (<code>editor.mobilibus.com</code>), com a mesma frequência e só enquanto
+            acompanha. Essa leitura é feita por linha, então leva o código da linha escolhida (não leva o
+            ponto nem dado seu). O servidor da Mobilibus também recebe o endereço IP da conexão.
+          </p>
+          <p>
+            Os dados de pontos e linhas já vêm dentro da extensão. Os de Belo Horizonte são da Prefeitura de
+            Belo Horizonte / SUMOB, em dados abertos com licença CC-BY; os das linhas metropolitanas vêm da
+            página pública de horários da Mobilibus, que opera os dados do sistema metropolitano.
+          </p>
+
+          <h2>O que não existe</h2>
+          <ul>
+            <li>Servidor próprio, conta ou cadastro.</li>
+            <li>Cookies, analytics, anúncios ou qualquer rastreamento.</li>
+            <li>Venda, compartilhamento ou transferência de dados para terceiros.</li>
+            <li>Acesso a abas, histórico ou ao conteúdo de outros sites.</li>
+          </ul>
+          <p>
+            As permissões pedidas são só <code>storage</code> (guardar a configuração),
+            <code>alarms</code> (consultar a cada 30 segundos) e acesso a
+            <code>https://temporeal.pbh.gov.br/*</code> e <code>https://editor.mobilibus.com/*</code>.
+          </p>
+
+          <h2>Como apagar</h2>
+          <p>
+            Desinstale a extensão: o Chrome apaga junto tudo o que ela guardou. Para só recomeçar a
+            configuração, clique no ícone, abra os ajustes e troque o ponto e a linha.
+          </p>
+
+          <h2>Contato</h2>
+          <p>
+            Dúvidas ou pedidos: escreva no
+            <a
+              href="https://github.com/iagoalvess/cade-o-busao/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub do projeto</a
+            >. O código é aberto (licença MIT), então dá para conferir tudo isto lá.
+          </p>
+          <p>
+            Este não é um aplicativo oficial da Prefeitura de Belo Horizonte, da SUMOB, da BHTrans, do DER-MG
+            ou da Mobilibus. Se esta política mudar, a data no topo muda junto.
+          </p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

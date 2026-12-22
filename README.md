@@ -4,7 +4,7 @@ Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas 
 
 Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
 
-![Popup da extensão com a linha 9202 no ponto da Avenida Amazonas 1518, sentido Pompeia: 4 min, depois 12 min, o balão "Corre que o trem já vem!", "Saia a pé às 15:48" e "Ônibus chega 15:50"](docs/img/popup.png)
+![Popup com a linha 9202 na Avenida Amazonas 1518, sentido Pompéia: 8 min, depois 16 e 27 min, "Pode esperar mais um pouco.", "Saia a pé às 15:49" e "Ônibus chega às 15:54"](docs/img/popup.png)
 
 ## Como instalar
 
@@ -24,7 +24,7 @@ As atualizações chegam sozinhas pela loja.
 - **Quando consulta:** abrir o popup liga o acompanhamento por 30 minutos. Se você informar um horário habitual (ex.: 18:00), ele também liga sozinho, de 30 min antes até 1 h depois. Fora disso, a extensão não consulta nada.
 - **O que consulta:** enquanto acompanha, a cada 30 segundos, o feed de posição dos ônibus da PBH (`temporeal.pbh.gov.br`), que traz a linha, o sentido e quantos metros cada ônibus já andou na viagem. Nas linhas metropolitanas, a posição vem da página pública da Mobilibus (`editor.mobilibus.com`), uma chamada por linha, com latitude e longitude; a extensão projeta a posição no traçado da linha para saber quantos metros o ônibus já andou ([`docs/rmbh.md`](docs/rmbh.md)).
 - **A conta:** para cada ônibus que ainda não passou pelo seu ponto, a extensão calcula a distância que falta pela rota (com as distâncias do GTFS) e converte em tempo pela tabela de horários daquele trecho e daquela faixa do dia. Esse tempo é corrigido pelo atraso recente do próprio ônibus, medido entre leituras seguidas. Sem tabela para o trecho, usa 15 km/h.
-- **O que mostra:** o ícone ganha um selo âmbar com os minutos do próximo ônibus (`já` quando falta menos de 1 min); o popup mostra o próximo ("Agora" quando já está chegando), os 2 seguintes e a hora de sair. Não há notificação do Chrome: quando o primeiro ônibus que dá para pegar fica a até a sua caminhada mais 2 min, o mascote do popup aparece correndo.
+- **O que mostra:** o ícone ganha um selo âmbar com os minutos do próximo ônibus (`já` quando falta menos de 1 min); o popup mostra o próximo ("Agora" quando já está chegando), os 2 seguintes e a hora de sair. Não há notificação do Chrome: quando o primeiro ônibus que dá para pegar fica a até a sua caminhada mais 2 min, o popup avisa que é hora de sair.
 - **Quando não dá:** sem leitura recente ou com o feed fora do ar, o selo mostra `?` e o popup explica; se nenhum ônibus vem antes do seu ponto, aparece "nenhum a caminho".
 
 A previsão é uma estimativa a partir da posição que os ônibus informam, não um horário garantido. A validação dos dados (o que é cada campo do feed, a calibração da distância e os limites) está em [`docs/fase-0.md`](docs/fase-0.md). Algoritmo final: ver [`docs/algoritmo-eta.md`](docs/algoritmo-eta.md).
@@ -39,13 +39,13 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 ## Estrutura do repositório
 
 ```
-extensao/   a extensão (WXT, React, TypeScript, Tailwind, Manifest V3)
+extensao/   a extensão (WXT, React, TypeScript, Manifest V3)
   entrypoints/   service worker (background.ts) e popup
   utils/         leitura do feed, conta do tempo, regras do ícone e do popup e armazenamento
-  public/        ícones, poses do mascote, fonte, dados/bh.json e dados/rmbh.json
+  public/        ícones, fotos, fontes, dados/bh.json e dados/rmbh.json
 dados/      scripts que transformam o GTFS da PBH (bh.json) e as linhas metropolitanas da Mobilibus (rmbh.json) nos JSON da extensão
-site/       página de apresentação (Vite, React, Tailwind), no Cloudflare Pages
-marca/      identidade visual: manual, tokens, mascote, ícones, logos e criativos
+site/       página de apresentação (Vite, React), no Cloudflare Pages; a demonstração usa as telas da extensão
+marca/      identidade visual: manual, cores, ícones e imagens de divulgação
 docs/       validação dos dados, decisões e imagens do README
 ```
 
@@ -74,8 +74,9 @@ Para testar a build no navegador: `chrome://extensions` → Modo do desenvolvedo
 - **Código:** [MIT](LICENSE). Pode usar, copiar e adaptar, mantendo o aviso de autoria.
 - **Dados:** Prefeitura de Belo Horizonte / SUMOB, Portal de Dados Abertos ([dados.pbh.gov.br](https://dados.pbh.gov.br)), conjuntos "GTFS" e "Tempo Real Ônibus - Coordenada atualizada", licença [Creative Commons Atribuição (CC-BY)](http://www.opendefinition.org/licenses/cc-by).
 - **Linhas metropolitanas:** página pública de horários da Mobilibus (Bus2) para o sistema metropolitano do DER-MG. Não é dado aberto com licença publicada; o levantamento está em [`docs/rmbh.md`](docs/rmbh.md).
-- **Fonte:** Plus Jakarta Sans, sob a SIL Open Font License 1.1 (licença em [`marca/fontes/`](marca/fontes/Plus-Jakarta-Sans-LICENSE.txt)).
-- **Mascote, ícones e marca:** feitos para este projeto, em [`marca/`](marca/manual.md).
+- **Fontes:** Inter e Source Serif 4, sob a SIL Open Font License 1.1 (licenças em [`site/public/fontes/`](site/public/fontes/)).
+- **Fotos:** Pedro Vilela / Ministério do Turismo (domínio público) e Felipe Fernandes Ladislau ([ônibus do MOVE](https://commons.wikimedia.org/wiki/File:Move_Articulado_BHTRANS.jpg), CC BY-SA 4.0).
+- **Ícones e marca:** feitos para este projeto, em [`marca/`](marca/manual.md).
 
 ## Aviso
 

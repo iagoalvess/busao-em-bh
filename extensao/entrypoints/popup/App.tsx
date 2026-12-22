@@ -8,11 +8,10 @@ import {
 } from '@/utils/armazenamento'
 import { executarCiclo, ligarAoAbrir } from '@/utils/ciclo'
 import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
-import { NOME_DO_PRODUTO } from '@/utils/produto'
 import { Ajustes } from './Ajustes'
 import { Configurar } from './Configurar'
-import { Mascote } from './componentes'
-import { CabecalhoPrincipal, Principal } from './Principal'
+import { Topo } from './componentes'
+import { Principal } from './Principal'
 
 type Tela = 'principal' | 'ajustes' | 'configurar'
 const INTERVALO_MS = 30_000
@@ -74,18 +73,18 @@ export function App() {
     setTela('principal')
   }
 
+  const ponto = dados?.ok && config ? dados.dados.pontos.find((p) => p.id === config.pontoId) : undefined
+  const padrao = dados?.ok && config ? padroesPorId(dados.dados, config.padraoIds)[0] : undefined
+
   // Chamada como função, não como componente, para não remontar as telas a cada atualização.
   const corpo = () => {
-    if (dados === null || config === undefined) return <p className="text-suave text-sm">Carregando…</p>
+    if (dados === null || config === undefined) return <p className="pop-vazio">Carregando…</p>
     if (!dados.ok) {
       return (
-        <div className="flex items-center gap-3">
-          <Mascote pose="confuso" tamanho={56} />
-          <p className="text-sm">
-            Não deu para abrir os dados dos pontos e linhas.
-            <small className="text-suave block">{dados.detalhe}</small>
-          </p>
-        </div>
+        <>
+          <h2>Algo deu errado</h2>
+          <p>Não deu para abrir a lista de pontos e linhas. Feche e abra de novo.</p>
+        </>
       )
     }
     if (!config || tela === 'configurar') {
@@ -102,6 +101,7 @@ export function App() {
       return (
         <Ajustes
           config={config}
+          resumo={[padrao?.linha, ponto?.nome].filter(Boolean).join(' · ')}
           aoMudar={(c) => void guardar(c)}
           aoTrocarPonto={() => setTela('configurar')}
           aoVoltar={() => setTela('principal')}
@@ -110,9 +110,9 @@ export function App() {
     }
     return (
       <Principal
-        config={config}
-        ponto={dados.dados.pontos.find((p) => p.id === config.pontoId)}
-        padrao={padroesPorId(dados.dados, config.padraoIds)[0]}
+        caminhadaMin={config.caminhadaMin}
+        ponto={ponto}
+        padrao={padrao}
         consulta={consulta}
         consultando={consultando}
         agora={agora}
@@ -120,18 +120,10 @@ export function App() {
     )
   }
 
+  const naPrincipal = dados?.ok && config && tela === 'principal'
   return (
-    <main className="bg-fundo text-texto w-[340px] p-4">
-      <header className="mb-3 flex items-center justify-between gap-2">
-        <h1 className="text-base font-extrabold tracking-tight">{NOME_DO_PRODUTO}</h1>
-        {dados?.ok && config && tela === 'principal' && (
-          <CabecalhoPrincipal
-            consulta={consulta}
-            consultando={consultando}
-            aoAbrirAjustes={() => setTela('ajustes')}
-          />
-        )}
-      </header>
+    <main className="pop">
+      <Topo aoAbrirAjustes={naPrincipal ? () => setTela('ajustes') : undefined} />
       {corpo()}
     </main>
   )

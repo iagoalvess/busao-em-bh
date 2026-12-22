@@ -16,8 +16,6 @@ export interface Configuracao {
   horarioHabitual: string | null
 }
 
-export const CAMINHADA_PADRAO_MIN = 5
-
 /** Estado do acompanhamento: o "acompanhar" de 1 h que o popup liga e o "parar". */
 export type EstadoManual = EstadoDoManual
 

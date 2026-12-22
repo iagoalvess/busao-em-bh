@@ -9,8 +9,8 @@ import {
   type Alvo,
   coresDoBadge,
   decidirAcompanhamento,
+  fraseDeSair,
   horaDeSairAgora,
-  poseDoMascote,
   proximoInicioHabitual,
   textoAlvoSemSinal,
   textoBadge,
@@ -238,10 +238,21 @@ describe('horaDeSairAgora', () => {
   })
 })
 
-describe('poseDoMascote', () => {
-  it('"correndo" na hora de sair, "chegando" antes', () => {
-    expect(poseDoMascote({ tipo: 'chegadas', chegadas: [chegada('A', 400)] }, 5)).toBe('correndo')
-    expect(poseDoMascote({ tipo: 'chegadas', chegadas: [chegada('A', 900)] }, 5)).toBe('chegando')
+describe('fraseDeSair', () => {
+  it('espera, corre, mira no seguinte ou avisa que não dá', () => {
+    expect(fraseDeSair([chegada('A', 900)], 5)).toBe('Pode esperar mais um pouco.')
+    expect(fraseDeSair([chegada('A', 400)], 5)).toBe('Corre que o trem já vem!')
+    expect(fraseDeSair([chegada('A', 60), chegada('B', 400)], 5)).toBe('Corre que dá para pegar o seguinte!')
+    expect(fraseDeSair([chegada('A', 60), chegada('B', 900)], 5)).toBe('Este não dá mais. Vá no seguinte.')
+    expect(fraseDeSair([chegada('A', 60)], 5)).toBe('Com 5 min a pé, não dá tempo de pegar este.')
+    expect(fraseDeSair([chegada('A', 60), chegada('B', 90)], 5)).toBe(
+      'Com 5 min a pé, não dá tempo de pegar nenhum destes.',
+    )
+  })
+
+  it('o do ponto final antes do que está em destaque não vira "seguinte"', () => {
+    const lista = [chegada('T', 600, { situacao: 'no-terminal' }), chegada('A', 900)]
+    expect(fraseDeSair(lista, 5)).toBe('Pode esperar mais um pouco.')
   })
 })
 

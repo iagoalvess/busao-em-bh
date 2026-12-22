@@ -1,39 +1,37 @@
-@import 'tailwindcss';
+/* Cores e fontes iguais às dos outros projetos de BH (site/src/estilo.css). O popup segue o tema do sistema. */
+@import './popup.css';
 
-/* Plus Jakarta Sans variável (OFL), copiada de marca/fontes para public/fontes. */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Inter';
+  font-weight: 100 900;
+  src: url('/fontes/inter.woff2') format('woff2');
 }
-
-/* Paleta da marca (marca/marca.json). Os mesmos tokens estão em site/src/estilo.css. */
-@theme {
-  --color-fundo: #f5f1e8;
-  --color-cartao: #fffdf8;
-  --color-texto: #12263f;
-  --color-marca: #12263f;
-  --color-suave: #55606b;
-  --color-linha: #d9d3c7;
-  --color-acao: #ffb020;
-  --color-cinza: #a7a59d;
-
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+@font-face {
+  font-family: 'Serifa';
+  font-weight: 200 900;
+  src: url('/fontes/serifa.woff2') format('woff2');
 }
-
-/* Mesmos pesos da landing (site/src/estilo.css): texto médio, títulos 800 com letras juntas. */
-@layer base {
-  body {
-    font-weight: 500;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
+:root {
+  color-scheme: light dark;
+  --sans: Inter, Arial, sans-serif;
+  --serif: Serifa, Georgia, serif;
+  --texto: light-dark(#111, #fff);
+  --texto-2: light-dark(#454545, #c3c3c3);
+  --texto-3: light-dark(#5e5e5e, #9a9a9a);
+  --caixa: light-dark(#fff, #0b0b0b);
+  --superficie: light-dark(#e8e8e8, #141414);
+  --botao: light-dark(#e6e6e6, #222);
+  --botao-hover: light-dark(#d2d2d2, #383838);
+  --forte: light-dark(#111, #fff);
+  --forte-hover: light-dark(#383838, #ddd);
+  --contra: light-dark(#fff, #0b0b0b);
+  --foco: light-dark(#111, #fff);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 360px;
+  margin: 0;
+  background: var(--caixa);
 }

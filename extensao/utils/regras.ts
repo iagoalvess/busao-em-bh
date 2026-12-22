@@ -10,6 +10,7 @@ export const DEPOIS_DO_HABITUAL_MIN = 60
 export const DURACAO_MANUAL_MS = 30 * MINUTO_MS
 /** "Hora de sair" quando o ônibus que dá para pegar está a (caminhada + isto) minutos. */
 export const FOLGA_SAIDA_MIN = 2
+export const CAMINHADA_PADRAO_MIN = 5
 
 // ---------- Quando acompanhar ----------
 
@@ -173,11 +174,11 @@ export function textoBadge(situacao: Situacao): string {
   }
 }
 
-/** Âmbar do letreiro; cinza da frota com "?" quando o feed cai ou não há sinal (PLANO §4). */
+/** Âmbar do letreiro; cinza com "?" quando o feed cai ou não há sinal (PLANO §4). */
 export function coresDoBadge(situacao: Situacao): { fundo: string; texto: string } {
   return situacao.tipo === 'fora-do-ar' || situacao.tipo === 'sem-sinal'
-    ? { fundo: '#A7A59D', texto: '#12263F' }
-    : { fundo: '#FFB020', texto: '#12263F' }
+    ? { fundo: '#A7A59D', texto: '#0B0B0B' }
+    : { fundo: '#FFB020', texto: '#0B0B0B' }
 }
 
 /** Quando sair para pegar o ônibus que chega em `segundos`. */
@@ -196,19 +197,15 @@ export function horaDeSairAgora(chegadas: readonly Chegada[], caminhadaMin: numb
   return onibus !== null && onibus.segundos <= (caminhadaMin + FOLGA_SAIDA_MIN) * 60
 }
 
-export type Pose = 'esperando' | 'chegando' | 'correndo' | 'dormindo' | 'confuso'
-
-export function poseDoMascote(situacao: Situacao | null, caminhadaMin: number): Pose {
-  if (!situacao) return 'esperando'
-  switch (situacao.tipo) {
-    case 'chegadas':
-      return horaDeSairAgora(situacao.chegadas, caminhadaMin) ? 'correndo' : 'chegando'
-    case 'nenhum-a-caminho':
-      return 'esperando'
-    case 'fora-de-operacao':
-      return 'dormindo'
-    case 'sem-sinal':
-    case 'fora-do-ar':
-      return 'confuso'
+/** Frase do popup que diz o que fazer agora: esperar, sair ou mirar no ônibus seguinte. */
+export function fraseDeSair(chegadas: readonly Chegada[], caminhadaMin: number): string {
+  if (!onibusParaSair(chegadas, caminhadaMin)) {
+    return `Com ${caminhadaMin} min a pé, não dá tempo de pegar ${chegadas.length > 1 ? 'nenhum destes' : 'este'}.`
   }
+  // O número grande da tela é o do badge; se ele não dá mais, a hora de sair é a do seguinte.
+  const perdeu = (chegadaDoBadge(chegadas)?.segundos ?? 0) < caminhadaMin * 60
+  if (horaDeSairAgora(chegadas, caminhadaMin)) {
+    return perdeu ? 'Corre que dá para pegar o seguinte!' : 'Corre que o trem já vem!'
+  }
+  return perdeu ? 'Este não dá mais. Vá no seguinte.' : 'Pode esperar mais um pouco.'
 }

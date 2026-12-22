@@ -1,0 +1,355 @@
+/*
+  As telas do popup. Usado pela extensão e pela demonstração do site (site/src/componentes/Demonstracao.tsx),
+  por isso tudo fica dentro de .pop e as cores vêm de variáveis: as da extensão estão em estilo.css, as do
+  site em site/src/estilo.css. O âmbar é o do letreiro dos ônibus: só no número da linha e no selo do ícone.
+*/
+.pop {
+  --ambar: #ffb020;
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  padding: 12px;
+  background: var(--caixa);
+  color: var(--texto);
+  font: 400 15px/1.45 var(--sans);
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+.pop :is(h2, p) {
+  margin: 0;
+}
+.pop :is(button, input) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--botao);
+  color: var(--texto);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.pop button {
+  cursor: pointer;
+}
+.pop button:hover {
+  background: var(--botao-hover);
+}
+.pop button:active {
+  transform: scale(0.98);
+}
+.pop :focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.pop button.forte {
+  background: var(--forte);
+  color: var(--contra);
+}
+.pop button.forte:hover {
+  background: var(--forte-hover);
+}
+.pop-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-bottom: 10px;
+  padding: 0 2px 0 6px;
+  font: 400 20px var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop-topo h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.pop-topo svg {
+  flex: none;
+}
+.pop .redondo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Foto com a linha, o ponto e os minutos. Claro sobre a foto nos dois temas. */
+.pop-foto {
+  --foco: #fff;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 272px;
+  padding: 16px 18px 18px;
+  color: #fff;
+}
+/* A máscara junta a foto e o escurecido antes de arredondar: um a um, a foto clara vaza num fio na borda. */
+.pop-foto > i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 22px;
+  mask: linear-gradient(#000 0 0);
+}
+.pop-foto > i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#000a, #0005 38%, #000d),
+    #171717 var(--foto) center / cover;
+}
+.pop-onde {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.pop-onde small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.pop-letreiro {
+  flex: none;
+  min-width: 58px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: #0b0b0b;
+  color: var(--ambar);
+  font: 700 16px/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.pop-num {
+  font: 400 92px/0.86 var(--serif);
+  letter-spacing: -0.07em;
+}
+.pop-num small {
+  font-size: 38px;
+  letter-spacing: -0.05em;
+}
+.pop-num.agora {
+  font-size: 76px;
+  line-height: 1;
+}
+.pop-num.texto {
+  font-size: 38px;
+  line-height: 1;
+}
+.pop .pop-num + p {
+  margin-top: 10px;
+  padding-right: 34px;
+  text-wrap: balance;
+}
+.pop .pop-frase {
+  padding: 16px 8px 12px;
+  font: 400 21px/1.15 var(--serif);
+  letter-spacing: -0.04em;
+}
+.pop-horas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pop-horas div {
+  padding: 13px 16px;
+  border-radius: 20px;
+  background: var(--superficie);
+}
+.pop-horas div:first-child {
+  background: var(--forte);
+  color: var(--contra);
+}
+.pop-horas small {
+  display: block;
+  font-size: 13px;
+}
+.pop-horas b {
+  font: 400 32px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop-sumiu {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--superficie);
+  font-size: 14px;
+}
+.pop .pop-pe {
+  min-height: 35px;
+  padding: 12px 8px 4px;
+  color: var(--texto-3);
+  font-size: 13px;
+}
+
+/* Crédito da foto: o mesmo ⓘ dos outros projetos */
+.pop .attr {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+}
+.pop .attr .info,
+.pop .attr .info:hover {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(255 255 255 / 0.82);
+}
+.pop .info svg {
+  filter: drop-shadow(0 1px 2px #000b) drop-shadow(0 0 1px #0008);
+}
+.pop .attr span {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  display: none;
+  width: 215px;
+  padding: 14px;
+  border-radius: 15px;
+  background: #101010ed;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pop .attr:hover span,
+.pop .attr:focus-within span {
+  display: block;
+}
+
+/* Escolher ponto e linha, ajustes */
+.pop h2 {
+  margin: 8px 8px 4px;
+  font: 400 32px/1.02 var(--serif);
+  letter-spacing: -0.055em;
+  text-align: left;
+}
+.pop h2 + p {
+  margin: 0 8px 16px;
+  color: var(--texto-2);
+}
+.pop .pop-busca {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  background: var(--superficie);
+  font-size: 16px;
+}
+.pop .pop-busca::placeholder {
+  color: var(--texto-3);
+  opacity: 1;
+}
+.pop-lista {
+  display: grid;
+  gap: 4px;
+  max-height: 290px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: 20px;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.pop .pop-lista button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: none;
+  line-height: 1.25;
+  text-align: left;
+}
+.pop .pop-lista button:hover {
+  background: var(--superficie);
+}
+.pop .pop-lista button:focus-visible {
+  outline-offset: -3px;
+}
+.pop-lista small,
+.pop-campo small {
+  display: block;
+  color: var(--texto-3);
+  font-size: 13px;
+}
+.pop .pop-vazio {
+  padding: 14px;
+  color: var(--texto-2);
+}
+.pop-campo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 14px 14px 14px 18px;
+  border-radius: 22px;
+  background: var(--superficie);
+  line-height: 1.3;
+}
+.pop .pop-campo input[type='time'] {
+  flex: none;
+  width: 116px;
+  height: 44px;
+  padding: 0 12px;
+}
+.pop-mais {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pop .pop-mais button {
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  font-size: 20px;
+}
+.pop .pop-mais input {
+  width: 44px;
+  padding: 0;
+  background: none;
+  font: 400 28px var(--serif);
+  text-align: center;
+  appearance: textfield;
+}
+.pop .pop-mais input::-webkit-inner-spin-button {
+  display: none;
+}
+.pop-acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pop .pop-acoes button {
+  flex: 1;
+  height: 50px;
+  font-weight: 500;
+}
+.pop .pop-acoes .volta:not(:only-child) {
+  flex: 0 0 96px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pop button {
+    transition: background 0.25s;
+  }
+}
