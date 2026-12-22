@@ -1,0 +1,12 @@
+# Cabeçalhos do Cloudflare Pages, iguais aos do Morar onde, uai?. O site só carrega arquivos do próprio domínio.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Arquivos do build com hash no nome: nunca mudam.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

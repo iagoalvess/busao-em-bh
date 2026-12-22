@@ -55,6 +55,8 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
     abrir: (nova) => {
       setTela(nova)
       dialogo.current?.showModal()
+      // No ✕, senão o anel de foco parece um segundo tema ativo.
+      dialogo.current?.querySelector<HTMLElement>('.menu-x')?.focus()
     },
   }))
 
@@ -118,6 +120,7 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
             <button type="button" onClick={() => setTela('privacidade')}>
               Privacidade
             </button>
+            <a href="https://vida-em-bh.pages.dev/">Outros projetos de BH</a>
           </div>
         </>
       )}
