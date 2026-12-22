@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Ajustes } from '@/entrypoints/popup/Ajustes'
 import { Configurar } from '@/entrypoints/popup/Configurar'
 import { Principal } from '@/entrypoints/popup/Principal'
@@ -11,15 +11,19 @@ import { DADOS, PONTO_INICIAL } from './amostra'
 type Tela = 'ponto' | 'linha' | 'tempo' | 'principal' | 'ajustes'
 
 const PASSOS: { tela: Tela; titulo: string; texto: string }[] = [
-  { tela: 'ponto', titulo: 'Escolha o ponto', texto: 'Procure pelo endereço, do jeito que você fala.' },
-  { tela: 'linha', titulo: 'Escolha a linha', texto: 'Só aparecem as que passam no seu ponto.' },
-  { tela: 'tempo', titulo: 'Diga quanto anda', texto: 'Os minutos a pé até o ponto entram na conta.' },
-  { tela: 'principal', titulo: 'Saia na hora certa', texto: 'Veja quando o ônibus chega e quando levantar.' },
+  { tela: 'ponto', titulo: 'Escolha o ponto', texto: 'Procure pelo endereço.' },
+  { tela: 'linha', titulo: 'Escolha a linha', texto: 'Só as que passam no seu ponto.' },
+  { tela: 'tempo', titulo: 'Diga quanto anda', texto: 'Os minutos a pé entram na conta.' },
+  { tela: 'principal', titulo: 'Saia na hora certa', texto: 'Veja a hora de levantar.' },
 ]
 
 const MINUTO_MS = 60_000
 /** Cada minuto da demonstração dura isto. */
 const PASSO_MS = 3000
+/** Quanto tempo cada passo fica na tela antes de ir sozinho para o próximo; o último mostra o relógio correndo. */
+const TROCA_MS = 4000
+const TROCA_FINAL_MS = 9500
+const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const COMECO = { agora: Date.UTC(2026, 11, 22, 18, 46), minutos: [8, 16, 27] }
 
 function umMinutoDepois({ agora, minutos }: typeof COMECO): typeof COMECO {
@@ -40,7 +44,7 @@ export function SeloDaBarra({ texto, grande = false }: { texto: string; grande?:
 
 /** As telas de verdade da extensão, com pontos e linhas de amostra e um relógio que corre sozinho. */
 export function Demonstracao() {
-  const [tela, setTela] = useState<Tela>('principal')
+  const [tela, setTela] = useState<Tela>(() => (semMovimento() ? 'principal' : 'ponto'))
   const [config, setConfig] = useState<Configuracao>(() => ({
     pontoId: PONTO_INICIAL,
     padraoIds: ['9202'],
@@ -49,12 +53,44 @@ export function Demonstracao() {
   }))
   const [relogio, setRelogio] = useState(COMECO)
   const [mexendo, setMexendo] = useState(false)
-  /** Muda quando a pessoa clica num passo, para a tela de escolha recomeçar dali. */
+  /** Muda a cada troca de passo, para a tela de escolha recomeçar dali. */
   const [vez, setVez] = useState(0)
 
-  const andando = tela === 'principal' && !mexendo
+  /** Os passos trocam sozinhos até a pessoa clicar em alguma coisa, e só com a demonstração à vista. */
+  const [sozinha, setSozinha] = useState(true)
+  const [aVista, setAVista] = useState(false)
+  const raiz = useRef<HTMLDivElement>(null)
+
+  const mostrar = (nova: Tela) => {
+    setTela(nova)
+    setVez((v) => v + 1)
+  }
+
   useEffect(() => {
-    if (!andando || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!raiz.current) return
+    const vigia = new IntersectionObserver(([e]) => setAVista(!!e?.isIntersecting), { threshold: 0.3 })
+    vigia.observe(raiz.current)
+    return () => vigia.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!sozinha || !aVista || mexendo || semMovimento()) return
+    const i = PASSOS.findIndex((p) => p.tela === tela)
+    const proximo = PASSOS[(i + 1) % PASSOS.length]!.tela
+    const id = setTimeout(
+      () => {
+        if (proximo === 'principal') setRelogio(COMECO)
+        setTela(proximo)
+        setVez((v) => v + 1)
+      },
+      tela === 'principal' ? TROCA_FINAL_MS : TROCA_MS,
+    )
+    return () => clearTimeout(id)
+  }, [sozinha, aVista, mexendo, tela])
+
+  const andando = tela === 'principal' && aVista && !mexendo
+  useEffect(() => {
+    if (!andando || semMovimento()) return
     const id = setInterval(() => setRelogio(umMinutoDepois), PASSO_MS)
     return () => clearInterval(id)
   }, [andando])
@@ -78,30 +114,24 @@ export function Demonstracao() {
   }
 
   return (
-    <div className="demo">
+    <div
+      className="demo"
+      ref={raiz}
+      onClickCapture={() => setSozinha(false)}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setMexendo(true)}
+      onPointerLeave={() => setMexendo(false)}
+      onFocus={() => setMexendo(true)}
+      onBlur={() => setMexendo(false)}
+    >
       <div className="passos">
         {PASSOS.map((p) => (
-          <button
-            key={p.tela}
-            type="button"
-            aria-pressed={tela === p.tela}
-            onClick={() => {
-              setTela(p.tela)
-              setVez((v) => v + 1)
-            }}
-          >
+          <button key={p.tela} type="button" aria-pressed={tela === p.tela} onClick={() => mostrar(p.tela)}>
             <b>{p.titulo}</b>
             <span>{p.texto}</span>
           </button>
         ))}
       </div>
-      <div
-        className="janela"
-        onPointerEnter={() => setMexendo(true)}
-        onPointerLeave={() => setMexendo(false)}
-        onFocus={() => setMexendo(true)}
-        onBlur={() => setMexendo(false)}
-      >
+      <div className="janela">
         <div className="barra" aria-hidden="true">
           <i />
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">

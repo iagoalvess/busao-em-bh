@@ -9,9 +9,9 @@ const FATOS = [
   { titulo: 'Sem distração', texto: 'Sem mapa, sem notícia e sem propaganda.' },
   {
     titulo: 'Posição de cada ônibus',
-    texto: 'A conta é refeita a cada 30 segundos enquanto você acompanha.',
+    texto: 'A conta é refeita a cada 30 segundos.',
   },
-  { titulo: 'Sem cadastro', texto: 'Seu ponto e sua linha ficam guardados só no seu computador.' },
+  { titulo: 'Sem cadastro', texto: 'Seu ponto e sua linha ficam no seu computador.' },
   { titulo: 'BH e Grande BH', texto: 'Linhas da capital e as que ligam BH às cidades vizinhas.' },
 ]
 

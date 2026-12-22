@@ -107,15 +107,13 @@ main:not(.pop) {
   padding-top: 112px;
 }
 .titulo {
-  max-width: 17ch;
   margin: 0 auto;
-  font-size: clamp(38px, 5.2vw, 72px);
+  font-size: clamp(38px, 4.6vw, 60px);
   line-height: 1.02;
   text-align: center;
   text-wrap: balance;
 }
 .lead {
-  max-width: 52ch;
   margin: 20px auto 44px;
   color: var(--texto-2);
   font-size: 19px;
@@ -462,7 +460,8 @@ details p {
     border-radius: 26px;
   }
   .janela {
-    min-height: 0;
+    /* A tela mais alta da demonstração: sem isto a página pula a cada troca. */
+    min-height: 600px;
     border-radius: 32px;
   }
   .barra {
