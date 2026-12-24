@@ -102,6 +102,59 @@ main:not(.pop) {
   transform: scale(0.98);
 }
 
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.abrir.segunda {
+  padding: 0 24px;
+  background: #ffffff24;
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+.abrir.segunda:hover {
+  background: #ffffff3d;
+}
+/* Na abertura: como os minutos ficam no alto da tela */
+.na-tela {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 330px;
+  padding: 16px;
+  border-radius: 28px;
+  background: #101010ed;
+  color: #c3c3c3;
+  font-size: 15px;
+  text-decoration: none;
+}
+.na-tela .barra {
+  height: 54px;
+  padding: 0 20px 0 10px;
+  border-radius: 14px;
+  background: #242424;
+}
+.na-tela .barra > i {
+  height: 30px;
+  background: #161616;
+}
+.na-tela strong {
+  display: block;
+  margin: 16px 6px 4px;
+  color: #fff;
+  font: 400 25px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.na-tela > span:last-child {
+  display: block;
+  margin: 0 6px;
+}
+.na-tela u {
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
 /* Seções */
 .bloco {
   padding-top: 112px;
@@ -194,7 +247,7 @@ h3 {
   text-align: center;
 }
 
-/* Para instalar no computador: um bloco, texto de um lado e a janelinha do outro */
+/* Para adicionar ao navegador: um bloco, texto de um lado e a janelinha do outro */
 .pc {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -486,6 +539,12 @@ details p {
   color: var(--texto);
 }
 
+/* Em tela menor, o cartão cobriria o ônibus da foto. */
+@media (max-width: 1280px) {
+  .na-tela {
+    display: none;
+  }
+}
 @media (max-width: 1080px) {
   .pc,
   .duo {
@@ -549,7 +608,7 @@ details p {
     flex-direction: column;
     padding: 0 12px;
   }
-  /* No celular não dá para instalar: o convite do computador fica no fim. */
+  /* No celular não dá para adicionar: o convite do computador fica no fim. */
   #computador {
     order: 1;
   }
@@ -601,6 +660,7 @@ details p {
   }
   .pc-tela,
   .pc-texto .abrir,
+  .abrir.segunda,
   .so-pc {
     display: none;
   }
