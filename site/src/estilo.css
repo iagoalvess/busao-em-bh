@@ -435,36 +435,7 @@ h3 {
   text-align: center;
 }
 
-.duo {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 24px;
-}
-.duo .projeto {
-  min-height: 560px;
-  padding: 44px;
-}
-.duo .projeto h2 {
-  font-size: clamp(40px, 4.6vw, 64px);
-}
-.fatos {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.fatos {
-  grid-auto-rows: 1fr;
-}
-.fatos li {
-  display: grid;
-  align-content: center;
-  padding: 28px 32px;
-  border-radius: 32px;
-  background: var(--superficie);
-}
-:is(.fatos, .pergs) p {
+.pergs p {
   color: var(--texto-2);
 }
 .pergs {
@@ -546,8 +517,7 @@ details p {
   }
 }
 @media (max-width: 1080px) {
-  .pc,
-  .duo {
+  .pc {
     grid-template-columns: minmax(0, 1fr);
   }
   .pc-tela {
@@ -604,16 +574,7 @@ details p {
     padding-bottom: 24px;
   }
   main:not(.pop) {
-    display: flex;
-    flex-direction: column;
     padding: 0 12px;
-  }
-  /* No celular não dá para adicionar: o convite do computador fica no fim. */
-  #computador {
-    order: 1;
-  }
-  #perguntas {
-    order: 2;
   }
   .artigo {
     padding: 24px 12px;
@@ -666,10 +627,6 @@ details p {
   }
   .so-cel {
     display: block;
-  }
-  .duo .projeto {
-    min-height: 380px;
-    padding: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

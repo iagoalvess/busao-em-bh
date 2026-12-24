@@ -7,13 +7,6 @@ import { Menu, type MenuAberto } from './componentes/Menu'
 
 const LOJA = 'https://chromewebstore.google.com/detail/pogejglcemhnapdohibimdbdihnfkmga'
 
-const FATOS = [
-  { titulo: 'Só o seu ônibus', texto: 'O mapa mostra a sua linha. Sem notícia e sem propaganda.' },
-  { titulo: 'Posição de cada ônibus', texto: 'A conta é refeita a cada 30 segundos.' },
-  { titulo: 'Direto no celular', texto: 'Abra a página e pronto. Não precisa instalar nada.' },
-  { titulo: 'Sem cadastro', texto: 'Seu ponto e sua linha ficam no seu aparelho.' },
-]
-
 const PERGUNTAS = [
   {
     pergunta: 'Preciso instalar alguma coisa?',
@@ -123,29 +116,6 @@ export function App() {
               </div>
               <Janelinha />
             </div>
-          </section>
-
-          <section className="bloco duo">
-            <div className="projeto">
-              <picture>
-                <img src="/fotos/estacao.webp" alt="Praça da Estação" loading="lazy" />
-              </picture>
-              <div>
-                <h2>Um número. Uma decisão.</h2>
-                <p>Quantos minutos faltam e a que horas ele chega.</p>
-              </div>
-              <Credito>
-                Praça da Estação · Foto de Pedro Vilela / Ministério do Turismo. Domínio público.
-              </Credito>
-            </div>
-            <ul className="fatos">
-              {FATOS.map((f) => (
-                <li key={f.titulo}>
-                  <h3>{f.titulo}</h3>
-                  <p>{f.texto}</p>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section className="bloco" id="perguntas">
