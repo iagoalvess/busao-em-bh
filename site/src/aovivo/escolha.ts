@@ -16,7 +16,7 @@ export function lerEscolha(texto: string | null): Escolha | null {
     return {
       pontoId: e.pontoId,
       linha:
-        typeof l?.numero === 'string' && /^[\w-]+$/.test(l.numero) && (l.sentido === 0 || l.sentido === 1)
+        typeof l?.numero === 'string' && /^[\w -]+$/.test(l.numero) && (l.sentido === 0 || l.sentido === 1)
           ? { numero: l.numero, sentido: l.sentido }
           : null,
     }

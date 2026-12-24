@@ -1,10 +1,11 @@
 // O acompanhamento na página: a mesma conta da extensão (passoDoCiclo), com o feed vindo de
-// functions/api/onibus.js. Consulta só com a página à vista e por 30 min, para não gastar à toa.
+// functions/api/ (onibus.js, linhas de BH; metropolitanos.js, as demais). Consulta só com a página à vista e por 30 min, para não gastar à toa.
 import { useCallback, useEffect, useState } from 'react'
 import type { UltimaConsulta } from '@/utils/armazenamento'
 import { onibusNoMapa, type OnibusNoMapa } from '@/mapa/cena'
 import { memoriaVazia, type AlvoDoGrupo } from '@/utils/eta'
 import { buscarFeed } from '@/utils/feed'
+import { buscarFeedMobilibus } from '@/utils/feed-mobilibus'
 import { passoDoCiclo, type EstadoDoCiclo } from '@/utils/passo'
 
 const INTERVALO_MS = 30_000
@@ -12,6 +13,12 @@ const INTERVALO_MS = 30_000
 const INTERVALO_LONGE_MS = 60_000
 const LONGE_S = 15 * 60
 const DURACAO_MS = 30 * 60_000
+
+/** A mesma chamada da extensão à Mobilibus, pela nossa função. */
+const pelaFuncao: typeof fetch = (_, init) => {
+  const { route } = JSON.parse(String(init?.body)) as { route: string }
+  return fetch(`/api/metropolitanos?rota=${route}`, { signal: init?.signal ?? null })
+}
 
 export interface Acompanhamento {
   consulta: UltimaConsulta | null
@@ -60,7 +67,14 @@ export function useAcompanhar(alvos: AlvoDoGrupo[] | null): Acompanhamento {
       }
       ocupado = true
       // Os dois sentidos: a troca de SV sem zerar o DT só aparece assim (extensao/utils/ciclo.ts).
-      const feed = await buscarFeed({ nl, sv: [1, 2] }, Date.now(), fetch, endereco)
+      const feed = alvos[0]?.padrao.mobilibus
+        ? await buscarFeedMobilibus(
+            alvos.map((a) => a.padrao),
+            estado.memoria,
+            Date.now(),
+            pelaFuncao,
+          )
+        : await buscarFeed({ nl, sv: [1, 2] }, Date.now(), fetch, endereco)
       ocupado = false
       if (cancelado) return
       const agora = Date.now()

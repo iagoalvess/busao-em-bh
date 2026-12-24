@@ -21,7 +21,7 @@ const PERGUNTAS: { pergunta: string; resposta: string; soPc?: boolean }[] = [
   {
     pergunta: 'Tem ônibus metropolitano?',
     resposta:
-      'Nesta página, só as linhas de BH. A versão para o navegador do computador também tem as metropolitanas, como as de Contagem, Betim e Nova Lima.',
+      'Sim, as que ligam BH às cidades vizinhas, como Contagem, Betim e Nova Lima. As linhas que rodam só dentro dessas cidades ainda não.',
   },
   {
     pergunta: 'Preciso pagar ou instalar?',

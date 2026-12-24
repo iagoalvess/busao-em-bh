@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { memoriaVazia } from './eta'
-import { juntarDados } from './dados'
+import { juntarDados } from './juntar-dados'
 import { montarTracado, projetar } from './rota'
 import { lerVeiculos } from './feed-mobilibus'
 import { passoDoCiclo } from './passo'

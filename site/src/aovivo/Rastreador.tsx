@@ -55,10 +55,11 @@ export function Rastreador() {
   const sentido = escolha?.linha?.sentido
   const dados = linha && linha.numero === numero ? linha.dados : null
 
-  // A linha pode ter várias sublinhas passando no ponto: todas contam, como na extensão.
+  // A linha pode ter várias sublinhas passando no ponto: todas contam, como na extensão. Nas metropolitanas,
+  // a opção do ponto junta os dois sentidos (linhasDoPonto).
   const alvos = useMemo(() => {
     if (!dados || !pontoId) return null
-    const opcao = linhasDoPonto(dados, pontoId).find((o) => o.padroes[0]?.sentido === sentido)
+    const opcao = linhasDoPonto(dados, pontoId).find((o) => o.padroes.some((p) => p.sentido === sentido))
     return opcao
       ? montarAlvos(
           dados,
@@ -72,7 +73,9 @@ export function Rastreador() {
   // O desenho é o da variação do próximo ônibus; sem ônibus, o da primeira.
   const padraoId = onibus[0]?.padraoId ?? alvos?.[0]?.padrao.id
   const trajeto = useMemo(() => {
-    const codigo = padraoId ? dados?.tracados[padraoId] : undefined
+    const codigo =
+      padraoId &&
+      (dados?.tracados[padraoId] ?? dados?.padroes.find((p) => p.id === padraoId)?.mobilibus?.tracado)
     return codigo ? montarTrajeto(codigo) : null
   }, [dados, padraoId])
   const cena = useMemo(

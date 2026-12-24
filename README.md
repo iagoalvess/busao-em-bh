@@ -31,7 +31,7 @@ As atualizações chegam sozinhas pela loja.
 
 ### Na página
 
-A Prefeitura não deixa outro site ler o feed pelo navegador (falta o CORS). Por isso a página usa uma função pequena no Cloudflare, [`functions/api/onibus.js`](functions/api/onibus.js): ela busca o arquivo, guarda por 20 segundos e devolve só os ônibus da linha pedida. A conta dos minutos é a mesma da extensão e roda no navegador. O mapa usa MapLibre com as ruas do OpenFreeMap. As linhas metropolitanas ficam só na extensão.
+A Prefeitura não deixa outro site ler o feed pelo navegador (falta o CORS). Por isso a página usa uma função pequena no Cloudflare, [`functions/api/onibus.js`](functions/api/onibus.js): ela busca o arquivo, guarda por 20 segundos e devolve só os ônibus da linha pedida. A conta dos minutos é a mesma da extensão e roda no navegador. O mapa usa MapLibre com as ruas do OpenFreeMap. As linhas metropolitanas passam por [`functions/api/metropolitanos.js`](functions/api/metropolitanos.js), que faz o mesmo com a página pública da Mobilibus, uma linha por vez.
 
 A previsão é uma estimativa a partir da posição que os ônibus informam, não um horário garantido. A validação dos dados (o que é cada campo do feed, a calibração da distância e os limites) está em [`docs/fase-0.md`](docs/fase-0.md). Algoritmo final: ver [`docs/algoritmo-eta.md`](docs/algoritmo-eta.md).
 
