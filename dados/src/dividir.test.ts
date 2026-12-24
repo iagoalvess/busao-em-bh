@@ -46,3 +46,22 @@ test('a variação da viagem sai do destino', () => {
   expect(semVariacao('Fazendinha(Via Vila Aparecida)')).toBe('Fazendinha')
   expect(semVariacao('Estoril')).toBe('Estoril')
 })
+
+test('metropolitana: uma opção por ponto, com o destino da viagem mais curta', () => {
+  const mobilibus = { projeto: 'x', rota: 'y', tracado: '' }
+  const { indice } = dividirDados(
+    {
+      ...DADOS,
+      linhas: [{ numero: '100 PL', nome: 'Betim', cor: '' }],
+      padroes: [
+        { ...padrao('100 PL', 0, ['a', 'b', 'c', 'a'], 'Ida e volta'), mobilibus },
+        { ...padrao('100 PL', 1, ['a', 'b', 'c'], 'Só ida'), mobilibus },
+      ],
+    },
+    {},
+  )
+  const destinosEm = (id: string) =>
+    indice.pontos.find((p) => p[0] === id)?.[4].map((i) => indice.opcoes[i]?.[2])
+  expect(destinosEm('a')).toEqual(['Só ida'])
+  expect(destinosEm('c')).toEqual(['Ida e volta'])
+})

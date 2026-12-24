@@ -1,9 +1,11 @@
-// A divisão do bh.json para a página, sem abrir arquivos.
+// A divisão dos dados para a página, sem abrir arquivos.
 import type { DadosBH, Padrao } from '../../extensao/utils/tipos-dados.ts'
 import type { DadosDaLinha, Indice } from '../../site/src/aovivo/dados.ts'
 
 /** "Pompeia (Principal)" → "Pompeia": o parêntese é a variação da viagem, não o destino. */
 export const semVariacao = (destino: string) => destino.replace(/\s*\(.*$/, '').trim() || destino
+
+const metros = (p: Padrao) => p.dist.at(-1) ?? 0
 
 export function dividirDados(
   dados: DadosBH,
@@ -15,18 +17,33 @@ export function dividirDados(
   const posicao = new Map<string, number>()
   const doPonto = new Map<string, Set<number>>()
   const daLinha = new Map<string, Padrao[]>()
+  const curta = new Map<string, [ponto: string, padrao: Padrao]>()
 
-  for (const p of padroes) {
-    daLinha.set(p.linha, [...(daLinha.get(p.linha) ?? []), p])
-    const chave = `${p.linha}:${p.sentido}`
+  /** posição em `opcoes`, criando se for a primeira vez */
+  const opcaoDe = (p: Padrao) => {
+    // Metropolitana: o destino depende do ponto, então também separa.
+    const chave = `${p.linha}:${p.sentido}:${p.mobilibus ? p.destino : ''}`
     let i = posicao.get(chave)
     if (i === undefined) {
       i = opcoes.push([p.linha, nomes.get(p.linha) ?? '', p.destino, p.sentido]) - 1
       posicao.set(chave, i)
     }
-    // No último ponto o ônibus termina: não dá para pegar ali (mesma regra de linhasDoPonto).
-    for (const id of p.pontos.slice(0, -1)) doPonto.set(id, (doPonto.get(id) ?? new Set()).add(i))
+    return i
   }
+
+  for (const p of padroes) {
+    daLinha.set(p.linha, [...(daLinha.get(p.linha) ?? []), p])
+    // No último ponto o ônibus termina: não dá para pegar ali (mesma regra de linhasDoPonto).
+    // Metropolitana: uma opção por linha em cada ponto, com o destino da viagem mais curta (linhasDoPonto).
+    for (const id of new Set(p.pontos.slice(0, -1))) {
+      if (p.mobilibus) {
+        const chave = `${id}|${p.linha}`
+        const atual = curta.get(chave)
+        if (!atual || metros(p) < metros(atual[1])) curta.set(chave, [id, p])
+      } else doPonto.set(id, (doPonto.get(id) ?? new Set()).add(opcaoDe(p)))
+    }
+  }
+  for (const [id, p] of curta.values()) doPonto.set(id, (doPonto.get(id) ?? new Set()).add(opcaoDe(p)))
 
   const porNumero = (a: number, b: number) =>
     (opcoes[a]?.[0] ?? '').localeCompare(opcoes[b]?.[0] ?? '', 'pt-BR', { numeric: true })

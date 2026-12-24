@@ -10,7 +10,7 @@ export interface Indice {
   pontos: [id: string, nome: string, lat: number, lon: number, opcoes: number[]][]
 }
 
-/** Uma linha inteira, com o desenho de cada padrão (polyline codificada). */
+/** Uma linha inteira, com o desenho de cada padrão (polyline codificada; o das metropolitanas vem no padrão). */
 export interface DadosDaLinha extends DadosBH {
   tracados: Record<string, string>
 }
@@ -36,4 +36,7 @@ export async function carregarPontos(): Promise<PontoComLinhas[]> {
   }))
 }
 
-export const carregarLinha = (numero: string) => ler<DadosDaLinha>(`/dados/linhas/${numero}.json`)
+/** "100 PL" → "100-PL.json" */
+export const arquivoDaLinha = (numero: string) => `${numero.replaceAll(' ', '-')}.json`
+
+export const carregarLinha = (numero: string) => ler<DadosDaLinha>(`/dados/linhas/${arquivoDaLinha(numero)}`)
