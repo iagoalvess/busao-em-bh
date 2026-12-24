@@ -28,7 +28,7 @@ export async function onRequestGet({ request, waitUntil }) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json;charset=utf-8',
-        'User-Agent': 'busao-em-bh (+https://cadeobusao.pages.dev)',
+        'User-Agent': 'busao-em-bh (+https://busao.lab31.com.br)',
       },
       // routeName é obrigatório, mas o valor não muda a resposta (conferido em 24/12/2026).
       body: JSON.stringify({ project: PROJETO, route: rota, routeName: rota, stopId: 0 }),
