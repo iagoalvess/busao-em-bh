@@ -4,7 +4,7 @@
 
 Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra o ônibus vindo no mapa e a que horas cada um chega. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
-Na página, [cadeobusao.pages.dev](https://cadeobusao.pages.dev), dá para ver os ônibus de BH no mapa sem instalar nada, no celular e no computador.
+Na página, [busao.lab31.com.br](https://busao.lab31.com.br), dá para ver os ônibus de BH no mapa sem instalar nada, no celular e no computador.
 
 ![Popup com a linha 9202 na Avenida Amazonas 1518, sentido Pompéia: três cartões, com 8 min (às 15:54), 16 min (às 16:02) e 27 min (às 16:13)](docs/img/popup.png)
 
@@ -41,7 +41,7 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 - **Na página:** a nossa função recebe o código da linha, nunca o ponto. As ruas do mapa vêm do OpenFreeMap, que recebe o IP e a área vista.
 - **Na extensão:** as chamadas de rede são para o feed público da PBH, para as ruas do mapa (OpenFreeMap, só com o popup aberto) e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
 - Permissões: `storage`, `alarms` e acesso apenas a `https://temporeal.pbh.gov.br/*` e `https://editor.mobilibus.com/*`. A extensão não lê abas, histórico nem outros sites.
-- Política de privacidade completa: [cadeobusao.pages.dev/privacidade](https://cadeobusao.pages.dev/privacidade).
+- Política de privacidade completa: [busao.lab31.com.br/privacidade](https://busao.lab31.com.br/privacidade).
 
 ## Estrutura do repositório
 

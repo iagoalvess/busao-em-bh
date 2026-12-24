@@ -120,7 +120,7 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
             <button type="button" onClick={() => setTela('privacidade')}>
               Privacidade
             </button>
-            <a href="https://vida-em-bh.pages.dev/">Outros projetos de BH</a>
+            <a href="https://bh.lab31.com.br/">Outros projetos de BH</a>
           </div>
         </>
       )}
