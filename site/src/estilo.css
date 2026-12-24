@@ -126,49 +126,312 @@ h3 {
   letter-spacing: -0.05em;
 }
 
-/* Demonstração: os passos e a tela do computador com a janelinha de verdade */
-.demo {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: 24px;
+/* O mapa, com o cartão de escolha e resposta por cima */
+.mapa {
+  position: relative;
+  isolation: isolate;
+  height: 680px;
+  border-radius: 40px;
+  background: light-dark(#ececec, #141414);
+  overflow: hidden;
 }
-.passos {
-  display: grid;
-  grid-auto-rows: 1fr;
-  gap: 12px;
+.mapa-tela,
+.mapa-tela.maplibregl-map {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  letter-spacing: inherit;
 }
-.passos button {
+.mapa > .pop {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: 20px;
+  width: 352px;
+  max-height: calc(100% - 40px);
+  padding: 12px;
+  border-radius: 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.mapa-onibus,
+.mapa-ponto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 12.5px/1.25 var(--sans);
+  white-space: nowrap;
+}
+.mapa-onibus i {
   display: grid;
-  align-content: center;
-  gap: 8px;
-  padding: 24px 28px;
-  border-radius: 32px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--caixa);
+  border-radius: 50%;
+  background: var(--forte);
+}
+.mapa-onibus svg {
+  width: 24px;
+  fill: var(--contra);
+}
+.mapa-onibus b {
+  z-index: 1;
+  margin-top: -6px;
+  padding: 3px 7px;
+  border-radius: 9px;
+  background: #ffb020;
+  color: #0b0b0b;
+}
+.mapa-ponto {
+  gap: 4px;
+}
+.mapa-ponto i {
+  width: 21px;
+  height: 21px;
+  border: 6px solid var(--forte);
+  border-radius: 50%;
+  background: var(--caixa);
+}
+.mapa-ponto b {
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--forte);
+  color: var(--contra);
+  font-weight: 600;
+}
+.mapa-zoom {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  gap: 6px;
+}
+.mapa-zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--caixa);
+  font-size: 21px;
+}
+.mapa-zoom button:hover {
+  background: var(--botao-hover);
+}
+.mapa-fonte {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--caixa) 80%, transparent);
+  color: var(--texto-2);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.mapa-fonte a {
+  text-decoration: none;
+}
+.mapa-fonte a:hover {
+  text-decoration: underline;
+}
+.mapa-falhou {
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  left: 392px;
+  padding: 0 24px;
+  color: var(--texto-2);
+  text-align: center;
+}
+/* Cantos mais retos que os da janelinha: aqui são controles, um embaixo do outro. */
+.mapa .pop :is(button, input, .pop-lista, .pop-horas div) {
+  border-radius: 12px;
+}
+.trocas {
+  border-radius: 12px;
   background: var(--superficie);
+  overflow: hidden;
+}
+.mapa .pop .trocas .troca {
+  border-radius: 0;
+}
+.mapa .pop .trocas .troca:focus-visible {
+  outline-offset: -3px;
+}
+.troca + .troca {
+  box-shadow: inset 0 1px var(--superficie-2);
+}
+.pop .troca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 16px;
+  background: var(--superficie);
+  font-weight: 500;
+  line-height: 1.25;
   text-align: left;
 }
-.passos button:hover {
+.pop .troca:hover {
   background: var(--superficie-2);
 }
-.passos button[aria-pressed='true'] {
+.troca small {
+  display: block;
+  color: var(--texto-3);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.troca .pop-letreiro {
+  border-radius: 8px;
+}
+.troca-meio {
+  flex: 1;
+  color: var(--texto-2);
+  font-weight: 400;
+}
+.tempos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: last baseline;
+  padding-top: 12px;
+  white-space: nowrap;
+}
+.tempos > * {
+  padding-left: 16px;
+}
+.tempos .pop-num {
+  font-size: 80px;
+}
+.tempos .pop-num small {
+  font-size: 32px;
+}
+.tempos .pop-num.agora {
+  font-size: 50px;
+}
+.depois small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+.depois b {
+  font: 400 26px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop .tempos-nota {
+  padding: 8px 16px 0;
+  color: var(--texto-2);
+  font-size: 14px;
+}
+.mapa .pop-frase {
+  padding-left: 16px;
+}
+.aviso {
+  padding: 20px 16px 12px;
+  font: 400 30px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop .aviso p {
+  margin-top: 8px;
+  color: var(--texto-2);
+  font: 400 15px/1.45 var(--sans);
+  letter-spacing: -0.025em;
+}
+.caminhada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-left: 16px;
+  color: var(--texto-2);
+  font-size: 14px;
+}
+.caminhada > span:last-child {
+  display: flex;
+  border-radius: 12px;
+  background: var(--botao);
+}
+.pop .caminhada button {
+  width: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+.pop .caminhada button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sob {
+  margin-top: 16px;
+  color: var(--texto-3);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Para instalar no computador: um bloco, texto de um lado e a janelinha do outro */
+.pc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 64px;
+  background: var(--superficie);
+  overflow: hidden;
+}
+.pc-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px;
+}
+.pc-texto h2 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.pc-texto p {
+  max-width: 34ch;
+  margin: 20px 0 28px;
+  color: var(--texto-2);
+  font-size: 19px;
+}
+.pc-texto .abrir {
   background: var(--forte);
   color: var(--contra);
 }
-.passos b {
-  font: 400 28px/1.1 var(--serif);
-  letter-spacing: -0.05em;
+.pc-texto .abrir:hover {
+  background: var(--forte-hover);
 }
-.passos span {
-  color: var(--texto-2);
+.pc-texto small {
+  margin-top: 16px;
+  color: var(--texto-3);
+  font-size: 14px;
 }
-.passos [aria-pressed='true'] span {
-  color: inherit;
-  opacity: 0.8;
+.so-cel {
+  display: none;
 }
-.janela {
-  min-height: 660px;
-  border-radius: 40px;
-  background: var(--superficie);
+.pc-tela {
+  margin-top: 44px;
+  border-radius: 32px 0 0;
+  background: var(--moldura-a);
   overflow: hidden;
+}
+.pc-folha {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 24px 44px;
+}
+.pc-folha .pop {
+  flex: none;
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 1px var(--anel),
+    0 24px 60px -20px #0007;
 }
 .barra {
   display: flex;
@@ -184,32 +447,6 @@ h3 {
   border-radius: 19px;
   background: var(--superficie);
 }
-.barra > svg {
-  flex: none;
-  color: var(--texto-3);
-}
-.folha {
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  padding: 14px 20px 28px;
-}
-.folha > i {
-  position: absolute;
-  top: 44px;
-  left: 40px;
-  width: calc(100% - 460px);
-  height: calc(100% - 88px);
-  border-radius: 12px;
-  background: repeating-linear-gradient(var(--superficie-2) 0 14px, transparent 14px 40px);
-}
-.folha .pop {
-  align-self: flex-start;
-  border-radius: 32px;
-  box-shadow:
-    0 0 0 1px var(--anel),
-    0 24px 60px -20px #0007;
-}
 
 /* O ícone na barra, com os minutos */
 .selo-barra {
@@ -217,10 +454,6 @@ h3 {
   flex: none;
   width: 34px;
   height: 34px;
-}
-.selo-barra.grande {
-  width: 60px;
-  height: 60px;
 }
 .selo-barra img {
   display: block;
@@ -254,8 +487,7 @@ h3 {
 .duo .projeto h2 {
   font-size: clamp(40px, 4.6vw, 64px);
 }
-.fatos,
-.inst {
+.fatos {
   display: grid;
   gap: 12px;
   margin: 0;
@@ -272,55 +504,8 @@ h3 {
   border-radius: 32px;
   background: var(--superficie);
 }
-:is(.fatos, .inst, .pergs) p {
+:is(.fatos, .pergs) p {
   color: var(--texto-2);
-}
-.inst {
-  grid-template-columns: repeat(4, 1fr);
-}
-.inst li {
-  padding: 12px 12px 28px;
-  border-radius: 32px;
-  background: var(--superficie);
-}
-.inst li > div {
-  display: grid;
-  place-items: center;
-  height: 150px;
-  margin-bottom: 24px;
-  border-radius: 22px;
-  background: var(--fundo);
-}
-.inst :is(h3, p) {
-  padding: 0 14px;
-}
-.falso {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: var(--forte);
-  color: var(--contra);
-  font-size: 15px;
-  font-weight: 500;
-}
-.centro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  margin-top: 32px;
-  color: var(--texto-3);
-  font-size: 15px;
-  text-align: center;
-}
-.centro .abrir {
-  background: var(--forte);
-  color: var(--contra);
-}
-.centro .abrir:hover {
-  background: var(--forte-hover);
 }
 .pergs {
   display: grid;
@@ -398,12 +583,54 @@ details p {
 }
 
 @media (max-width: 1080px) {
-  .demo,
+  .pc,
   .duo {
     grid-template-columns: minmax(0, 1fr);
   }
-  .inst {
-    grid-template-columns: 1fr 1fr;
+  .pc-tela {
+    margin: 0 0 0 24px;
+  }
+}
+/* Mapa em cima e cartão embaixo. O mesmo corte está em Mapa.tsx (folga). */
+@media (max-width: 820px) {
+  .mapa {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    border-radius: 32px;
+    background: var(--superficie);
+  }
+  .mapa-tela,
+  .mapa-tela.maplibregl-map {
+    position: relative;
+    height: 370px;
+  }
+  .sem-escolha .mapa-tela {
+    height: 220px;
+  }
+  .mapa > .pop {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-height: none;
+    margin: -22px 8px 8px;
+    border-radius: 24px;
+  }
+  .mapa-fonte {
+    top: 10px;
+    right: auto;
+    bottom: auto;
+    left: 12px;
+    font-size: 10px;
+  }
+  .sem-escolha .mapa-zoom {
+    display: none;
+  }
+  .mapa-falhou {
+    top: 100px;
+    bottom: auto;
+    left: 0;
   }
 }
 @media (max-width: 950px) {
@@ -452,28 +679,22 @@ details p {
     margin-bottom: 28px;
     font-size: 17px;
   }
-  .inst {
-    grid-template-columns: 1fr;
+  .pc {
+    border-radius: 40px;
   }
-  .passos button {
-    padding: 18px 22px;
-    border-radius: 26px;
+  .pc-texto {
+    padding: 32px 24px;
   }
-  .janela {
-    /* A tela mais alta da demonstração: sem isto a página pula a cada troca. */
-    min-height: 600px;
-    border-radius: 32px;
+  .pc-texto p {
+    margin-bottom: 0;
   }
-  .barra {
-    height: 60px;
-    padding: 0 20px;
-  }
-  .folha {
-    justify-content: center;
-    padding: 8px;
-  }
-  .folha > i {
+  .pc-tela,
+  .pc-texto .abrir,
+  .so-pc {
     display: none;
+  }
+  .so-cel {
+    display: block;
   }
   .duo .projeto {
     min-height: 380px;

@@ -19,8 +19,8 @@ const TEMAS: { id: Tema; nome: string; desenho: string }[] = [
 
 const LINKS = [
   { href: '#inicio', nome: 'Início' },
-  { href: '#como', nome: 'Como funciona' },
-  { href: '#instalar', nome: 'Instalar' },
+  { href: '#ver', nome: 'Ver meu ônibus' },
+  { href: '#computador', nome: 'No computador' },
   { href: '#perguntas', nome: 'Perguntas' },
 ]
 
@@ -128,29 +128,34 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
         <div className="menu-texto">
           <h2>Sobre o Busão</h2>
           <p>
-            O Uai, cadê o busão? mostra quantos minutos faltam para o ônibus chegar ao seu ponto e a que horas
+            O Uai, cadê o busão? mostra no mapa onde o seu ônibus está, quantos minutos faltam e a que horas
             sair.
           </p>
           <p>É um projeto independente. Não é da Prefeitura, do DER-MG nem das empresas de ônibus.</p>
           <p>
             A posição dos ônibus, os pontos e as linhas de BH são da{' '}
             <a href="https://dados.pbh.gov.br/">Prefeitura de Belo Horizonte / SUMOB</a> (licença CC BY). As
-            linhas metropolitanas vêm da página pública de horários da Mobilibus.
+            linhas metropolitanas, só na versão para instalar, vêm da página pública de horários da Mobilibus.
+          </p>
+          <p>
+            O desenho das ruas é do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, pelo{' '}
+            <a href="https://openfreemap.org">OpenFreeMap</a>.
           </p>
         </div>
       )}
       {tela === 'privacidade' && (
         <div className="menu-texto">
           <h2>Privacidade</h2>
+          <p>Seu ponto, sua linha e seus horários ficam guardados só no seu aparelho. Não há cadastro.</p>
           <p>
-            Seu ponto, sua linha e seus horários ficam guardados só no seu computador. Não há cadastro e
-            ninguém acompanha o que você faz.
+            No mapa desta página, nosso servidor recebe qual é a linha, mas não o seu ponto, e busca os ônibus
+            na Prefeitura de Belo Horizonte. O desenho das ruas vem do OpenFreeMap.
           </p>
           <p>
-            Para saber onde os ônibus estão, ele consulta a Prefeitura de Belo Horizonte. Nas linhas
-            metropolitanas, consulta a Mobilibus, que recebe qual é a linha, mas não o seu ponto.
+            Na versão instalada, seu computador consulta direto a Prefeitura ou, nas linhas metropolitanas, a
+            Mobilibus.
           </p>
-          <p>Para apagar tudo, basta desinstalar.</p>
+          <p>Para apagar tudo, limpe os dados deste site no navegador ou desinstale.</p>
           <p>
             <a href="/privacidade">Ler a política completa</a>
           </p>

@@ -18,7 +18,6 @@
     "react-hooks/rules-of-hooks": "error",
     "jsx-a11y/alt-text": "error",
     "jsx-a11y/anchor-is-valid": "error",
-
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": "off",
     "unicorn/filename-case": "off",
@@ -26,8 +25,10 @@
   },
   "overrides": [
     {
-      "files": ["dados/**"],
-      "env": { "node": true },
+      "files": ["dados/**", "functions/**"],
+      "env": {
+        "node": true
+      },
       "rules": {
         "no-console": "off"
       }

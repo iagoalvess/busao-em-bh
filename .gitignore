@@ -3,6 +3,8 @@ node_modules/
 .output/
 .wxt/
 dist/
+# Gerado de bh.json e tracados.json no build (dados/src/site.ts)
+site/public/dados/
 coverage/
 *.tsbuildinfo
 stats.html

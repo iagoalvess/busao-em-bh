@@ -19,14 +19,14 @@ const PASSOS: { tela: Tela; titulo: string; texto: string }[] = [
 
 const MINUTO_MS = 60_000
 /** Cada minuto da demonstração dura isto. */
-const PASSO_MS = 3000
+export const PASSO_MS = 3000
 /** Quanto tempo cada passo fica na tela antes de ir sozinho para o próximo; o último mostra o relógio correndo. */
 const TROCA_MS = 4000
 const TROCA_FINAL_MS = 9500
-const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-const COMECO = { agora: Date.UTC(2026, 11, 22, 18, 46), minutos: [8, 16, 27] }
+export const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+export const COMECO = { agora: Date.UTC(2026, 11, 22, 18, 46), minutos: [8, 16, 27] }
 
-function umMinutoDepois({ agora, minutos }: typeof COMECO): typeof COMECO {
+export function umMinutoDepois({ agora, minutos }: typeof COMECO): typeof COMECO {
   const restantes = minutos.map((m) => m - 1).filter((m) => m >= 0)
   while (restantes.length < 3) restantes.push((restantes.at(-1) ?? 0) + 10)
   return { agora: agora + MINUTO_MS, minutos: restantes }
@@ -42,7 +42,7 @@ export function SeloDaBarra({ texto, grande = false }: { texto: string; grande?:
   )
 }
 
-/** As telas de verdade da extensão, com pontos e linhas de amostra e um relógio que corre sozinho. */
+/** Só em telas.html, para as imagens de divulgação: as telas de verdade da extensão, com pontos e linhas de amostra e um relógio que corre sozinho. */
 export function Demonstracao() {
   const [tela, setTela] = useState<Tela>(() => (semMovimento() ? 'principal' : 'ponto'))
   const [config, setConfig] = useState<Configuracao>(() => ({

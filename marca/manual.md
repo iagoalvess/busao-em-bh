@@ -38,7 +38,7 @@ Os tamanhos pequenos são desenhos próprios, com menos janelas: não reduza o d
 | Texto suave | `#454545` | `#c3c3c3` |
 | Botão principal | `#111111` com texto branco | `#ffffff` com texto `#0b0b0b` |
 
-**Âmbar `#ffb020`**, a cor do letreiro dos ônibus: só no selo dos minutos (com texto `#0b0b0b`) e no número da linha (sobre `#0b0b0b`). Em nenhum outro lugar.
+**Âmbar `#ffb020`**, a cor do letreiro dos ônibus: só no selo dos minutos, no ícone e nos ônibus do mapa (com texto `#0b0b0b`) e no número da linha (sobre `#0b0b0b`). Em nenhum outro lugar.
 
 O tema acompanha o computador da pessoa. No site também dá para escolher no menu.
 
@@ -58,7 +58,6 @@ Sempre de Belo Horizonte, com crédito no botão "i" da própria foto. Nas image
 Tudo sai de [`criativos/pecas.html`](criativos/pecas.html), com as telas de verdade:
 
 ```sh
-npm run build -w site
 node marca/criativos/gerar.mjs
 ```
 

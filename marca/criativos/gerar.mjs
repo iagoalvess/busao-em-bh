@@ -1,5 +1,5 @@
-// Gera as imagens de divulgação. Antes: npm run build -w site. Depois: node marca/criativos/gerar.mjs
-// Fotografa as telas de verdade na demonstração do site e monta as peças de pecas.html.
+// Gera as imagens de divulgação: node marca/criativos/gerar.mjs
+// Fotografa as telas de verdade em site/telas.html e monta as peças de pecas.html.
 // Usa o Chrome e o ffmpeg instalados (a loja só aceita PNG de 24 bits, sem transparência).
 import { execFileSync, spawn } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
@@ -29,7 +29,7 @@ const PECAS = [
 for (const pasta of [LOJA, POST, join(AQUI, 'telas')]) mkdirSync(pasta, { recursive: true })
 
 const temp = mkdtempSync(join(tmpdir(), 'busao-'))
-const site = spawn(process.execPath, [join(RAIZ, 'node_modules/vite/bin/vite.js'), 'preview', '--port', '4181', '--strictPort'], { cwd: join(RAIZ, 'site'), stdio: 'ignore' })
+const site = spawn(process.execPath, [join(RAIZ, 'node_modules/vite/bin/vite.js'), '--port', '4181', '--strictPort'], { cwd: join(RAIZ, 'site'), stdio: 'ignore' })
 const chrome = spawn(CHROME, ['--headless=new', '--hide-scrollbars', '--no-first-run', `--remote-debugging-port=${PORTA}`, `--user-data-dir=${temp}`, 'about:blank'], { stdio: 'ignore' })
 try {
   let aba
@@ -66,7 +66,7 @@ try {
   }
 
   await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
-  await abre('http://localhost:4181/', 1280, 900, 3)
+  await abre('http://localhost:4181/telas.html', 1280, 900, 3)
   // Cantos retos na foto; quem arredonda é a peça.
   await js(`document.head.append(Object.assign(document.createElement('style'), { textContent: '.pop, .pop::before { border-radius: 0 !important; box-shadow: none !important } .folha { border-radius: 0 !important }' }))`)
   for (const [nome, passo] of [['minutos', 3], ['linha', 1]]) {

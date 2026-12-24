@@ -6,7 +6,7 @@
     <title>Privacidade · Uai, cadê o busão?</title>
     <meta
       name="description"
-      content="Política de privacidade da extensão Uai, cadê o busão?: nada é coletado, a configuração fica só no seu navegador."
+      content="Política de privacidade do Uai, cadê o busão?: sem cadastro, e o seu ponto fica só no seu navegador."
     />
     <script src="/tema.js"></script>
     <meta name="theme-color" content="#080808" />
@@ -37,7 +37,7 @@
       <main>
         <article class="artigo">
           <h1>Privacidade</h1>
-          <p>Atualizada em 22 de dezembro de 2026.</p>
+          <p>Atualizada em 24 de dezembro de 2026.</p>
 
           <p>
             <strong>Em uma frase:</strong> a extensão não coleta nenhum dado seu. O que você configura fica só
@@ -45,6 +45,30 @@
             público da Prefeitura de Belo Horizonte ou, nas linhas metropolitanas, na página pública de
             horários da Mobilibus.
           </p>
+
+          <h2>No mapa da página</h2>
+          <ul>
+            <li>
+              <strong>O que fica no seu navegador</strong>: o ponto, a linha e os minutos a pé, para você não
+              escolher de novo (<code>localStorage</code>). O ponto não é enviado para lugar nenhum.
+            </li>
+            <li>
+              <strong>O que o nosso servidor recebe</strong>: o código da linha escolhida, a cada 30 segundos,
+              enquanto a página está à vista e por até 30 minutos. Ele busca os ônibus na Prefeitura de Belo
+              Horizonte e devolve os da sua linha. Nós não guardamos esses pedidos. O servidor é do
+              Cloudflare, que recebe o endereço IP da conexão.
+            </li>
+            <li>
+              <strong>O desenho das ruas</strong> vem do OpenFreeMap, que recebe o endereço IP e a área do
+              mapa que você está vendo. Veja a
+              <a href="https://openfreemap.org/privacy/">política de privacidade dele</a>.
+            </li>
+          </ul>
+          <p>
+            A página não pede a sua localização. Para apagar a escolha, limpe os dados deste site no
+            navegador.
+          </p>
+          <p>O resto desta política trata da extensão para computador.</p>
 
           <h2>O que a extensão guarda, e onde</h2>
           <ul>
@@ -81,7 +105,7 @@
             página pública de horários da Mobilibus, que opera os dados do sistema metropolitano.
           </p>
 
-          <h2>O que não existe</h2>
+          <h2>O que não existe na extensão</h2>
           <ul>
             <li>Servidor próprio, conta ou cadastro.</li>
             <li>Cookies, analytics, anúncios ou qualquer rastreamento.</li>

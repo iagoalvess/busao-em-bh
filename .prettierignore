@@ -7,6 +7,8 @@ coverage
 extensao/public/dados
 dados/.cache
 dados/calibracao.json
+dados/tracados.json
+site/public/dados
 dados/fixtures
 
 # Fora do escopo do código: cuidados à mão

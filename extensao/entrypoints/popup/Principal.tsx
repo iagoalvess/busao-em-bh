@@ -14,7 +14,8 @@ import {
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
 import { Credito, Letreiro } from './componentes'
 
-const MENSAGENS: Record<Exclude<Situacao['tipo'], 'chegadas'>, { titulo: string; texto: string }> = {
+/** Também na página (site/src/aovivo/Rastreador.tsx). */
+export const MENSAGENS: Record<Exclude<Situacao['tipo'], 'chegadas'>, { titulo: string; texto: string }> = {
   'nenhum-a-caminho': {
     titulo: 'Nenhum a caminho',
     texto: 'Os ônibus da linha já passaram pelo seu ponto ou ainda não saíram.',
@@ -85,9 +86,6 @@ export function Principal({
         <output className="pop-sumiu">{textoAlvoSemSinal(consulta.alvoSemSinal.segundos)}</output>
       )}
       {chegadas && <HoraDeSair chegadas={chegadas} caminhadaMin={caminhadaMin} agora={agora} />}
-      <p className="pop-pe">
-        {consultando ? 'Atualizando…' : consulta ? `Atualizado às ${formatarHora(consulta.instante)}` : ''}
-      </p>
     </>
   )
 }
@@ -121,7 +119,7 @@ function Minutos({ chegadas }: { chegadas: readonly Chegada[] }) {
   )
 }
 
-function HoraDeSair({
+export function HoraDeSair({
   chegadas,
   caminhadaMin,
   agora,

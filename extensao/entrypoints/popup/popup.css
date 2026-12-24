@@ -187,12 +187,6 @@
   background: var(--superficie);
   font-size: 14px;
 }
-.pop .pop-pe {
-  min-height: 35px;
-  padding: 12px 8px 4px;
-  color: var(--texto-3);
-  font-size: 13px;
-}
 
 /* Crédito da foto: o mesmo ⓘ dos outros projetos */
 .pop .attr {

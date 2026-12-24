@@ -1,40 +1,43 @@
 import { useRef } from 'react'
 import { Credito, Icone } from '@/entrypoints/popup/componentes'
-import { Demonstracao, SeloDaBarra } from './componentes/Demonstracao'
+import { Rastreador } from './aovivo/Rastreador'
+import { Janelinha } from './componentes/Janelinha'
 import { Menu, type MenuAberto } from './componentes/Menu'
 
 const LOJA = 'https://chromewebstore.google.com/detail/pogejglcemhnapdohibimdbdihnfkmga'
 
 const FATOS = [
-  { titulo: 'Sem distração', texto: 'Sem mapa, sem notícia e sem propaganda.' },
-  {
-    titulo: 'Posição de cada ônibus',
-    texto: 'A conta é refeita a cada 30 segundos.',
-  },
-  { titulo: 'Sem cadastro', texto: 'Seu ponto e sua linha ficam no seu computador.' },
-  { titulo: 'BH e Grande BH', texto: 'Linhas da capital e as que ligam BH às cidades vizinhas.' },
+  { titulo: 'Só o seu ônibus', texto: 'O mapa mostra a sua linha. Sem notícia e sem propaganda.' },
+  { titulo: 'Posição de cada ônibus', texto: 'A conta é refeita a cada 30 segundos.' },
+  { titulo: 'Direto no celular', texto: 'Abra a página e pronto. Não precisa instalar nada.' },
+  { titulo: 'Sem cadastro', texto: 'Seu ponto e sua linha ficam no seu aparelho.' },
 ]
 
 const PERGUNTAS = [
-  { pergunta: 'É de graça?', resposta: 'É. Sem plano pago, sem anúncio e sem cadastro.' },
   {
-    pergunta: 'Funciona fora de BH?',
+    pergunta: 'Preciso instalar alguma coisa?',
     resposta:
-      'Funciona nas linhas de Belo Horizonte e nas metropolitanas, que ligam BH a Contagem, Betim, Nova Lima, Neves e outras cidades da Grande BH. As linhas que rodam só dentro das outras cidades ainda não entram.',
+      'Não. O mapa funciona aqui na página, no celular e no computador. Instalar é só para quem quer os minutos sempre no alto da tela do computador.',
   },
+  {
+    pergunta: 'Instalei e o ícone não aparece. E agora?',
+    resposta: 'Clique na peça de quebra-cabeça, no alto da tela, e depois no alfinete ao lado do Busão.',
+  },
+  { pergunta: 'É de graça?', resposta: 'É. Sem plano pago, sem anúncio e sem cadastro.' },
   {
     pergunta: 'O horário é garantido?',
     resposta:
       'Não. É uma estimativa, feita com a distância do ônibus até o seu ponto e com o tempo que ele costuma levar. Trânsito e semáforo podem mudar a conta.',
   },
   {
-    pergunta: 'De onde vêm as informações?',
+    pergunta: 'Funciona fora de BH?',
     resposta:
-      'Da Prefeitura de Belo Horizonte, que publica a posição dos ônibus. Nas linhas metropolitanas, da página pública de horários da Mobilibus.',
+      'O mapa desta página tem as linhas de Belo Horizonte. A versão para instalar no computador tem também as metropolitanas, que ligam BH a Contagem, Betim, Nova Lima, Neves e outras cidades da Grande BH.',
   },
   {
-    pergunta: 'Funciona no celular?',
-    resposta: 'Não. Ele foi feito para quem passa o dia no computador.',
+    pergunta: 'De onde vêm as informações?',
+    resposta:
+      'A posição dos ônibus é da Prefeitura de Belo Horizonte. Nas linhas metropolitanas, da página pública de horários da Mobilibus. O desenho das ruas é do OpenStreetMap, feito por voluntários.',
   },
 ]
 
@@ -64,13 +67,10 @@ export function App() {
             </picture>
             <div>
               <h1>Saiba quando seu ônibus chega</h1>
-              <p>
-                Escolha seu ponto e sua linha. Os minutos que faltam aparecem no alto da tela do seu
-                computador.
-              </p>
-              <a className="abrir" href="#instalar">
+              <p>Escolha seu ponto e sua linha. Veja no mapa onde o ônibus está e quantos minutos faltam.</p>
+              <a className="abrir" href="#ver">
                 <Icone tamanho={32} />
-                Instalar de graça
+                Ver meu ônibus
               </a>
             </div>
             <Credito>
@@ -83,12 +83,11 @@ export function App() {
             </Credito>
           </section>
 
-          <section className="bloco" id="como">
-            <h2 className="titulo">Você escolhe uma vez. Depois é só olhar.</h2>
-            <p className="lead">
-              Continue no que estava fazendo. O ícone conta os minutos e diz a hora de sair.
-            </p>
-            <Demonstracao />
+          <section className="bloco" id="ver">
+            <h2 className="titulo">Olha ele vindo</h2>
+            <p className="lead">Escolha o ponto e acompanhe o ônibus até ele chegar.</p>
+            <Rastreador />
+            <p className="sob">A chegada é uma estimativa. Trânsito e semáforo podem mudar a conta.</p>
           </section>
 
           <section className="bloco duo">
@@ -114,64 +113,19 @@ export function App() {
             </ul>
           </section>
 
-          <section className="bloco" id="instalar">
-            <h2 className="titulo">Pronto para usar em quatro passos</h2>
-            <p className="lead">É de graça e não pede cadastro.</p>
-            <ol className="inst">
-              <li>
-                <div aria-hidden="true">
-                  <span className="falso">Instalar</span>
-                </div>
-                <h3>Abra a página de instalação</h3>
-                <p>Use o botão logo abaixo, no computador.</p>
-              </li>
-              <li>
-                <div aria-hidden="true">
-                  <span className="falso">Usar no Chrome</span>
-                </div>
-                <h3>Clique em “Usar no Chrome”</h3>
-                <p>Depois confirme em “Adicionar extensão”.</p>
-              </li>
-              <li>
-                <div aria-hidden="true">
-                  <span className="falso">
-                    <Icone tamanho={22} />
-                    Busão
-                    <svg
-                      width="17"
-                      height="17"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M8 3h8l-1 7 3 4H6l3-4zM12 14v7" />
-                    </svg>
-                  </span>
-                </div>
-                <h3>Deixe o ícone à vista</h3>
-                <p>Clique na peça de quebra-cabeça, no alto da tela, e no alfinete do Busão.</p>
-              </li>
-              <li>
-                <div aria-hidden="true">
-                  <SeloDaBarra texto="4" grande />
-                </div>
-                <h3>Escolha ponto e linha</h3>
-                <p>Clique no ícone e faça sua escolha. Os minutos começam a contar.</p>
-              </li>
-            </ol>
-            <div className="centro">
-              <a className="abrir" href={LOJA} target="_blank" rel="noopener noreferrer">
-                <Icone tamanho={32} />
-                Instalar de graça
-              </a>
-              <p>
-                Funciona no Google Chrome e no Microsoft Edge, no computador.
-                <br />
-                No Edge, aceite quando ele perguntar se pode usar outras lojas.
-              </p>
+          <section className="bloco" id="computador">
+            <div className="pc">
+              <div className="pc-texto">
+                <h2>Passa o dia no computador?</h2>
+                <p>Deixe o Busão no alto da tela. Ele conta os minutos enquanto você faz outra coisa.</p>
+                <a className="abrir" href={LOJA} target="_blank" rel="noopener noreferrer">
+                  <Icone tamanho={32} />
+                  Instalar de graça
+                </a>
+                <small className="so-pc">Para Google Chrome e Microsoft Edge.</small>
+                <small className="so-cel">Para instalar, abra esta página no computador.</small>
+              </div>
+              <Janelinha />
             </div>
           </section>
 
@@ -194,10 +148,10 @@ export function App() {
             </picture>
             <div>
               <h2>Sai agora que dá tempo</h2>
-              <p>Escolha seu ponto e deixe o ícone contar os minutos por você.</p>
-              <a className="abrir" href="#instalar">
+              <p>Escolha seu ponto e veja onde o ônibus está.</p>
+              <a className="abrir" href="#ver">
                 <Icone tamanho={32} />
-                Instalar de graça
+                Ver meu ônibus
               </a>
             </div>
             <Credito>

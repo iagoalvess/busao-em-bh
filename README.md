@@ -1,8 +1,8 @@
 # Uai, cadê o busão?
 
-Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem servidor, cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
+Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
-Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
+Na página, [cadeobusao.pages.dev](https://cadeobusao.pages.dev), dá para ver os ônibus de BH no mapa sem instalar nada, no celular e no computador.
 
 ![Popup com a linha 9202 na Avenida Amazonas 1518, sentido Pompéia: 8 min, depois 16 e 27 min, "Pode esperar mais um pouco.", "Saia a pé às 15:49" e "Ônibus chega às 15:54"](docs/img/popup.png)
 
@@ -27,12 +27,17 @@ As atualizações chegam sozinhas pela loja.
 - **O que mostra:** o ícone ganha um selo âmbar com os minutos do próximo ônibus (`já` quando falta menos de 1 min); o popup mostra o próximo ("Agora" quando já está chegando), os 2 seguintes e a hora de sair. Não há notificação do Chrome: quando o primeiro ônibus que dá para pegar fica a até a sua caminhada mais 2 min, o popup avisa que é hora de sair.
 - **Quando não dá:** sem leitura recente ou com o feed fora do ar, o selo mostra `?` e o popup explica; se nenhum ônibus vem antes do seu ponto, aparece "nenhum a caminho".
 
+### Na página
+
+A Prefeitura não deixa outro site ler o feed pelo navegador (falta o CORS). Por isso a página usa uma função pequena no Cloudflare, [`functions/api/onibus.js`](functions/api/onibus.js): ela busca o arquivo, guarda por 20 segundos e devolve só os ônibus da linha pedida. A conta dos minutos é a mesma da extensão e roda no navegador. O mapa usa MapLibre com as ruas do OpenFreeMap. As linhas metropolitanas ficam só na extensão.
+
 A previsão é uma estimativa a partir da posição que os ônibus informam, não um horário garantido. A validação dos dados (o que é cada campo do feed, a calibração da distância e os limites) está em [`docs/fase-0.md`](docs/fase-0.md). Algoritmo final: ver [`docs/algoritmo-eta.md`](docs/algoritmo-eta.md).
 
 ## Privacidade
 
-- Não há servidor nem conta. A configuração (ponto, linha, caminhada e horário) fica salva só no seu navegador.
-- As únicas chamadas de rede são para o feed público da PBH e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
+- Não há conta. A configuração (ponto, linha, caminhada e horário) fica salva só no seu navegador.
+- **Na página:** a nossa função recebe o código da linha, nunca o ponto. As ruas do mapa vêm do OpenFreeMap, que recebe o IP e a área vista.
+- **Na extensão:** as únicas chamadas de rede são para o feed público da PBH e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
 - Permissões: `storage`, `alarms` e acesso apenas a `https://temporeal.pbh.gov.br/*` e `https://editor.mobilibus.com/*`. A extensão não lê abas, histórico nem outros sites.
 - Política de privacidade completa: [cadeobusao.pages.dev/privacidade](https://cadeobusao.pages.dev/privacidade).
 
@@ -44,7 +49,8 @@ extensao/   a extensão (WXT, React, TypeScript, Manifest V3)
   utils/         leitura do feed, conta do tempo, regras do ícone e do popup e armazenamento
   public/        ícones, fotos, fontes, dados/bh.json e dados/rmbh.json
 dados/      scripts que transformam o GTFS da PBH (bh.json) e as linhas metropolitanas da Mobilibus (rmbh.json) nos JSON da extensão
-site/       página de apresentação (Vite, React), no Cloudflare Pages; a demonstração usa as telas da extensão
+functions/  a função do Cloudflare que entrega à página os ônibus de uma linha
+site/       página com o mapa ao vivo (Vite, React), no Cloudflare Pages
 marca/      identidade visual: manual, cores, ícones e imagens de divulgação
 docs/       validação dos dados, decisões e imagens do README
 ```
@@ -56,7 +62,7 @@ Requer Node 22.18 ou mais novo.
 ```sh
 npm install                 # instala os três pacotes (npm workspaces)
 npm run dev -w extensao     # extensão em modo de desenvolvimento
-npm run dev -w site         # página de apresentação
+npm run dev -w site         # página, com a função rodando junto
 npm run gerar -w dados      # gera extensao/public/dados/bh.json a partir do GTFS
 npm run rmbh -w dados       # gera extensao/public/dados/rmbh.json (linhas metropolitanas, ~40 min, com cache)
 
@@ -74,6 +80,7 @@ Para testar a build no navegador: `chrome://extensions` → Modo do desenvolvedo
 - **Código:** [MIT](LICENSE). Pode usar, copiar e adaptar, mantendo o aviso de autoria.
 - **Dados:** Prefeitura de Belo Horizonte / SUMOB, Portal de Dados Abertos ([dados.pbh.gov.br](https://dados.pbh.gov.br)), conjuntos "GTFS" e "Tempo Real Ônibus - Coordenada atualizada", licença [Creative Commons Atribuição (CC-BY)](http://www.opendefinition.org/licenses/cc-by).
 - **Linhas metropolitanas:** página pública de horários da Mobilibus (Bus2) para o sistema metropolitano do DER-MG. Não é dado aberto com licença publicada; o levantamento está em [`docs/rmbh.md`](docs/rmbh.md).
+- **Mapa:** ruas do [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), dados do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 - **Fontes:** Inter e Source Serif 4, sob a SIL Open Font License 1.1 (licenças em [`site/public/fontes/`](site/public/fontes/)).
 - **Fotos:** Pedro Vilela / Ministério do Turismo (domínio público) e Felipe Fernandes Ladislau ([ônibus do MOVE](https://commons.wikimedia.org/wiki/File:Move_Articulado_BHTRANS.jpg), CC BY-SA 4.0).
 - **Ícones e marca:** feitos para este projeto, em [`marca/`](marca/manual.md).

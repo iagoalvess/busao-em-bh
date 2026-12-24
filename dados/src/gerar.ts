@@ -1,6 +1,8 @@
 // Transforma o GTFS estático da PBH + a bdlinha no JSON que a extensão empacota:
 // extensao/public/dados/bh.json (formato DadosBH, ver extensao/utils/tipos-dados.ts e docs/fase-0.md).
 //
+// Grava também dados/tracados.json: o desenho de cada padrão no mapa (tracados.ts).
+//
 // Uso: npm run gerar -w dados [-- --gtfs <zip ou pasta> --bdlinha <csv>]
 // Também lê GTFS_BH e BDLINHA_BH. Sem nada, baixa as fontes oficiais para dados/.cache/.
 
@@ -32,6 +34,7 @@ import {
   montarDados,
   montarPadroes,
 } from './padroes.ts'
+import { type PontoDoTracado, montarTracados } from './tracados.ts'
 
 const URL_GTFS = 'https://s3.amazonaws.com/mobilibus-uploads/gtfs/GTFSBHTRANS.zip'
 const URL_BDLINHA =
@@ -41,6 +44,7 @@ const AGENCIA_CONVENCIONAL = '37926'
 
 const RAIZ_DADOS = resolve(import.meta.dirname, '..')
 const CACHE = join(RAIZ_DADOS, '.cache')
+const SAIDA_TRACADOS = join(RAIZ_DADOS, 'tracados.json')
 const SAIDA = resolve(RAIZ_DADOS, '../extensao/public/dados/bh.json')
 /** Caminhos relativos valem a partir de onde o npm foi chamado (o npm -w roda dentro de dados/). */
 const deOndeChamou = (caminho: string) => resolve(process.env.INIT_CWD ?? process.cwd(), caminho)
@@ -140,6 +144,22 @@ async function lerStopTimes(
   return { resumos, sequencias }
 }
 
+/** Os pontos de cada shape, em ordem. */
+function lerShapes(pasta: string): Map<string, PontoDoTracado[]> {
+  const shapes = new Map<string, (PontoDoTracado & { seq: number })[]>()
+  for (const s of lerTxt(pasta, 'shapes.txt')) {
+    const id = s.shape_id ?? ''
+    const lista = shapes.get(id) ?? []
+    lista.push({
+      lat: Number(s.shape_pt_lat),
+      lon: Number(s.shape_pt_lon),
+      seq: Number(s.shape_pt_sequence),
+    })
+    shapes.set(id, lista)
+  }
+  return new Map([...shapes].map(([id, pontos]) => [id, pontos.toSorted((a, b) => a.seq - b.seq)]))
+}
+
 /** Refaz a distância dos padrões cuja viagem veio com shape_dist_traveled quebrado. Devolve os ids. */
 function corrigirPelaShape(pasta: string, padroes: PadraoMontado[], stops: Map<string, Registro>): string[] {
   const quebrados = padroes.filter((p) => !distValida(p.dist))
@@ -223,6 +243,13 @@ async function main() {
   mkdirSync(resolve(saida, '..'), { recursive: true })
   const json = JSON.stringify(dados)
   writeFileSync(saida, json)
+  const usados = new Set(dados.padroes.map((p) => p.id))
+  const tracados = montarTracados(
+    padroes.filter((p) => usados.has(p.id)),
+    lerShapes(pasta),
+  )
+  writeFileSync(SAIDA_TRACADOS, JSON.stringify(tracados))
+  console.log(`traçados: ${Object.keys(tracados).length} de ${usados.size} padrões`)
 
   const semNl = padroes.filter((p) => p.nl.length === 0)
   console.log(`\n${saida}`)

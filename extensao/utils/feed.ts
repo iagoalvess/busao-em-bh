@@ -160,15 +160,19 @@ export function respostaParcial(totalLinhas: number, totaisRecentes: readonly nu
   return totalLinhas < PARAMETROS_ETA.fracaoMinimaResposta * mediana
 }
 
-/** Busca o feed e lê. Erros de rede e HTTP viram resultado tipado. */
+/**
+ * Busca o feed e lê. Erros de rede e HTTP viram resultado tipado. A página usa outro endereço
+ * (functions/api/onibus.js), que manda só a linha e diz no cabeçalho quantos ônibus o feed inteiro tinha.
+ */
 export async function buscarFeed(
   filtro: FiltroFeed,
   agora: number,
   buscar: typeof fetch = fetch,
+  endereco = ENDERECO_FEED,
 ): Promise<ResultadoFeed> {
   let resposta: Response
   try {
-    resposta = await buscar(ENDERECO_FEED, {
+    resposta = await buscar(endereco, {
       cache: 'no-store',
       signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
     })
@@ -178,7 +182,9 @@ export async function buscarFeed(
   if (!resposta.ok) return { ok: false, erro: 'http', detalhe: `HTTP ${resposta.status}` }
   try {
     // O servidor diz text/html, mas o corpo é CSV.
-    return lerFeedCsv(await resposta.text(), filtro, agora)
+    const lido = lerFeedCsv(await resposta.text(), filtro, agora)
+    const total = resposta.headers.get('X-Total-Onibus')
+    return lido.ok && total !== null ? { ...lido, totalLinhas: Number(total) } : lido
   } catch (erro) {
     return { ok: false, erro: 'rede', detalhe: erro instanceof Error ? erro.message : String(erro) }
   }
