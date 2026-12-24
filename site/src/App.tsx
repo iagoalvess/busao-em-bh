@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Credito, Icone } from '@/entrypoints/popup/componentes'
 import { Rastreador } from './aovivo/Rastreador'
+import { SeloDaBarra } from './componentes/Demonstracao'
 import { Janelinha } from './componentes/Janelinha'
 import { Menu, type MenuAberto } from './componentes/Menu'
 
@@ -17,10 +18,10 @@ const PERGUNTAS = [
   {
     pergunta: 'Preciso instalar alguma coisa?',
     resposta:
-      'Não. O mapa funciona aqui na página, no celular e no computador. Instalar é só para quem quer os minutos sempre no alto da tela do computador.',
+      'Não. O mapa funciona aqui na página, no celular e no computador. Adicionar ao navegador é só para quem quer ver os minutos no alto da tela do computador.',
   },
   {
-    pergunta: 'Instalei e o ícone não aparece. E agora?',
+    pergunta: 'Adicionei e o ícone não aparece. E agora?',
     resposta: 'Clique na peça de quebra-cabeça, no alto da tela, e depois no alfinete ao lado do Busão.',
   },
   { pergunta: 'É de graça?', resposta: 'É. Sem plano pago, sem anúncio e sem cadastro.' },
@@ -32,7 +33,7 @@ const PERGUNTAS = [
   {
     pergunta: 'Funciona fora de BH?',
     resposta:
-      'O mapa desta página tem as linhas de Belo Horizonte. A versão para instalar no computador tem também as metropolitanas, que ligam BH a Contagem, Betim, Nova Lima, Neves e outras cidades da Grande BH.',
+      'O mapa desta página tem as linhas de Belo Horizonte. A versão para o navegador do computador tem também as metropolitanas, que ligam BH a Contagem, Betim, Nova Lima, Neves e outras cidades da Grande BH.',
   },
   {
     pergunta: 'De onde vêm as informações?',
@@ -68,11 +69,26 @@ export function App() {
             <div>
               <h1>Saiba quando seu ônibus chega</h1>
               <p>Escolha seu ponto e sua linha. Veja no mapa onde o ônibus está e quantos minutos faltam.</p>
-              <a className="abrir" href="#ver">
-                <Icone tamanho={32} />
-                Ver meu ônibus
-              </a>
+              <div className="acoes">
+                <a className="abrir" href="#ver">
+                  <Icone tamanho={32} />
+                  Ver meu ônibus
+                </a>
+                <a className="abrir segunda" href="#computador">
+                  Adicionar ao navegador
+                </a>
+              </div>
             </div>
+            <a className="na-tela" href="#computador">
+              <span className="barra" aria-hidden="true">
+                <i />
+                <SeloDaBarra texto="6" />
+              </span>
+              <strong>No alto da sua tela</strong>
+              <span>
+                Veja os minutos enquanto usa o computador. <u>Ver como fica</u>
+              </span>
+            </a>
             <Credito>
               Ônibus do MOVE · Foto de{' '}
               <a href="https://commons.wikimedia.org/wiki/File:Move_Articulado_BHTRANS.jpg">
@@ -97,13 +113,13 @@ export function App() {
                 <p>Deixe o Busão no alto da tela. Ele conta os minutos enquanto você faz outra coisa.</p>
                 <a className="abrir" href={LOJA} target="_blank" rel="noopener noreferrer">
                   <Icone tamanho={32} />
-                  Instalar de graça
+                  Adicionar ao navegador
                 </a>
                 {/* Tirar a segunda frase quando a 3.3.0, com o nome novo, estiver na loja. */}
                 <small className="so-pc">
-                  Para Google Chrome e Microsoft Edge. Na loja, ainda se chama "Uai, cadê o busão?".
+                  De graça, para Google Chrome e Microsoft Edge. Na loja, ainda se chama "Uai, cadê o busão?".
                 </small>
-                <small className="so-cel">Para instalar, abra esta página no computador.</small>
+                <small className="so-cel">Para adicionar, abra esta página no computador.</small>
               </div>
               <Janelinha />
             </div>

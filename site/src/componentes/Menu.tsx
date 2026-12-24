@@ -135,7 +135,8 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
           <p>
             A posição dos ônibus, os pontos e as linhas de BH são da{' '}
             <a href="https://dados.pbh.gov.br/">Prefeitura de Belo Horizonte / SUMOB</a> (licença CC BY). As
-            linhas metropolitanas, só na versão para instalar, vêm da página pública de horários da Mobilibus.
+            linhas metropolitanas, só na versão para o navegador do computador, vêm da página pública de
+            horários da Mobilibus.
           </p>
           <p>
             O desenho das ruas é do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, pelo{' '}
@@ -152,10 +153,10 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
             na Prefeitura de Belo Horizonte. O desenho das ruas vem do OpenFreeMap.
           </p>
           <p>
-            Na versão instalada, seu computador consulta direto a Prefeitura ou, nas linhas metropolitanas, a
-            Mobilibus.
+            Na versão para o navegador, seu computador consulta direto a Prefeitura ou, nas linhas
+            metropolitanas, a Mobilibus.
           </p>
-          <p>Para apagar tudo, limpe os dados deste site no navegador ou desinstale.</p>
+          <p>Para apagar tudo, limpe os dados deste site no navegador ou remova o Busão dele.</p>
           <p>
             <a href="/privacidade">Ler a política completa</a>
           </p>
