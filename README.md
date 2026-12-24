@@ -19,7 +19,7 @@ Pela **[Chrome Web Store](https://chromewebstore.google.com/detail/pogejglcemhna
 
 As atualizações chegam sozinhas pela loja.
 
-**Sem a loja**, pelo arquivo: baixe o `.zip` da [última versão](https://github.com/iagoalvess/cade-o-busao/releases/latest), descompacte, abra `chrome://extensions`, ative o **Modo do desenvolvedor** e clique em **Carregar sem compactação** escolhendo a pasta. Computadores de empresa às vezes bloqueiam o modo do desenvolvedor.
+**Sem a loja**, pelo arquivo: baixe o `.zip` da [última versão](https://github.com/iagoalvess/busao-em-bh/releases/latest), descompacte, abra `chrome://extensions`, ative o **Modo do desenvolvedor** e clique em **Carregar sem compactação** escolhendo a pasta. Computadores de empresa às vezes bloqueiam o modo do desenvolvedor.
 
 ## Como funciona
 

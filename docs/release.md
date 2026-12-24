@@ -34,7 +34,7 @@ O GitHub Actions confere que a tag bate com a versão do `extensao/package.json`
 
 **Sem o workflow** (ou se ele falhar), pela interface web:
 
-- [ ] Abrir https://github.com/iagoalvess/cade-o-busao/releases/new.
+- [ ] Abrir https://github.com/iagoalvess/busao-em-bh/releases/new.
 - [ ] Em "Choose a tag", digitar `v3.0.0` e escolher "Create new tag" na `main`.
 - [ ] Título: `v3.0.0`.
 - [ ] Arrastar `extensao/.output/busao-em-bh-v3.0.0.zip` para a área de anexos.
@@ -58,13 +58,13 @@ Dados: Prefeitura de Belo Horizonte (dados.pbh.gov.br), licença CC-BY.
 
 ## 4. Depois de publicar
 
-- [ ] Abrir https://github.com/iagoalvess/cade-o-busao/releases/latest (o link da landing) e conferir que ele cai na `v3.0.0` e que o zip baixa e descompacta.
+- [ ] Abrir https://github.com/iagoalvess/busao-em-bh/releases/latest (o link da landing) e conferir que ele cai na `v3.0.0` e que o zip baixa e descompacta.
 
 ## 5. Landing no Cloudflare Pages
 
 Uma vez só, depois de criar a conta no Cloudflare:
 
-- [ ] Workers & Pages → Create → Pages → "Connect to Git" → escolher `iagoalvess/cade-o-busao`.
+- [ ] Workers & Pages → Create → Pages → "Connect to Git" → escolher `iagoalvess/busao-em-bh`.
 - [ ] Branch de produção: `main`. Framework preset: nenhum.
 - [ ] Build command: `npm run build -w site`. Build output directory: `site/dist`. Root directory: deixar vazio (a raiz do repositório, por causa dos workspaces).
 - [ ] Variável de ambiente `NODE_VERSION` = `22.18.0` (ou mais nova).
