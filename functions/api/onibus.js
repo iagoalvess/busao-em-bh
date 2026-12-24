@@ -27,7 +27,7 @@ async function lerFeed(origem, waitUntil) {
   if (guardado) return guardado.text()
 
   const resposta = await fetch(FEED, {
-    headers: { 'User-Agent': 'cade-o-busao (+https://cadeobusao.pages.dev)' },
+    headers: { 'User-Agent': 'busao-em-bh (+https://cadeobusao.pages.dev)' },
     signal: AbortSignal.timeout(LIMITE_MS),
   })
   const csv = await resposta.text()

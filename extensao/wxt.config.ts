@@ -30,7 +30,7 @@ export default defineConfig({
     define: { VERSAO_DADOS_EMPACOTADOS: JSON.stringify(versaoDosDados()) },
   }),
   manifest: {
-    name: 'Uai, cadê o busão?',
+    name: 'Busão em BH',
     description:
       'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH e região metropolitana.',
     permissions: ['storage', 'alarms'],
@@ -48,7 +48,7 @@ export default defineConfig({
   },
   // O .zip do GitHub Releases: sem source maps e sem o zip de código-fonte.
   zip: {
-    artifactTemplate: 'cade-o-busao-v{{version}}.zip',
+    artifactTemplate: 'busao-em-bh-v{{version}}.zip',
     exclude: ['**/*.map'],
     zipSources: false,
   },

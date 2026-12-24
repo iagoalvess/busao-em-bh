@@ -15,7 +15,7 @@ const ENDERECO = 'https://editor.mobilibus.com'
 /** Projetos com a chave publicada em página pública (docs/rmbh.md). */
 export const PROJETOS = [{ chave: '1sb79', nome: 'Metropolitano (DER-MG)' }] as const
 const INTERVALO_MS = 1000
-const AGENTE = 'Mozilla/5.0 (compatible; cade-o-busao)'
+const AGENTE = 'Mozilla/5.0 (compatible; busao-em-bh)'
 
 const RAIZ_DADOS = resolve(import.meta.dirname, '..')
 const CACHE = join(RAIZ_DADOS, '.cache', 'mobilibus')

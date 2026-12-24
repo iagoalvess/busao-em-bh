@@ -17,7 +17,7 @@ Checklist para publicar a extensão no GitHub Releases. O exemplo é a `v3.0.0`;
   npm run lint && npm run typecheck && npm run test && npm run build && npm run zip
   ```
 
-- [ ] O zip sai em `extensao/.output/cade-o-busao-v3.0.0.zip` (cerca de 2 MB), sem source maps.
+- [ ] O zip sai em `extensao/.output/busao-em-bh-v3.0.0.zip` (cerca de 2 MB), sem source maps.
 - [ ] Teste rápido: descompactar o zip, abrir `chrome://extensions`, ligar o modo do desenvolvedor, clicar em "Carregar sem compactação" e escolher a pasta descompactada (a que tem o `manifest.json`). Escolher um ponto e uma linha e ver o número no ícone.
 - [ ] Commit e push na `main`.
 
@@ -37,16 +37,16 @@ O GitHub Actions confere que a tag bate com a versão do `extensao/package.json`
 - [ ] Abrir https://github.com/iagoalvess/cade-o-busao/releases/new.
 - [ ] Em "Choose a tag", digitar `v3.0.0` e escolher "Create new tag" na `main`.
 - [ ] Título: `v3.0.0`.
-- [ ] Arrastar `extensao/.output/cade-o-busao-v3.0.0.zip` para a área de anexos.
+- [ ] Arrastar `extensao/.output/busao-em-bh-v3.0.0.zip` para a área de anexos.
 - [ ] Colar as notas e clicar em "Publish release" (deixar "Set as the latest release" marcado).
 
 Modelo de notas:
 
 ```md
-Uai, cadê o busão? 3.0: a extensão do Chrome que mostra no ícone quantos minutos faltam para o seu ônibus chegar ao ponto, em BH.
+Busão em BH 3.0: a extensão do Chrome que mostra no ícone quantos minutos faltam para o seu ônibus chegar ao ponto, em BH.
 
 **Como instalar**
-1. Baixe `cade-o-busao-v3.0.0.zip` aqui embaixo, em "Assets", e descompacte.
+1. Baixe `busao-em-bh-v3.0.0.zip` aqui embaixo, em "Assets", e descompacte.
 2. Abra `chrome://extensions` e ligue o "Modo do desenvolvedor" (canto superior direito).
 3. Clique em "Carregar sem compactação" e escolha a pasta descompactada (a que tem o arquivo `manifest.json`).
 4. Fixe o ícone na barra, escolha o seu ponto e a sua linha.

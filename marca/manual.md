@@ -1,6 +1,6 @@
-# Manual do Uai, cadê o busão?
+# Manual do Busão em BH
 
-Consolidado em **22/12/2026**, na versão 3.0.0. O visual é o mesmo do Morar onde, uai?, do BH em Foco e do Vida em BH: preto, branco e cinza, com a cor vindo das fotos da cidade. Os valores ficam em [marca.json](marca.json). A identidade anterior, com o mascote, está no histórico do git (até a `v2.1.0`).
+Consolidado em **22/12/2026**, na versão 3.0.0. O visual é o mesmo do Morar em BH, do Segurança em BH e do Vida em BH: preto, branco e cinza, com a cor vindo das fotos da cidade. Os valores ficam em [marca.json](marca.json). A identidade anterior, com o mascote, está no histórico do git (até a `v2.1.0`).
 
 ## Essência
 
@@ -8,11 +8,10 @@ Mostra quantos minutos faltam para o ônibus chegar ao ponto em Belo Horizonte, 
 
 ## Nome e voz
 
-- **Uai, cadê o busão?**, com vírgula, interrogação e minúsculas depois da vírgula. No meio da frase, o apelido **Busão**.
+- **Busão em BH**, no padrão dos projetos da cidade (Vida em BH, Morar em BH, Segurança em BH). No meio da frase, o apelido **Busão**. Até 24/12/2026 o nome era "Uai, cadê o busão?".
 - Frase principal: **Saiba quando seu ônibus chega.**
 - Textos simples, que qualquer pessoa entende. Títulos chamativos, sem precisar virar pergunta.
 - No site, evitar "extensão" e nome de navegador, a não ser onde a pessoa precisa deles para instalar.
-- No máximo um "uai" por tela: o nome já carrega o sotaque.
 - Números em algarismos ("4 min").
 - Não usar: caricatura de mineirês, promessa de horário exato, jargão (GPS, API, tempo real) nem urgência falsa.
 

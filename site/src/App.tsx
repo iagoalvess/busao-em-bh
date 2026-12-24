@@ -51,9 +51,9 @@ export function App() {
       <p className="notice">Ônibus de Belo Horizonte e da Grande BH</p>
       <div className="frame" id="inicio">
         <header>
-          <a className="brand" href="#inicio" aria-label="Uai, cadê o busão? · início">
+          <a className="brand" href="#inicio" aria-label="Busão em BH · início">
             <Icone />
-            Uai, cadê o busão?
+            Busão em BH
           </a>
           <button type="button" className="blue" onClick={() => menu.current?.abrir('links')}>
             Menu
@@ -122,7 +122,10 @@ export function App() {
                   <Icone tamanho={32} />
                   Instalar de graça
                 </a>
-                <small className="so-pc">Para Google Chrome e Microsoft Edge.</small>
+                {/* Tirar a segunda frase quando a 3.3.0, com o nome novo, estiver na loja. */}
+                <small className="so-pc">
+                  Para Google Chrome e Microsoft Edge. Na loja, ainda se chama "Uai, cadê o busão?".
+                </small>
                 <small className="so-cel">Para instalar, abra esta página no computador.</small>
               </div>
               <Janelinha />

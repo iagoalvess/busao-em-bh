@@ -1,4 +1,4 @@
-# Cabeçalhos do Cloudflare Pages, iguais aos do Morar onde, uai?. De fora, só as ruas do mapa (OpenFreeMap).
+# Cabeçalhos do Cloudflare Pages, iguais aos do Morar em BH. De fora, só as ruas do mapa (OpenFreeMap).
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tiles.openfreemap.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff

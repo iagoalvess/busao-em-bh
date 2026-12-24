@@ -1,1 +1,1 @@
-export const NOME_DO_PRODUTO = 'Uai, cadê o busão?'
+export const NOME_DO_PRODUTO = 'Busão em BH'

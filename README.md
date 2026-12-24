@@ -1,4 +1,6 @@
-# Uai, cadê o busão?
+# Busão em BH
+
+> Antes se chamava "Uai, cadê o busão?". Na Chrome Web Store, o nome muda a partir da versão 3.3.0.
 
 Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra o ônibus vindo no mapa e a que horas cada um chega. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
