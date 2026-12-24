@@ -105,18 +105,6 @@
   letter-spacing: 0.02em;
   text-align: center;
 }
-.pop-num {
-  font: 400 92px/0.86 var(--serif);
-  letter-spacing: -0.07em;
-}
-.pop-num small {
-  font-size: 38px;
-  letter-spacing: -0.05em;
-}
-.pop-num.agora {
-  font-size: 76px;
-  line-height: 1;
-}
 /* No popup o mapa é baixo, para a janelinha não ficar comprida. */
 .pop > .mapa {
   height: 196px;
@@ -129,39 +117,63 @@
 .pop > .mapa .mapa-onibus svg {
   width: 20px;
 }
-.tempos {
+.chegadas {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 8px;
-  align-items: last baseline;
-  padding-top: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
   white-space: nowrap;
 }
-.tempos > * {
-  padding-left: 16px;
+.chegadas li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 104px;
+  padding: 12px 12px 11px;
+  border-radius: 12px;
+  background: var(--superficie);
 }
-.tempos .pop-num {
-  font-size: 80px;
+.chegadas b {
+  margin-top: auto;
+  font: 400 34px/1 var(--serif);
+  letter-spacing: -0.06em;
 }
-.tempos .pop-num small {
-  font-size: 32px;
+.chegadas small {
+  font-size: 17px;
+  letter-spacing: -0.04em;
 }
-.tempos .pop-num.agora {
-  font-size: 50px;
-}
-.depois small {
-  display: block;
+.chegadas span {
+  margin-top: 6px;
   color: var(--texto-2);
   font-size: 13px;
 }
-.depois b {
-  font: 400 26px/1.1 var(--serif);
-  letter-spacing: -0.05em;
+.chegadas li:first-child {
+  background: var(--forte);
+  color: var(--contra);
 }
-.pop .tempos-nota {
-  padding: 8px 16px 0;
-  color: var(--texto-2);
-  font-size: 14px;
+.chegadas li:first-child b {
+  font-size: 58px;
+  line-height: 0.9;
+}
+.chegadas li:first-child small {
+  font-size: 25px;
+}
+.chegadas li:first-child span {
+  color: inherit;
+}
+/* Um ônibus só: a hora vai para a direita, para o cartão largo não ficar vazio. */
+.chegadas li:only-child {
+  flex-direction: row;
+  align-items: last baseline;
+  min-height: 0;
+  padding: 16px;
+}
+.chegadas li:only-child span {
+  font-size: 17px;
 }
 .aviso {
   padding: 20px 16px 12px;
@@ -174,51 +186,6 @@
   font: 400 15px/1.45 var(--sans);
   letter-spacing: -0.025em;
 }
-.pop .pop-frase {
-  padding: 14px 16px 12px;
-  font: 400 21px/1.15 var(--serif);
-  letter-spacing: -0.04em;
-}
-.pop-horas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.pop-horas div {
-  padding: 13px 16px;
-  border-radius: 12px;
-  background: var(--superficie);
-}
-.pop-horas div:first-child {
-  background: var(--forte);
-  color: var(--contra);
-}
-.pop-horas small {
-  display: block;
-  font-size: 13px;
-}
-.pop-horas b {
-  font: 400 32px/1.1 var(--serif);
-  letter-spacing: -0.05em;
-}
-.pop > .mapa ~ .tempos .pop-num {
-  font-size: 64px;
-}
-.pop > .mapa ~ .tempos .pop-num small {
-  font-size: 28px;
-}
-.pop > .mapa ~ .tempos .pop-num.agora {
-  font-size: 46px;
-}
-.pop > .mapa ~ .pop-frase {
-  padding-block: 10px;
-}
-.pop > .mapa ~ .pop-horas div {
-  padding-block: 9px;
-}
-.pop > .mapa ~ .pop-horas b {
-  font-size: 28px;
-}
 .pop-sumiu {
   display: block;
   margin-top: 8px;
@@ -228,7 +195,7 @@
   font-size: 14px;
 }
 
-/* Escolher ponto e linha, ajustes */
+/* Escolher ponto e linha */
 .pop h2 {
   margin: 8px 8px 4px;
   font: 400 32px/1.02 var(--serif);
@@ -279,8 +246,7 @@
 .pop .pop-lista button:focus-visible {
   outline-offset: -3px;
 }
-.pop-lista small,
-.pop-campo small {
+.pop-lista small {
   display: block;
   color: var(--texto-3);
   font-size: 13px;
@@ -288,46 +254,6 @@
 .pop .pop-vazio {
   padding: 14px;
   color: var(--texto-2);
-}
-.pop-campo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  padding: 14px 14px 14px 18px;
-  border-radius: 12px;
-  background: var(--superficie);
-  line-height: 1.3;
-}
-.pop .pop-campo input[type='time'] {
-  flex: none;
-  width: 116px;
-  height: 44px;
-  padding: 0 12px;
-}
-.pop-mais {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.pop .pop-mais button {
-  width: 40px;
-  height: 40px;
-  min-height: 0;
-  padding: 0;
-  font-size: 20px;
-}
-.pop .pop-mais input {
-  width: 44px;
-  padding: 0;
-  background: none;
-  font: 400 28px var(--serif);
-  text-align: center;
-  appearance: textfield;
-}
-.pop .pop-mais input::-webkit-inner-spin-button {
-  display: none;
 }
 .pop-acoes {
   display: flex;
@@ -338,9 +264,6 @@
   flex: 1;
   height: 50px;
   font-weight: 500;
-}
-.pop .pop-acoes .volta:not(:only-child) {
-  flex: 0 0 96px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pop button {

@@ -75,7 +75,7 @@ describe('lerVeiculos', () => {
   it('o ciclo não descarta a resposta (sem controle de resposta parcial)', () => {
     const feed = lerVeiculos([veiculo({})], [padrao], memoriaVazia(), AGORA)
     const passo = passoDoCiclo(
-      { memoria: memoriaVazia(), totais: [], manual: { ate: null, alvo: null, habitualParadoAte: null } },
+      { memoria: memoriaVazia(), totais: [], manual: { ate: null, alvo: null } },
       [],
       feed,
       AGORA,

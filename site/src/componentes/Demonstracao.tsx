@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { Ajustes } from '@/entrypoints/popup/Ajustes'
 import { Configurar } from '@/entrypoints/popup/Configurar'
 import { Principal } from '@/entrypoints/popup/Principal'
 import { Topo } from '@/entrypoints/popup/componentes'
 import type { Configuracao, UltimaConsulta } from '@/utils/armazenamento'
-import { linhasDoPonto, padroesPorId } from '@/utils/dados'
+import { padroesPorId } from '@/utils/dados'
 import { textoBadge } from '@/utils/regras'
 import { DADOS, PONTO_INICIAL } from './amostra'
 import { MapaDeExemplo } from './MapaDeExemplo'
 
-type Tela = 'ponto' | 'linha' | 'tempo' | 'principal' | 'ajustes'
+type Tela = 'ponto' | 'linha' | 'principal'
 
 const PASSOS: { tela: Tela; titulo: string; texto: string }[] = [
   { tela: 'ponto', titulo: 'Escolha o ponto', texto: 'Procure pelo endereço.' },
   { tela: 'linha', titulo: 'Escolha a linha', texto: 'Só as que passam no seu ponto.' },
-  { tela: 'tempo', titulo: 'Diga quanto anda', texto: 'Os minutos a pé entram na conta.' },
-  { tela: 'principal', titulo: 'Saia na hora certa', texto: 'Veja a hora de levantar.' },
+  { tela: 'principal', titulo: 'Veja ele chegar', texto: 'Os minutos e a hora de cada ônibus.' },
 ]
 
 const MINUTO_MS = 60_000
@@ -49,8 +47,6 @@ export function Demonstracao() {
   const [config, setConfig] = useState<Configuracao>(() => ({
     pontoId: PONTO_INICIAL,
     padraoIds: ['9202'],
-    caminhadaMin: 5,
-    horarioHabitual: null,
   }))
   const [relogio, setRelogio] = useState(COMECO)
   const [mexendo, setMexendo] = useState(false)
@@ -98,7 +94,6 @@ export function Demonstracao() {
 
   const ponto = DADOS.pontos.find((p) => p.id === config.pontoId)
   const padrao = padroesPorId(DADOS, config.padraoIds)[0]
-  const opcao = linhasDoPonto(DADOS, config.pontoId).find((o) => o.numero === padrao?.linha)
   const consulta: UltimaConsulta = {
     instante: relogio.agora,
     situacao: {
@@ -143,10 +138,9 @@ export function Demonstracao() {
         <div className="folha">
           <i />
           <div className="pop">
-            <Topo titulo="div" aoAbrirAjustes={tela === 'principal' ? () => setTela('ajustes') : undefined} />
+            <Topo titulo="div" aoTrocar={tela === 'principal' ? () => setTela('ponto') : undefined} />
             {tela === 'principal' ? (
               <Principal
-                caminhadaMin={config.caminhadaMin}
                 ponto={ponto}
                 padrao={padrao}
                 consulta={consulta}
@@ -154,24 +148,11 @@ export function Demonstracao() {
                 agora={relogio.agora}
                 mapa={<MapaDeExemplo minutos={relogio.minutos} agora={relogio.agora} />}
               />
-            ) : tela === 'ajustes' ? (
-              <Ajustes
-                config={config}
-                resumo={[padrao?.linha, ponto?.nome].filter(Boolean).join(' · ')}
-                aoMudar={setConfig}
-                aoTrocarPonto={() => setTela('ponto')}
-                aoVoltar={() => setTela('principal')}
-              />
             ) : (
               <Configurar
                 key={vez}
                 dados={DADOS}
-                atual={config}
-                inicio={
-                  tela === 'ponto'
-                    ? { termo: 'avenida' }
-                    : { ponto, opcao: tela === 'tempo' ? opcao : undefined }
-                }
+                inicio={tela === 'ponto' ? { termo: 'avenida' } : { ponto }}
                 aoMudarPasso={setTela}
                 aoSalvar={(nova) => {
                   setConfig(nova)

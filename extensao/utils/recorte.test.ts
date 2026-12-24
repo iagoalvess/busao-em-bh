@@ -57,7 +57,7 @@ describe('equivalência no ciclo', () => {
     const inicial: EstadoDoCiclo = {
       memoria: memoriaVazia(),
       totais: [],
-      manual: { ate: null, alvo: null, habitualParadoAte: null },
+      manual: { ate: null, alvo: null },
     }
     let a = inicial
     let b = inicial
@@ -109,7 +109,7 @@ describe('salvarConfiguracao', () => {
   beforeEach(() => fakeBrowser.reset())
 
   it('grava a configuração e o recorte correspondente', async () => {
-    const nova: Configuracao = { ...GRUPO, caminhadaMin: 5, horarioHabitual: null }
+    const nova: Configuracao = { ...GRUPO }
     await salvarConfiguracao(nova, dados, VERSAO)
     expect(await configuracao.getValue()).toEqual(nova)
     expect(await recorteItem.getValue()).toEqual(montarRecorte(dados, GRUPO, VERSAO))

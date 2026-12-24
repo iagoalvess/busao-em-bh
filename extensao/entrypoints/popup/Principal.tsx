@@ -2,15 +2,7 @@ import type { ReactNode } from 'react'
 import type { UltimaConsulta } from '@/utils/armazenamento'
 import type { Chegada } from '@/utils/eta'
 import { formatarHora } from '@/utils/horario'
-import {
-  chegadaDoBadge,
-  fraseDeSair,
-  horaDeSair,
-  minutosAte,
-  onibusParaSair,
-  textoAlvoSemSinal,
-  type Situacao,
-} from '@/utils/regras'
+import { chegadaDoBadge, minutosAte, textoAlvoSemSinal, type Situacao } from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
 import { Letreiro } from './componentes'
 
@@ -35,7 +27,6 @@ export const MENSAGENS: Record<Exclude<Situacao['tipo'], 'chegadas'>, { titulo: 
 }
 
 export function Principal({
-  caminhadaMin,
   ponto,
   padrao,
   consulta,
@@ -43,7 +34,6 @@ export function Principal({
   agora,
   mapa,
 }: {
-  caminhadaMin: number
   ponto: Pick<Ponto, 'nome'> | undefined
   padrao: Pick<Padrao, 'linha' | 'destino'> | undefined
   consulta: UltimaConsulta | null
@@ -64,11 +54,10 @@ export function Principal({
       <div className="mapa">{mapa}</div>
       {situacao?.tipo === 'chegadas' ? (
         <>
-          <Tempos chegadas={situacao.chegadas} />
+          <Chegadas chegadas={situacao.chegadas} agora={agora} />
           {consulta?.alvoSemSinal && (
             <output className="pop-sumiu">{textoAlvoSemSinal(consulta.alvoSemSinal.segundos)}</output>
           )}
-          <HoraDeSair chegadas={situacao.chegadas} caminhadaMin={caminhadaMin} agora={agora} />
         </>
       ) : situacao ? (
         <div className="aviso">
@@ -82,62 +71,45 @@ export function Principal({
   )
 }
 
-/** O próximo em destaque e os seguintes ao lado, na mesma grade dos cartões de hora. */
-export function Tempos({ chegadas }: { chegadas: readonly Chegada[] }) {
+/** Um cartão por ônibus: em quantos minutos e a que horas chega. O primeiro é o mesmo do ícone. */
+export function Chegadas({ chegadas, agora }: { chegadas: readonly Chegada[]; agora: number }) {
   const proximo = chegadaDoBadge(chegadas)
   if (!proximo) return null
-  const seguintes = chegadas.filter((c) => c !== proximo).map((c) => minutosAte(c.segundos))
-  const agora = proximo.segundos < 60 || proximo.situacao === 'no-ponto'
   return (
-    <>
-      <div className="tempos">
-        <div className={`pop-num${agora ? ' agora' : ''}`}>
-          {agora ? (
-            'Agora'
-          ) : (
-            <>
-              {minutosAte(proximo.segundos)} <small>min</small>
-            </>
-          )}
-        </div>
-        <div className="depois">
-          <small>Depois</small>
-          <b>{seguintes.length > 0 ? `${seguintes.join(' e ')} min` : 'só este'}</b>
-        </div>
-      </div>
-      {proximo.situacao === 'no-terminal' && (
-        <p className="tempos-nota">Ou mais: ele ainda não saiu do ponto final.</p>
-      )}
-    </>
+    <ul className="chegadas">
+      {[proximo, ...chegadas.filter((c) => c !== proximo)].map((c) => {
+        const ja = c.segundos < 60 || c.situacao === 'no-ponto'
+        return (
+          <li key={c.veiculo}>
+            <b>{ja ? 'Já' : <Tempo minutos={minutosAte(c.segundos)} />}</b>
+            <span>
+              {c.situacao === 'no-terminal'
+                ? 'ainda não saiu'
+                : ja
+                  ? 'chegando'
+                  : `às ${formatarHora(agora + c.segundos * 1000)}`}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
-export function HoraDeSair({
-  chegadas,
-  caminhadaMin,
-  agora,
-}: {
-  chegadas: readonly Chegada[]
-  caminhadaMin: number
-  agora: number
-}) {
-  const onibus = onibusParaSair(chegadas, caminhadaMin)
-  const saida = onibus && horaDeSair(onibus.segundos, caminhadaMin, agora)
+/** "8 min"; a partir de 100, "1h45", que cabe no cartão (acontece nas linhas metropolitanas). */
+function Tempo({ minutos }: { minutos: number }) {
+  if (minutos < 100)
+    return (
+      <>
+        {minutos}
+        <small> min</small>
+      </>
+    )
   return (
     <>
-      <p className="pop-frase">{fraseDeSair(chegadas, caminhadaMin)}</p>
-      {onibus && saida !== null && (
-        <div className="pop-horas">
-          <div>
-            <small>Saia a pé às</small>
-            <b>{saida - agora < 60_000 ? 'Agora' : formatarHora(saida)}</b>
-          </div>
-          <div>
-            <small>Ônibus chega às</small>
-            <b>{formatarHora(agora + onibus.segundos * 1000)}</b>
-          </div>
-        </div>
-      )}
+      {Math.floor(minutos / 60)}
+      <small>h</small>
+      {String(minutos % 60).padStart(2, '0')}
     </>
   )
 }

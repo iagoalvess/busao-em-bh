@@ -3,7 +3,13 @@
 import { atualizarMemoria, estimarChegadasDoGrupo, type AlvoDoGrupo, type MemoriaEta } from './eta'
 import { respostaParcial, type ResultadoFeed } from './feed'
 import { PARAMETROS_ETA } from './parametros'
-import { atualizarAlvo, classificarSituacao, type EstadoDoManual, type Situacao } from './regras'
+import {
+  acompanhando,
+  atualizarAlvo,
+  classificarSituacao,
+  type EstadoDoManual,
+  type Situacao,
+} from './regras'
 
 export interface EstadoDoCiclo {
   memoria: MemoriaEta
@@ -44,9 +50,9 @@ export function passoDoCiclo(
 
   let manual = estado.manual
   let alvoSemSinal = false
-  if (manual.ate !== null && manual.ate > agora) {
+  if (acompanhando(manual, agora)) {
     const r = atualizarAlvo(manual.alvo, chegadas, memoria, agora)
-    manual = { ...manual, ate: r.passou ? null : manual.ate, alvo: r.alvo }
+    manual = { ...manual, alvo: r.alvo }
     alvoSemSinal = r.semSinal
   }
 

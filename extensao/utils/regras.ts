@@ -1,76 +1,27 @@
 // Regras puras do acompanhamento: quando consultar e o que mostrar no ícone e no popup.
 import type { Chegada, MemoriaEta } from './eta'
 import type { ResultadoFeed } from './feed'
-import { lerHoraMinuto, minutosDoDia } from './horario'
 import { PARAMETROS_ETA } from './parametros'
 
 const MINUTO_MS = 60_000
-export const ANTES_DO_HABITUAL_MIN = 30
-export const DEPOIS_DO_HABITUAL_MIN = 60
+/** Quanto dura o acompanhamento depois de abrir o popup. */
 export const DURACAO_MANUAL_MS = 30 * MINUTO_MS
-/** "Hora de sair" quando o ônibus que dá para pegar está a (caminhada + isto) minutos. */
-export const FOLGA_SAIDA_MIN = 2
-export const CAMINHADA_PADRAO_MIN = 5
 
 // ---------- Quando acompanhar ----------
 
-export type Acompanhamento = { ativo: false } | { ativo: true; motivo: 'habitual' | 'manual'; ate: number }
-
-/**
- * Acompanha no horário habitual (30 min antes até 1 h depois) ou até o fim do "acompanhar agora".
- * `habitualParadoAte`: a pessoa apertou "parar" na janela habitual; ela só volta na próxima.
- */
-export function decidirAcompanhamento(
-  horarioHabitual: string | null,
-  manual: { ate: number | null; habitualParadoAte: number | null },
-  agora: number,
-): Acompanhamento {
-  const fimManual = manual.ate !== null && manual.ate > agora ? manual.ate : null
-  const paradoHabitual = manual.habitualParadoAte !== null && manual.habitualParadoAte > agora
-  const fimHabitual = paradoHabitual ? null : fimDaJanelaHabitual(horarioHabitual, agora)
-  if (fimManual === null && fimHabitual === null) return { ativo: false }
-  if (fimHabitual === null || (fimManual !== null && fimManual >= fimHabitual)) {
-    return { ativo: true, motivo: 'manual', ate: fimManual as number }
-  }
-  return { ativo: true, motivo: 'habitual', ate: fimHabitual }
-}
-
 /** O estado do acompanhamento guardado (o mesmo de EstadoManual, sem depender do armazenamento). */
 export interface EstadoDoManual {
+  /** acompanha até este instante; null = nunca abriu */
   ate: number | null
   alvo: Alvo | null
-  habitualParadoAte: number | null
 }
 
-/**
- * Abrir o popup liga o acompanhamento por 1 h, ou estende para agora + 1 h se já estava ligado
- * (mantendo o ônibus seguido). Desfaz um "parar" anterior: abrir de novo é querer acompanhar.
- */
+export const acompanhando = ({ ate }: Pick<EstadoDoManual, 'ate'>, agora: number): boolean =>
+  ate !== null && ate > agora
+
+/** Abrir o popup liga o acompanhamento por 30 min, ou estende se já estava ligado (com o mesmo ônibus). */
 export function aoAbrirPopup(estado: EstadoDoManual, agora: number): EstadoDoManual {
-  const ligado = estado.ate !== null && estado.ate > agora
-  return { ate: agora + DURACAO_MANUAL_MS, alvo: ligado ? estado.alvo : null, habitualParadoAte: null }
-}
-
-/** "parar": desliga o manual e a janela habitual em curso (até o fim dela). */
-export function aoParar(acompanhamento: Acompanhamento): EstadoDoManual {
-  return { ate: null, alvo: null, habitualParadoAte: acompanhamento.ativo ? acompanhamento.ate : null }
-}
-
-function fimDaJanelaHabitual(horario: string | null, agora: number): number | null {
-  const alvo = horario ? lerHoraMinuto(horario) : null
-  if (alvo === null) return null
-  const duracao = ANTES_DO_HABITUAL_MIN + DEPOIS_DO_HABITUAL_MIN
-  const desdeInicio = (((minutosDoDia(agora) - (alvo - ANTES_DO_HABITUAL_MIN)) % 1440) + 1440) % 1440
-  if (desdeInicio >= duracao) return null
-  return agora - (agora % MINUTO_MS) + (duracao - desdeInicio) * MINUTO_MS
-}
-
-/** Próximo começo da janela habitual (para o alarme de despertar), ou null sem horário. */
-export function proximoInicioHabitual(horario: string | null, agora: number): number | null {
-  const alvo = horario ? lerHoraMinuto(horario) : null
-  if (alvo === null) return null
-  const faltam = (((alvo - ANTES_DO_HABITUAL_MIN - minutosDoDia(agora)) % 1440) + 1440) % 1440 || 1440
-  return agora - (agora % MINUTO_MS) + faltam * MINUTO_MS
+  return { ate: agora + DURACAO_MANUAL_MS, alvo: acompanhando(estado, agora) ? estado.alvo : null }
 }
 
 export interface Alvo {
@@ -179,33 +130,4 @@ export function coresDoBadge(situacao: Situacao): { fundo: string; texto: string
   return situacao.tipo === 'fora-do-ar' || situacao.tipo === 'sem-sinal'
     ? { fundo: '#A7A59D', texto: '#0B0B0B' }
     : { fundo: '#FFB020', texto: '#0B0B0B' }
-}
-
-/** Quando sair para pegar o ônibus que chega em `segundos`. */
-export function horaDeSair(segundos: number, caminhadaMin: number, agora: number): number {
-  return agora + (segundos - caminhadaMin * 60) * 1000
-}
-
-/** O primeiro ônibus que ainda dá para pegar a pé, ou null se nenhum dá. */
-export function onibusParaSair(chegadas: readonly Chegada[], caminhadaMin: number): Chegada | null {
-  return chegadas.find((c) => c.segundos >= caminhadaMin * 60) ?? null
-}
-
-/** Está na hora de sair: o primeiro ônibus que dá para pegar chega em até caminhada + 2 min. */
-export function horaDeSairAgora(chegadas: readonly Chegada[], caminhadaMin: number): boolean {
-  const onibus = onibusParaSair(chegadas, caminhadaMin)
-  return onibus !== null && onibus.segundos <= (caminhadaMin + FOLGA_SAIDA_MIN) * 60
-}
-
-/** Frase do popup que diz o que fazer agora: esperar, sair ou mirar no ônibus seguinte. */
-export function fraseDeSair(chegadas: readonly Chegada[], caminhadaMin: number): string {
-  if (!onibusParaSair(chegadas, caminhadaMin)) {
-    return `Com ${caminhadaMin} min a pé, não dá tempo de pegar ${chegadas.length > 1 ? 'nenhum destes' : 'este'}.`
-  }
-  // O número grande da tela é o do badge; se ele não dá mais, a hora de sair é a do seguinte.
-  const perdeu = (chegadaDoBadge(chegadas)?.segundos ?? 0) < caminhadaMin * 60
-  if (horaDeSairAgora(chegadas, caminhadaMin)) {
-    return perdeu ? 'Corre que dá para pegar o seguinte!' : 'Corre que o trem já vem!'
-  }
-  return perdeu ? 'Este não dá mais. Vá no seguinte.' : 'Pode esperar mais um pouco.'
 }

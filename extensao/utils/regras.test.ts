@@ -2,16 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { RECORTES, alvoDo, instante, leiturasDo } from './__fixtures__/recortes'
 import { atualizarMemoria, estimarChegadasDoGrupo, memoriaVazia, type Chegada, type MemoriaEta } from './eta'
 import {
+  acompanhando,
   aoAbrirPopup,
-  aoParar,
   atualizarAlvo,
   classificarSituacao,
   type Alvo,
   coresDoBadge,
-  decidirAcompanhamento,
-  fraseDeSair,
-  horaDeSairAgora,
-  proximoInicioHabitual,
   textoAlvoSemSinal,
   textoBadge,
 } from './regras'
@@ -26,74 +22,21 @@ const chegada = (veiculo: string, segundos: number, extra: Partial<Chegada> = {}
   indice: 5,
   ...extra,
 })
-const semManual = { ate: null, habitualParadoAte: null }
 
-describe('decidirAcompanhamento', () => {
-  it('no horário habitual, acompanha de 30 min antes até 1 h depois', () => {
-    expect(decidirAcompanhamento('18:00', semManual, br(17, 29)).ativo).toBe(false)
-    expect(decidirAcompanhamento('18:00', semManual, br(17, 30))).toEqual({
-      ativo: true,
-      motivo: 'habitual',
-      ate: br(19, 0),
-    })
-    expect(decidirAcompanhamento('18:00', semManual, br(19, 0)).ativo).toBe(false)
-  })
-
-  it('a janela pode passar da meia-noite', () => {
-    expect(decidirAcompanhamento('00:10', semManual, br(23, 50)).ativo).toBe(true)
-  })
-
-  it('o acompanhamento ligado ao abrir vale até o fim marcado', () => {
-    const manual = { ate: br(12, 30), habitualParadoAte: null }
-    expect(decidirAcompanhamento(null, manual, br(12, 0))).toEqual({
-      ativo: true,
-      motivo: 'manual',
-      ate: br(12, 30),
-    })
-    expect(decidirAcompanhamento(null, manual, br(12, 30)).ativo).toBe(false)
-  })
-})
-
-describe('abrir e parar', () => {
-  const parado = { ate: null, alvo: null, habitualParadoAte: null }
-
-  it('abrir o popup liga o acompanhamento por 30 min', () => {
+describe('acompanhamento', () => {
+  it('abrir o popup liga por 30 min e depois para sozinho', () => {
+    const parado = { ate: null, alvo: null }
+    expect(acompanhando(parado, br(12, 0))).toBe(false)
     const estado = aoAbrirPopup(parado, br(12, 0))
-    expect(estado).toEqual({ ate: br(12, 30), alvo: null, habitualParadoAte: null })
-    expect(decidirAcompanhamento(null, estado, br(12, 29)).ativo).toBe(true)
-    expect(decidirAcompanhamento(null, estado, br(12, 31)).ativo).toBe(false)
+    expect(estado).toEqual({ ate: br(12, 30), alvo: null })
+    expect(acompanhando(estado, br(12, 29))).toBe(true)
+    expect(acompanhando(estado, br(12, 30))).toBe(false)
   })
 
   it('abrir de novo estende para agora + 30 min e segue o mesmo ônibus', () => {
-    const ligado = {
-      ate: br(12, 20),
-      alvo: { veiculo: 'A', segundos: 300, padraoId: 'P', indice: 5, vistoEm: br(12, 9) },
-      habitualParadoAte: null,
-    }
-    expect(aoAbrirPopup(ligado, br(12, 10))).toEqual({ ...ligado, ate: br(12, 40) })
-  })
-
-  it('parar desliga até a próxima abertura, inclusive a janela habitual em curso', () => {
-    const ligado = aoAbrirPopup(parado, br(17, 50))
-    const acompanhamento = decidirAcompanhamento('18:00', ligado, br(18, 0))
-    const depoisDeParar = aoParar(acompanhamento)
-    expect(decidirAcompanhamento('18:00', depoisDeParar, br(18, 10)).ativo).toBe(false)
-    expect(decidirAcompanhamento('18:00', aoAbrirPopup(depoisDeParar, br(18, 20)), br(18, 20)).ativo).toBe(
-      true,
-    )
-  })
-
-  it('o horário habitual volta sozinho no dia seguinte, sem abrir', () => {
-    const depoisDeParar = aoParar(decidirAcompanhamento('18:00', semManual, br(18, 0)))
-    expect(decidirAcompanhamento('18:00', depoisDeParar, br(18, 0) + 24 * 3600_000).ativo).toBe(true)
-  })
-})
-
-describe('proximoInicioHabitual', () => {
-  it('é 30 min antes do horário, hoje ou amanhã', () => {
-    expect(proximoInicioHabitual('18:00', br(12, 0))).toBe(br(17, 30))
-    expect(proximoInicioHabitual('18:00', br(17, 45))).toBe(br(17, 30) + 24 * 3600_000)
-    expect(proximoInicioHabitual(null, br(12, 0))).toBeNull()
+    const alvo = { veiculo: 'A', segundos: 300, padraoId: 'P', indice: 5, vistoEm: br(12, 9) }
+    expect(aoAbrirPopup({ ate: br(12, 20), alvo }, br(12, 10))).toEqual({ ate: br(12, 40), alvo })
+    expect(aoAbrirPopup({ ate: br(12, 20), alvo }, br(12, 21))).toEqual({ ate: br(12, 51), alvo: null })
   })
 })
 
@@ -222,37 +165,6 @@ describe('textoBadge', () => {
     const terminal = chegada('T', 360, { situacao: 'no-terminal' })
     expect(textoBadge({ tipo: 'chegadas', chegadas: [terminal, chegada('A', 540)] })).toBe('9')
     expect(textoBadge({ tipo: 'chegadas', chegadas: [terminal] })).toBe('6')
-  })
-})
-
-describe('horaDeSairAgora', () => {
-  it('é hora quando o primeiro ônibus que dá para pegar chega em até caminhada + 2 min', () => {
-    expect(horaDeSairAgora([chegada('A', 420)], 5)).toBe(true) // 7 min ≤ 5 + 2
-    expect(horaDeSairAgora([chegada('A', 421)], 5)).toBe(false)
-  })
-
-  it('ignora o ônibus que já não dá para pegar a pé', () => {
-    // A chega em 4 min (não dá com 5 a pé); B, em 9 min, é o próximo possível e ainda não é hora
-    expect(horaDeSairAgora([chegada('A', 240), chegada('B', 540)], 5)).toBe(false)
-    expect(horaDeSairAgora([chegada('A', 240)], 5)).toBe(false)
-  })
-})
-
-describe('fraseDeSair', () => {
-  it('espera, corre, mira no seguinte ou avisa que não dá', () => {
-    expect(fraseDeSair([chegada('A', 900)], 5)).toBe('Pode esperar mais um pouco.')
-    expect(fraseDeSair([chegada('A', 400)], 5)).toBe('Corre que o trem já vem!')
-    expect(fraseDeSair([chegada('A', 60), chegada('B', 400)], 5)).toBe('Corre que dá para pegar o seguinte!')
-    expect(fraseDeSair([chegada('A', 60), chegada('B', 900)], 5)).toBe('Este não dá mais. Vá no seguinte.')
-    expect(fraseDeSair([chegada('A', 60)], 5)).toBe('Com 5 min a pé, não dá tempo de pegar este.')
-    expect(fraseDeSair([chegada('A', 60), chegada('B', 90)], 5)).toBe(
-      'Com 5 min a pé, não dá tempo de pegar nenhum destes.',
-    )
-  })
-
-  it('o do ponto final antes do que está em destaque não vira "seguinte"', () => {
-    const lista = [chegada('T', 600, { situacao: 'no-terminal' }), chegada('A', 900)]
-    expect(fraseDeSair(lista, 5)).toBe('Pode esperar mais um pouco.')
   })
 })
 

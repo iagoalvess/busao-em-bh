@@ -44,7 +44,7 @@ export function useAcompanhar(alvos: AlvoDoGrupo[] | null): Acompanhamento {
     let estado: EstadoDoCiclo = {
       memoria: memoriaVazia(),
       totais: [],
-      manual: { ate: null, alvo: null, habitualParadoAte: null },
+      manual: { ate: null, alvo: null },
     }
     let timer: ReturnType<typeof setTimeout> | undefined
     let ocupado = false

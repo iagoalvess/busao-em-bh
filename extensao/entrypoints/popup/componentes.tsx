@@ -21,25 +21,19 @@ export function Icone({ tamanho }: { tamanho?: number }) {
   )
 }
 
-/** Nome do produto no alto de todas as telas, com o botão de ajustes na principal. */
-export function Topo({
-  aoAbrirAjustes,
-  titulo: Titulo = 'h1',
-}: {
-  aoAbrirAjustes?: () => void
-  titulo?: 'h1' | 'div'
-}) {
+/** Nome do produto no alto de todas as telas, com o botão de trocar ponto ou linha na principal. */
+export function Topo({ aoTrocar, titulo: Titulo = 'h1' }: { aoTrocar?: () => void; titulo?: 'h1' | 'div' }) {
   return (
     <div className="pop-topo">
       <Icone tamanho={26} />
       <Titulo>{NOME_DO_PRODUTO}</Titulo>
-      {aoAbrirAjustes && (
+      {aoTrocar && (
         <button
           type="button"
           className="redondo"
-          onClick={aoAbrirAjustes}
-          aria-label="Ajustes"
-          title="Ajustes"
+          onClick={aoTrocar}
+          aria-label="Trocar ponto ou linha"
+          title="Trocar ponto ou linha"
         >
           <svg
             width="19"
@@ -49,11 +43,10 @@ export function Topo({
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
-            <circle cx="16" cy="7" r="2.5" />
-            <circle cx="8" cy="17" r="2.5" />
+            <path d="M4 8h15M15 4l4 4l-4 4M20 16H5M9 12l-4 4l4 4" />
           </svg>
         </button>
       )}
@@ -80,52 +73,4 @@ export function Credito({ children }: { children: ReactNode }) {
 /** Número da linha como no letreiro do ônibus: preto com âmbar. */
 export function Letreiro({ numero }: { numero: string }) {
   return <b className="pop-letreiro">{numero}</b>
-}
-
-/** Campos de caminhada e horário habitual, usados na primeira configuração e nos ajustes. */
-export function CamposPreferencias({
-  caminhadaMin,
-  horarioHabitual,
-  aoMudar,
-}: {
-  caminhadaMin: number
-  horarioHabitual: string | null
-  aoMudar: (mudanca: { caminhadaMin?: number; horarioHabitual?: string | null }) => void
-}) {
-  const mudarCaminhada = (minutos: number) =>
-    aoMudar({ caminhadaMin: Math.min(60, Math.max(0, Math.round(minutos) || 0)) })
-  return (
-    <>
-      <div className="pop-campo">
-        <span>Minutos a pé</span>
-        <span className="pop-mais">
-          <button type="button" aria-label="Menos um minuto" onClick={() => mudarCaminhada(caminhadaMin - 1)}>
-            −
-          </button>
-          <input
-            type="number"
-            min={0}
-            max={60}
-            aria-label="Minutos a pé até o ponto"
-            value={String(caminhadaMin)}
-            onChange={(e) => mudarCaminhada(Number(e.target.value))}
-          />
-          <button type="button" aria-label="Mais um minuto" onClick={() => mudarCaminhada(caminhadaMin + 1)}>
-            +
-          </button>
-        </span>
-      </div>
-      <label className="pop-campo">
-        <span>
-          Hora em que costuma sair
-          <small>{horarioHabitual ? 'Começa sozinho 30 min antes' : 'Se quiser, começa sozinho'}</small>
-        </span>
-        <input
-          type="time"
-          value={horarioHabitual ?? ''}
-          onChange={(e) => aoMudar({ horarioHabitual: e.target.value || null })}
-        />
-      </label>
-    </>
-  )
 }

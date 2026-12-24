@@ -1,20 +1,17 @@
-import { describe, expect, it } from 'vitest'
-import { migrarConfiguracaoV1 } from './armazenamento'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { fakeBrowser } from 'wxt/testing/fake-browser'
+import { configuracao } from './armazenamento'
 
-describe('migrarConfiguracaoV1', () => {
-  it('transforma o padrão único da versão 1 numa lista de 1', () => {
-    const antiga = { pontoId: '103', padraoId: '9202-01:0', caminhadaMin: 6, horarioHabitual: '18:00' }
-    expect(migrarConfiguracaoV1(antiga)).toEqual({
-      pontoId: '103',
-      padraoIds: ['9202-01:0'],
-      caminhadaMin: 6,
-      horarioHabitual: '18:00',
-    })
-  })
+describe('migração da configuração', () => {
+  beforeEach(() => fakeBrowser.reset())
 
-  it('mantém a configuração nova e o vazio', () => {
-    const nova = { pontoId: '103', padraoIds: ['a', 'b'], caminhadaMin: 6, horarioHabitual: null }
-    expect(migrarConfiguracaoV1(nova)).toBe(nova)
-    expect(migrarConfiguracaoV1(null)).toBeNull()
+  const resto = { pontoId: '103', caminhadaMin: 6, horarioHabitual: '18:00' }
+  it.each([
+    ['1 (um padrão só)', 1, { ...resto, padraoId: '9202-01:0' }, ['9202-01:0']],
+    ['2 (minutos a pé e horário)', 2, { ...resto, padraoIds: ['a', 'b'] }, ['a', 'b']],
+  ])('versão %s: fica só o ponto e a linha', async (_caso, v, antiga, padraoIds) => {
+    await fakeBrowser.storage.local.set({ configuracao: antiga, configuracao$: { v } })
+    await configuracao.migrate()
+    expect(await configuracao.getValue()).toEqual({ pontoId: '103', padraoIds })
   })
 })

@@ -8,14 +8,13 @@ import {
 } from '@/utils/armazenamento'
 import { executarCiclo, ligarAoAbrir } from '@/utils/ciclo'
 import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
-import { Ajustes } from './Ajustes'
 import { Configurar } from './Configurar'
 import { Topo } from './componentes'
 import { MapaDoPonto } from './MapaDoPonto'
 import { Principal } from './Principal'
 
 const SEM_ONIBUS: never[] = []
-type Tela = 'principal' | 'ajustes' | 'configurar'
+type Tela = 'principal' | 'configurar'
 const INTERVALO_MS = 30_000
 
 export function App() {
@@ -59,19 +58,15 @@ export function App() {
     }
   }, [chaveConsulta, consultar])
 
-  // Grava a configuração e, junto, o recorte da linha que o service worker usa a cada ciclo.
-  const guardar = async (nova: Configuracao) => {
-    if (dados?.ok) await salvarConfiguracao(nova, dados.dados)
-    else await configuracao.setValue(nova)
-    setConfig(nova)
-  }
-
   const salvarEscolha = async (nova: Configuracao) => {
     if (nova.padraoIds.join() !== config?.padraoIds.join() || nova.pontoId !== config?.pontoId) {
       await ultimaConsulta.setValue(null)
       setConsulta(null)
     }
-    await guardar(nova)
+    // Junto vai o recorte da linha, que o service worker usa a cada ciclo.
+    if (dados?.ok) await salvarConfiguracao(nova, dados.dados)
+    else await configuracao.setValue(nova)
+    setConfig(nova)
     setTela('principal')
   }
 
@@ -93,30 +88,18 @@ export function App() {
         </>
       )
     }
-    if (!config || tela === 'configurar') {
+    // O ponto ou a linha guardados podem ter sumido numa atualização dos dados: escolhe de novo.
+    if (!config || !ponto || !padrao || tela === 'configurar') {
       return (
         <Configurar
           dados={dados.dados}
-          atual={config}
           aoSalvar={(c) => void salvarEscolha(c)}
-          aoCancelar={config ? () => setTela('principal') : undefined}
-        />
-      )
-    }
-    if (tela === 'ajustes') {
-      return (
-        <Ajustes
-          config={config}
-          resumo={[padrao?.linha, ponto?.nome].filter(Boolean).join(' · ')}
-          aoMudar={(c) => void guardar(c)}
-          aoTrocarPonto={() => setTela('configurar')}
-          aoVoltar={() => setTela('principal')}
+          aoCancelar={ponto && padrao ? () => setTela('principal') : undefined}
         />
       )
     }
     return (
       <Principal
-        caminhadaMin={config.caminhadaMin}
         ponto={ponto}
         padrao={padrao}
         consulta={consulta}
@@ -127,10 +110,10 @@ export function App() {
     )
   }
 
-  const naPrincipal = dados?.ok && config && tela === 'principal'
+  const naPrincipal = ponto && padrao && tela === 'principal'
   return (
     <main className="pop">
-      <Topo aoAbrirAjustes={naPrincipal ? () => setTela('ajustes') : undefined} />
+      <Topo aoTrocar={naPrincipal ? () => setTela('configurar') : undefined} />
       {corpo()}
     </main>
   )

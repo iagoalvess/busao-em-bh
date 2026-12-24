@@ -1,10 +1,10 @@
 # Uai, cadê o busão?
 
-Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra o ônibus vindo no mapa e a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
+Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra o ônibus vindo no mapa e a que horas cada um chega. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
 Na página, [cadeobusao.pages.dev](https://cadeobusao.pages.dev), dá para ver os ônibus de BH no mapa sem instalar nada, no celular e no computador.
 
-![Popup com a linha 9202 na Avenida Amazonas 1518, sentido Pompéia: 8 min, depois 16 e 27 min, "Pode esperar mais um pouco.", "Saia a pé às 15:49" e "Ônibus chega às 15:54"](docs/img/popup.png)
+![Popup com a linha 9202 na Avenida Amazonas 1518, sentido Pompéia: três cartões, com 8 min (às 15:54), 16 min (às 16:02) e 27 min (às 16:13)](docs/img/popup.png)
 
 ## Como instalar
 
@@ -13,7 +13,7 @@ Pela **[Chrome Web Store](https://chromewebstore.google.com/detail/pogejglcemhna
 1. Abra a página da extensão e clique em **Usar no Chrome** (no Edge, permita extensões de outras lojas quando ele perguntar).
 2. Confirme em **Adicionar extensão**.
 3. Fixe o ícone: clique na peça de quebra-cabeça ao lado da barra de endereço e no alfinete do Busão.
-4. Abra o popup, busque o ponto pelo endereço (ex.: "Av. Amazonas 1518"), escolha a linha e diga quantos minutos você leva até o ponto.
+4. Abra o popup, busque o ponto pelo endereço (ex.: "Av. Amazonas 1518"), e escolha a linha.
 
 As atualizações chegam sozinhas pela loja.
 
@@ -21,10 +21,10 @@ As atualizações chegam sozinhas pela loja.
 
 ## Como funciona
 
-- **Quando consulta:** abrir o popup liga o acompanhamento por 30 minutos. Se você informar um horário habitual (ex.: 18:00), ele também liga sozinho, de 30 min antes até 1 h depois. Fora disso, a extensão não consulta nada.
+- **Quando consulta:** abrir o popup liga o acompanhamento por 30 minutos. Depois disso o selo some e a extensão não consulta nada até você abrir de novo.
 - **O que consulta:** enquanto acompanha, a cada 30 segundos, o feed de posição dos ônibus da PBH (`temporeal.pbh.gov.br`), que traz a linha, o sentido e quantos metros cada ônibus já andou na viagem. Nas linhas metropolitanas, a posição vem da página pública da Mobilibus (`editor.mobilibus.com`), uma chamada por linha, com latitude e longitude; a extensão projeta a posição no traçado da linha para saber quantos metros o ônibus já andou ([`docs/rmbh.md`](docs/rmbh.md)).
 - **A conta:** para cada ônibus que ainda não passou pelo seu ponto, a extensão calcula a distância que falta pela rota (com as distâncias do GTFS) e converte em tempo pela tabela de horários daquele trecho e daquela faixa do dia. Esse tempo é corrigido pelo atraso recente do próprio ônibus, medido entre leituras seguidas. Sem tabela para o trecho, usa 15 km/h.
-- **O que mostra:** o ícone ganha um selo âmbar com os minutos do próximo ônibus (`já` quando falta menos de 1 min); o popup mostra o próximo ("Agora" quando já está chegando), os 2 seguintes e a hora de sair. Não há notificação do Chrome: quando o primeiro ônibus que dá para pegar fica a até a sua caminhada mais 2 min, o popup avisa que é hora de sair.
+- **O que mostra:** o ícone ganha um selo âmbar com os minutos do próximo ônibus (`já` quando falta menos de 1 min); o popup mostra um cartão para cada um dos 3 próximos, com os minutos e a hora em que ele chega. Não há notificações.
 - **Quando não dá:** sem leitura recente ou com o feed fora do ar, o selo mostra `?` e o popup explica; se nenhum ônibus vem antes do seu ponto, aparece "nenhum a caminho".
 
 ### Na página
@@ -35,7 +35,7 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 
 ## Privacidade
 
-- Não há conta. A configuração (ponto, linha, caminhada e horário) fica salva só no seu navegador.
+- Não há conta. A configuração (ponto e linha) fica salva só no seu navegador.
 - **Na página:** a nossa função recebe o código da linha, nunca o ponto. As ruas do mapa vêm do OpenFreeMap, que recebe o IP e a área vista.
 - **Na extensão:** as chamadas de rede são para o feed público da PBH, para as ruas do mapa (OpenFreeMap, só com o popup aberto) e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
 - Permissões: `storage`, `alarms` e acesso apenas a `https://temporeal.pbh.gov.br/*` e `https://editor.mobilibus.com/*`. A extensão não lê abas, histórico nem outros sites.

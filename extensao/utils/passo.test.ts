@@ -35,7 +35,6 @@ const estado: EstadoDoCiclo = {
   manual: {
     ate: AGORA + 30 * 60_000,
     alvo: { veiculo: 'A', segundos: 120, padraoId: IDA.id, indice: 3, vistoEm: AGORA - 30_000 },
-    habitualParadoAte: null,
   },
 }
 
@@ -66,5 +65,14 @@ describe('passoDoCiclo', () => {
     expect(r.alvoSemSinal).toBe(true)
     expect(r.estado.manual.alvo).toMatchObject({ veiculo: 'A', segundos: 120 })
     expect(r.situacao?.tipo).toBe('chegadas')
+  })
+
+  it('o ônibus seguido passou: continua acompanhando, agora o seguinte', () => {
+    const A = { instante: AGORA, dt: 9000, lat: 0, lon: 0, nl: 1, sv: 1, padraoId: IDA.id, cruzamento: null }
+    const memoria = { eventos: {}, veiculos: { A: { ...A, passou: [3], ignorado: false } } }
+    const soB: FeedLido = { ...feed(2570), leituras: [{ ...onibus, veiculo: 'B' }] }
+    const um = passoDoCiclo({ ...estado, memoria }, alvos, soB, AGORA).estado
+    expect(um.manual).toEqual({ ate: estado.manual.ate, alvo: null })
+    expect(passoDoCiclo(um, alvos, soB, AGORA + 1000).estado.manual.alvo?.veiculo).toBe('B')
   })
 })

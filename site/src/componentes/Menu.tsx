@@ -129,7 +129,7 @@ export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
           <h2>Sobre o Busão</h2>
           <p>
             O Uai, cadê o busão? mostra no mapa onde o seu ônibus está, quantos minutos faltam e a que horas
-            sair.
+            ele chega.
           </p>
           <p>É um projeto independente. Não é da Prefeitura, do DER-MG nem das empresas de ônibus.</p>
           <p>

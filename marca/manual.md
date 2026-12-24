@@ -4,7 +4,7 @@ Consolidado em **22/12/2026**, na versão 3.0.0. O visual é o mesmo do Morar on
 
 ## Essência
 
-Mostra quantos minutos faltam para o ônibus chegar ao ponto em Belo Horizonte, sem precisar pegar o celular. Um número, uma decisão: sair agora ou esperar.
+Mostra quantos minutos faltam para o ônibus chegar ao ponto em Belo Horizonte, sem precisar pegar o celular. Um número, uma decisão.
 
 ## Nome e voz
 

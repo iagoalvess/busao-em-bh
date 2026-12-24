@@ -66,16 +66,20 @@ try {
   }
 
   await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
+  // A primeira visita aquece o Vite, que pode recarregar a página ao preparar as dependências.
+  await abre('http://localhost:4181/telas.html', 1280, 900, 3)
+  await espera(5000)
   await abre('http://localhost:4181/telas.html', 1280, 900, 3)
   // Cantos retos na foto; quem arredonda é a peça.
   await js(`document.head.append(Object.assign(document.createElement('style'), { textContent: '.pop, .pop::before { border-radius: 0 !important; box-shadow: none !important } .folha { border-radius: 0 !important } .mapa-fonte span { display: inline !important; padding: 5px 10px } .mapa-fonte button { display: none !important }' }))`)
-  for (const [nome, passo] of [['minutos', 3], ['linha', 1]]) {
+  for (const [nome, passo] of [['minutos', 2], ['linha', 1]]) {
     const caixa = await js(`(async () => {
+      while (!document.querySelector('.passos button')) await new Promise((r) => setTimeout(r, 100))
       document.querySelectorAll('.passos button')[${passo}].click()
       document.activeElement?.blur()
       const pop = document.querySelector('.demo .pop')
       pop.scrollIntoView({ block: 'center' })
-      await new Promise((r) => setTimeout(r, ${passo === 3 ? 6000 : 700})) // as ruas do mapa vêm da internet
+      await new Promise((r) => setTimeout(r, ${passo === 2 ? 6000 : 700})) // as ruas do mapa vêm da internet
       const c = pop.getBoundingClientRect()
       return { x: c.x + scrollX, y: c.y + scrollY, width: c.width, height: c.height }
     })()`)

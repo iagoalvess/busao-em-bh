@@ -92,7 +92,6 @@ export function Janelinha() {
         <div className="pop">
           <Topo titulo="div" />
           <Principal
-            caminhadaMin={5}
             ponto={{ nome: 'Avenida Amazonas 1518' }}
             padrao={{ linha: '9202', destino: 'Pompéia' }}
             consulta={consulta}

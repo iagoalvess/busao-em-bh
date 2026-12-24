@@ -36,13 +36,3 @@ export function formatarHora(instante: number): string {
   const min = minutosDoDia(instante)
   return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
 }
-
-/** Lê "HH:MM" e devolve minutos desde 00:00, ou null se inválido. */
-export function lerHoraMinuto(texto: string): number | null {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(texto.trim())
-  if (!m) return null
-  const h = Number(m[1])
-  const min = Number(m[2])
-  if (h > 23 || min > 59) return null
-  return h * 60 + min
-}

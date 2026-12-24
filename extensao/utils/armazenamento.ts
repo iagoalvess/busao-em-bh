@@ -11,13 +11,9 @@ export interface Configuracao {
   pontoId: string
   /** todos os padrões (sublinhas) da linha e sentido escolhidos que passam no ponto */
   padraoIds: string[]
-  /** minutos a pé até o ponto */
-  caminhadaMin: number
-  /** "HH:MM" ou null */
-  horarioHabitual: string | null
 }
 
-/** Estado do acompanhamento: o "acompanhar" de 1 h que o popup liga e o "parar". */
+/** Estado do acompanhamento que abrir o popup liga. */
 export type EstadoManual = EstadoDoManual
 
 export interface UltimaConsulta {
@@ -42,15 +38,21 @@ export function migrarConfiguracaoV1(antiga: ConfiguracaoV1 | Configuracao | nul
   return typeof padraoId === 'string' ? { ...resto, padraoIds: [padraoId] } : null
 }
 
+/** v2 → v3 (24/12/2026): sem minutos a pé nem horário habitual; ponto e linha ficam. */
+export function migrarConfiguracaoV2(antiga: Configuracao | null): Configuracao | null {
+  return antiga && { pontoId: antiga.pontoId, padraoIds: antiga.padraoIds }
+}
+
 // Os valores iniciais ficam em constantes à parte: o leitor de exports do WXT (auto-import) toma as
 // chaves de um objeto literal em várias linhas logo depois de "export const" por exports.
-const MANUAL_PARADO: EstadoManual = { ate: null, alvo: null, habitualParadoAte: null }
+const MANUAL_PARADO: EstadoManual = { ate: null, alvo: null }
+const MIGRACOES = { 2: migrarConfiguracaoV1, 3: migrarConfiguracaoV2 }
 const MEMORIA_VAZIA: MemoriaEta = { veiculos: {}, eventos: {} }
 
 export const configuracao = storage.defineItem<Configuracao | null>('local:configuracao', {
   fallback: null,
-  version: 2,
-  migrations: { 2: migrarConfiguracaoV1 },
+  version: 3,
+  migrations: MIGRACOES,
 })
 export const estadoManual = storage.defineItem<EstadoManual>('session:manual', { fallback: MANUAL_PARADO })
 /** Memória do D30 (veículos, cruzamentos, "passou" e tempos de trecho), podada em 30 min. */

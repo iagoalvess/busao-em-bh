@@ -88,7 +88,8 @@ export class MapaDoBusao {
       style: estiloDoMapa(tema, [], []),
       center: CENTRO,
       zoom: 12.4,
-      minZoom: 10,
+      // Na extensão há linhas metropolitanas, com ônibus a mais de 60 km.
+      minZoom: compacto ? 8 : 10,
       maxBounds: compacto ? LIMITES_RMBH : LIMITES_BH,
       maxZoom: 17,
       attributionControl: false,

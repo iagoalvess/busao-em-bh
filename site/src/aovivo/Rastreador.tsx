@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Letreiro } from '@/entrypoints/popup/componentes'
-import { HoraDeSair, MENSAGENS, Tempos } from '@/entrypoints/popup/Principal'
+import { Chegadas, MENSAGENS } from '@/entrypoints/popup/Principal'
 import { buscarPontos, linhasDoPonto, montarAlvos } from '@/utils/dados'
 import { montarCena } from '@/mapa/cena'
 import { Mapa } from '@/mapa/Mapa'
 import { montarTrajeto } from '@/mapa/trajeto'
-import { CAMINHADA_PADRAO_MIN } from '@/utils/regras'
 import { useAcompanhar } from './acompanhar'
 import { carregarLinha, carregarPontos, type DadosDaLinha, type Opcao, type PontoComLinhas } from './dados'
 import { escolhaSalva, salvarEscolha, type Escolha } from './escolha'
@@ -96,18 +95,7 @@ export function Rastreador() {
       )
     if (!pontos) return <p className="pop-vazio">Carregando os pontos…</p>
     if (!ponto || !escolha)
-      return (
-        <EscolherPonto
-          pontos={pontos}
-          aoEscolher={(p) =>
-            mudar({
-              pontoId: p.id,
-              linha: null,
-              caminhadaMin: escolha?.caminhadaMin ?? CAMINHADA_PADRAO_MIN,
-            })
-          }
-        />
-      )
+      return <EscolherPonto pontos={pontos} aoEscolher={(p) => mudar({ pontoId: p.id, linha: null })} />
     const opcao = ponto.opcoes.find((o) => o[0] === numero && o[3] === sentido)
     if (!opcao)
       return (
@@ -138,14 +126,7 @@ export function Rastreador() {
           {!situacao ? (
             <p className="aviso">Procurando o busão…</p>
           ) : situacao.tipo === 'chegadas' ? (
-            <>
-              <Tempos chegadas={situacao.chegadas} />
-              <HoraDeSair
-                chegadas={situacao.chegadas}
-                caminhadaMin={escolha.caminhadaMin}
-                agora={consulta.instante}
-              />
-            </>
+            <Chegadas chegadas={situacao.chegadas} agora={consulta.instante} />
           ) : (
             <div className="aviso">
               {MENSAGENS[situacao.tipo].titulo}
@@ -153,10 +134,6 @@ export function Rastreador() {
             </div>
           )}
         </div>
-        <Caminhada
-          minutos={escolha.caminhadaMin}
-          aoMudar={(caminhadaMin) => mudar({ ...escolha, caminhadaMin })}
-        />
         {parado && (
           <div className="pop-acoes">
             <button type="button" className="forte" onClick={continuar}>
@@ -261,31 +238,5 @@ function EscolherLinha({
         </button>
       </div>
     </>
-  )
-}
-
-function Caminhada({ minutos, aoMudar }: { minutos: number; aoMudar: (minutos: number) => void }) {
-  return (
-    <div className="caminhada">
-      <span>{minutos} min a pé até o ponto</span>
-      <span>
-        <button
-          type="button"
-          aria-label="Menos um minuto a pé"
-          disabled={minutos <= 0}
-          onClick={() => aoMudar(minutos - 1)}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          aria-label="Mais um minuto a pé"
-          disabled={minutos >= 60}
-          onClick={() => aoMudar(minutos + 1)}
-        >
-          +
-        </button>
-      </span>
-    </div>
   )
 }

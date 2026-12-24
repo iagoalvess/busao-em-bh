@@ -97,7 +97,7 @@ export function App() {
               </picture>
               <div>
                 <h2>Um número. Uma decisão.</h2>
-                <p>Quantos minutos faltam e se já é hora de sair.</p>
+                <p>Quantos minutos faltam e a que horas ele chega.</p>
               </div>
               <Credito>
                 Praça da Estação · Foto de Pedro Vilela / Ministério do Turismo. Domínio público.
