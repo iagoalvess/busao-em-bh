@@ -7,31 +7,35 @@ import { Menu, type MenuAberto } from './componentes/Menu'
 
 const LOJA = 'https://chromewebstore.google.com/detail/pogejglcemhnapdohibimdbdihnfkmga'
 
-const PERGUNTAS = [
+const PERGUNTAS: { pergunta: string; resposta: string; soPc?: boolean }[] = [
   {
-    pergunta: 'Preciso instalar alguma coisa?',
+    pergunta: 'Por que meu ônibus não aparece?',
     resposta:
-      'Não. O mapa funciona aqui na página, no celular e no computador. Adicionar ao navegador é só para quem quer ver os minutos no alto da tela do computador.',
+      'Ele pode não ter saído ainda, já ter passado pelo seu ponto ou estar sem informar a posição. O mapa atualiza sozinho.',
   },
   {
-    pergunta: 'Adicionei e o ícone não aparece. E agora?',
+    pergunta: 'Posso confiar no horário?',
+    resposta:
+      'É uma previsão, feita com a posição do ônibus e o tempo que ele costuma levar. O trânsito pode mudar a conta, então chegue um pouco antes.',
+  },
+  {
+    pergunta: 'Tem ônibus metropolitano?',
+    resposta:
+      'Nesta página, só as linhas de BH. A versão para o navegador do computador também tem as metropolitanas, como as de Contagem, Betim e Nova Lima.',
+  },
+  {
+    pergunta: 'Preciso pagar ou instalar?',
+    resposta: 'Não. É de graça, sem anúncio e sem cadastro, e funciona aqui mesmo na página.',
+  },
+  {
+    pergunta: 'Adicionei ao navegador. Cadê o ícone?',
     resposta: 'Clique na peça de quebra-cabeça, no alto da tela, e depois no alfinete ao lado do Busão.',
-  },
-  { pergunta: 'É de graça?', resposta: 'É. Sem plano pago, sem anúncio e sem cadastro.' },
-  {
-    pergunta: 'O horário é garantido?',
-    resposta:
-      'Não. É uma estimativa, feita com a distância do ônibus até o seu ponto e com o tempo que ele costuma levar. Trânsito e semáforo podem mudar a conta.',
+    soPc: true,
   },
   {
-    pergunta: 'Funciona fora de BH?',
+    pergunta: 'O Busão é da Prefeitura?',
     resposta:
-      'O mapa desta página tem as linhas de Belo Horizonte. A versão para o navegador do computador tem também as metropolitanas, que ligam BH a Contagem, Betim, Nova Lima, Neves e outras cidades da Grande BH.',
-  },
-  {
-    pergunta: 'De onde vêm as informações?',
-    resposta:
-      'A posição dos ônibus é da Prefeitura de Belo Horizonte. Nas linhas metropolitanas, da página pública de horários da Mobilibus. O desenho das ruas é do OpenStreetMap, feito por voluntários.',
+      'Não. É um projeto independente, que usa dados públicos da Prefeitura de BH e, nas linhas metropolitanas, da Mobilibus.',
   },
 ]
 
@@ -122,7 +126,7 @@ export function App() {
             <h2 className="titulo">Perguntas frequentes</h2>
             <div className="pergs">
               {PERGUNTAS.map((p, i) => (
-                <details key={p.pergunta} open={i === 0}>
+                <details key={p.pergunta} open={i === 0} className={p.soPc ? 'so-pc' : undefined}>
                   <summary>{p.pergunta}</summary>
                   <p>{p.resposta}</p>
                 </details>
