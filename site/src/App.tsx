@@ -151,6 +151,7 @@ export function App() {
             <button type="button" onClick={() => menu.current?.abrir('privacidade')}>
               Privacidade
             </button>
+            <a href="mailto:contato@lab31.com.br?subject=Bus%C3%A3o%20em%20BH">Contato</a>
           </nav>
           <a className="rodape-feito" href="https://bh.lab31.com.br/">
             <svg
