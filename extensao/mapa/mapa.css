@@ -1,0 +1,137 @@
+/* O mapa com os ônibus, no popup da extensão e na página. O tamanho é de quem usa. */
+.mapa {
+  position: relative;
+  isolation: isolate;
+  background: light-dark(#ececec, #141414);
+  overflow: hidden;
+}
+.mapa-tela,
+.mapa-tela.maplibregl-map {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+/* Aparecia toda vez que a página rolava por cima do mapa. */
+.mapa .maplibregl-cooperative-gesture-screen {
+  display: none;
+}
+.mapa-onibus,
+.mapa-ponto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 12.5px/1.25 var(--sans);
+  white-space: nowrap;
+}
+.mapa-onibus i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--caixa);
+  border-radius: 50%;
+  background: var(--forte);
+}
+.mapa-onibus svg {
+  width: 24px;
+  fill: var(--contra);
+}
+.mapa-onibus b {
+  z-index: 1;
+  margin-top: -6px;
+  padding: 3px 7px;
+  border-radius: 9px;
+  background: #ffb020;
+  color: #0b0b0b;
+}
+/* O ônibus chegando passa por cima do ponto. */
+.mapa-onibus {
+  z-index: 1;
+}
+.mapa-ponto {
+  gap: 4px;
+}
+.mapa-ponto i {
+  width: 21px;
+  height: 21px;
+  border: 6px solid var(--forte);
+  border-radius: 50%;
+  background: var(--caixa);
+}
+.mapa-ponto b {
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--forte);
+  color: var(--contra);
+  font-weight: 600;
+}
+.mapa-zoom {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  gap: 6px;
+}
+.mapa-zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--caixa);
+  font-size: 21px;
+}
+.mapa-zoom button:hover {
+  background: var(--botao-hover);
+}
+.mapa-fonte {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--caixa) 85%, transparent);
+  color: var(--texto-2);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.mapa-fonte span {
+  padding-left: 10px;
+}
+.mapa-fonte.recolhida span {
+  display: none;
+}
+.mapa .mapa-fonte button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mapa-fonte a {
+  color: inherit;
+  text-decoration: none;
+}
+.mapa-fonte a:hover {
+  text-decoration: underline;
+}
+.mapa-falhou {
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  left: 0;
+  padding: 0 24px;
+  color: var(--texto-2);
+  text-align: center;
+}

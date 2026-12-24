@@ -127,22 +127,14 @@ h3 {
 }
 
 /* O mapa, com o cartão de escolha e resposta por cima */
-.mapa {
-  position: relative;
-  isolation: isolate;
+.rastreador {
   height: 680px;
   border-radius: 40px;
-  background: light-dark(#ececec, #141414);
-  overflow: hidden;
 }
-.mapa-tela,
-.mapa-tela.maplibregl-map {
-  position: absolute;
-  inset: 0;
-  font: inherit;
-  letter-spacing: inherit;
+.rastreador .mapa-falhou {
+  left: 392px;
 }
-.mapa > .pop {
+.rastreador > .pop {
   position: absolute;
   z-index: 3;
   top: 20px;
@@ -154,113 +146,15 @@ h3 {
   overflow-y: auto;
   scrollbar-width: none;
 }
-.mapa-onibus,
-.mapa-ponto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font: 700 12.5px/1.25 var(--sans);
-  white-space: nowrap;
-}
-.mapa-onibus i {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 2.5px solid var(--caixa);
-  border-radius: 50%;
-  background: var(--forte);
-}
-.mapa-onibus svg {
-  width: 24px;
-  fill: var(--contra);
-}
-.mapa-onibus b {
-  z-index: 1;
-  margin-top: -6px;
-  padding: 3px 7px;
-  border-radius: 9px;
-  background: #ffb020;
-  color: #0b0b0b;
-}
-.mapa-ponto {
-  gap: 4px;
-}
-.mapa-ponto i {
-  width: 21px;
-  height: 21px;
-  border: 6px solid var(--forte);
-  border-radius: 50%;
-  background: var(--caixa);
-}
-.mapa-ponto b {
-  padding: 3px 9px;
-  border-radius: 9px;
-  background: var(--forte);
-  color: var(--contra);
-  font-weight: 600;
-}
-.mapa-zoom {
-  position: absolute;
-  z-index: 2;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  gap: 6px;
-}
-.mapa-zoom button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 12px;
-  background: var(--caixa);
-  font-size: 21px;
-}
-.mapa-zoom button:hover {
-  background: var(--botao-hover);
-}
-.mapa-fonte {
-  position: absolute;
-  z-index: 2;
-  right: 14px;
-  bottom: 10px;
-  padding: 2px 8px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--caixa) 80%, transparent);
-  color: var(--texto-2);
-  font-size: 11px;
-  letter-spacing: 0;
-}
-.mapa-fonte a {
-  text-decoration: none;
-}
-.mapa-fonte a:hover {
-  text-decoration: underline;
-}
-.mapa-falhou {
-  position: absolute;
-  right: 0;
-  bottom: 50%;
-  left: 392px;
-  padding: 0 24px;
-  color: var(--texto-2);
-  text-align: center;
-}
-/* Cantos mais retos que os da janelinha: aqui são controles, um embaixo do outro. */
-.mapa .pop :is(button, input, .pop-lista, .pop-horas div) {
-  border-radius: 12px;
-}
 .trocas {
   border-radius: 12px;
   background: var(--superficie);
   overflow: hidden;
 }
-.mapa .pop .trocas .troca {
+.rastreador .pop .trocas .troca {
   border-radius: 0;
 }
-.mapa .pop .trocas .troca:focus-visible {
+.rastreador .pop .trocas .troca:focus-visible {
   outline-offset: -3px;
 }
 .troca + .troca {
@@ -288,61 +182,10 @@ h3 {
   font-size: 12.5px;
   font-weight: 400;
 }
-.troca .pop-letreiro {
-  border-radius: 8px;
-}
 .troca-meio {
   flex: 1;
   color: var(--texto-2);
   font-weight: 400;
-}
-.tempos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-items: last baseline;
-  padding-top: 12px;
-  white-space: nowrap;
-}
-.tempos > * {
-  padding-left: 16px;
-}
-.tempos .pop-num {
-  font-size: 80px;
-}
-.tempos .pop-num small {
-  font-size: 32px;
-}
-.tempos .pop-num.agora {
-  font-size: 50px;
-}
-.depois small {
-  display: block;
-  color: var(--texto-2);
-  font-size: 13px;
-}
-.depois b {
-  font: 400 26px/1.1 var(--serif);
-  letter-spacing: -0.05em;
-}
-.pop .tempos-nota {
-  padding: 8px 16px 0;
-  color: var(--texto-2);
-  font-size: 14px;
-}
-.mapa .pop-frase {
-  padding-left: 16px;
-}
-.aviso {
-  padding: 20px 16px 12px;
-  font: 400 30px/1.1 var(--serif);
-  letter-spacing: -0.05em;
-}
-.pop .aviso p {
-  margin-top: 8px;
-  color: var(--texto-2);
-  font: 400 15px/1.45 var(--sans);
-  letter-spacing: -0.025em;
 }
 .caminhada {
   display: flex;
@@ -417,22 +260,109 @@ h3 {
 }
 .pc-tela {
   margin-top: 44px;
-  border-radius: 32px 0 0;
+  border-radius: 14px 0 0;
   background: var(--moldura-a);
   overflow: hidden;
 }
 .pc-folha {
+  position: relative;
   display: flex;
   justify-content: flex-end;
   padding: 14px 24px 44px;
 }
 .pc-folha .pop {
+  position: relative;
   flex: none;
-  border-radius: 32px;
+  border-radius: 14px;
   box-shadow:
     0 0 0 1px var(--anel),
     0 24px 60px -20px #0007;
 }
+/* O navegador em volta da janelinha */
+.nav-abas,
+.nav-barra,
+.nav-aba,
+.nav-endereco,
+.nav-janela {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pc-tela svg {
+  flex: none;
+}
+.nav-abas {
+  height: 46px;
+  padding: 8px 20px 0 12px;
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  font-size: 14px;
+}
+.nav-aba {
+  width: 210px;
+  height: 100%;
+  padding: 0 14px;
+  border-radius: 10px 10px 0 0;
+  background: var(--caixa);
+  color: var(--texto);
+}
+.nav-aba svg:last-child {
+  margin-left: auto;
+}
+.nav-janela {
+  gap: 18px;
+  margin-left: auto;
+}
+.nav-barra {
+  height: 56px;
+  padding: 0 32px 0 18px;
+  background: var(--caixa);
+  color: var(--texto-2);
+}
+.nav-endereco {
+  flex: 1;
+  gap: 9px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--superficie);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.nav-pagina {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  display: grid;
+  gap: 26px;
+  width: 440px;
+}
+.nav-busca {
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--caixa);
+  box-shadow: 0 0 0 1px var(--anel);
+  font-size: 15px;
+}
+.nav-pagina b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.nav-pagina i {
+  display: block;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: var(--superficie-2);
+}
+.nav-pagina i:last-child {
+  width: 70%;
+}
+
 .barra {
   display: flex;
   align-items: center;
@@ -544,9 +474,6 @@ details p {
   padding: 0 28px 26px;
   font-size: 17px;
 }
-.final {
-  margin-top: 112px;
-}
 
 /* Página de privacidade */
 .artigo {
@@ -593,22 +520,21 @@ details p {
 }
 /* Mapa em cima e cartão embaixo. O mesmo corte está em Mapa.tsx (folga). */
 @media (max-width: 820px) {
-  .mapa {
+  .rastreador {
     display: flex;
     flex-direction: column;
     height: auto;
     border-radius: 32px;
     background: var(--superficie);
   }
-  .mapa-tela,
-  .mapa-tela.maplibregl-map {
+  .rastreador .mapa-tela {
     position: relative;
     height: 370px;
   }
   .sem-escolha .mapa-tela {
     height: 220px;
   }
-  .mapa > .pop {
+  .rastreador > .pop {
     position: relative;
     top: auto;
     left: auto;
@@ -617,17 +543,16 @@ details p {
     margin: -22px 8px 8px;
     border-radius: 24px;
   }
-  .mapa-fonte {
+  .rastreador .mapa-fonte {
     top: 10px;
     right: auto;
     bottom: auto;
-    left: 12px;
-    font-size: 10px;
+    left: 10px;
   }
   .sem-escolha .mapa-zoom {
     display: none;
   }
-  .mapa-falhou {
+  .rastreador .mapa-falhou {
     top: 100px;
     bottom: auto;
     left: 0;
@@ -699,9 +624,6 @@ details p {
   .duo .projeto {
     min-height: 380px;
     padding: 24px;
-  }
-  .final {
-    margin-top: 72px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

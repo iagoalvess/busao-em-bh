@@ -1,5 +1,6 @@
 // Uma rodada de consulta: feed → tempo → ícone e alarme. Usada pelo service worker e pelo popup.
 import { browser } from 'wxt/browser'
+import { onibusNoMapa } from '../mapa/cena'
 import {
   configuracao,
   estadoManual,
@@ -116,6 +117,7 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   const consulta: UltimaConsulta = {
     instante: agora,
     situacao: passo.situacao,
+    onibus: onibusNoMapa(passo.situacao, passo.estado.memoria),
     ...(passo.alvoSemSinal && alvo ? { alvoSemSinal: { segundos: alvo.segundos } } : {}),
   }
   await Promise.all([

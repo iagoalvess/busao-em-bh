@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Letreiro } from '@/entrypoints/popup/componentes'
-import { HoraDeSair, MENSAGENS } from '@/entrypoints/popup/Principal'
+import { HoraDeSair, MENSAGENS, Tempos } from '@/entrypoints/popup/Principal'
 import { buscarPontos, linhasDoPonto, montarAlvos } from '@/utils/dados'
-import type { Chegada } from '@/utils/eta'
-import { CAMINHADA_PADRAO_MIN, chegadaDoBadge, minutosAte } from '@/utils/regras'
+import { montarCena } from '@/mapa/cena'
+import { Mapa } from '@/mapa/Mapa'
+import { montarTrajeto } from '@/mapa/trajeto'
+import { CAMINHADA_PADRAO_MIN } from '@/utils/regras'
 import { useAcompanhar } from './acompanhar'
 import { carregarLinha, carregarPontos, type DadosDaLinha, type Opcao, type PontoComLinhas } from './dados'
 import { escolhaSalva, salvarEscolha, type Escolha } from './escolha'
-import { Mapa } from './Mapa'
-import type { Cena } from './mapa-gl'
-import { metrosNoTrajeto, montarTrajeto } from './trajeto'
 
 /** Escolher ponto e linha e acompanhar o ônibus no mapa. Só começa a carregar quando chega perto da tela. */
 export function Rastreador() {
@@ -77,24 +76,10 @@ export function Rastreador() {
     const codigo = padraoId ? dados?.tracados[padraoId] : undefined
     return codigo ? montarTrajeto(codigo) : null
   }, [dados, padraoId])
-  const cena = useMemo((): Cena => {
-    const alvo = alvos?.find((a) => a.padrao.id === padraoId)
-    const lugar = ponto ? { lat: ponto.lat, lon: ponto.lon } : null
-    const metros = (onde: { lat: number; lon: number }, dt: number) =>
-      trajeto && alvo ? metrosNoTrajeto(trajeto, onde, dt, alvo.padrao.fator) : null
-    const indice = onibus[0]?.indice ?? alvo?.indices[0] ?? 0
-    return {
-      ponto: lugar && [lugar.lon, lugar.lat],
-      trajeto,
-      metrosDoPonto: lugar && metros(lugar, alvo?.padrao.dist[indice] ?? 0),
-      onibus: onibus.map((o) => ({
-        id: o.veiculo,
-        rotulo: o.segundos < 60 || o.situacao === 'no-ponto' ? 'já' : `${minutosAte(o.segundos)} min`,
-        lugar: [o.lon, o.lat],
-        metros: o.padraoId === padraoId ? metros(o, o.dt) : null,
-      })),
-    }
-  }, [ponto, alvos, padraoId, trajeto, onibus])
+  const cena = useMemo(
+    () => montarCena(ponto, alvos?.find((a) => a.padrao.id === padraoId)?.padrao, trajeto, onibus),
+    [ponto, alvos, padraoId, trajeto, onibus],
+  )
 
   const corpo = (): ReactNode => {
     if (falhou)
@@ -184,7 +169,7 @@ export function Rastreador() {
   }
 
   return (
-    <div className={`mapa${ponto ? '' : ' sem-escolha'}`} ref={raiz}>
+    <div className={`mapa rastreador${ponto ? '' : ' sem-escolha'}`} ref={raiz}>
       <Mapa ligado={ligado} cena={cena} />
       <div className="pop">{corpo()}</div>
     </div>
@@ -275,36 +260,6 @@ function EscolherLinha({
           Voltar
         </button>
       </div>
-    </>
-  )
-}
-
-/** O próximo em destaque e os seguintes ao lado, na mesma grade dos cartões de hora. */
-function Tempos({ chegadas }: { chegadas: readonly Chegada[] }) {
-  const proximo = chegadaDoBadge(chegadas)
-  if (!proximo) return null
-  const seguintes = chegadas.filter((c) => c !== proximo).map((c) => minutosAte(c.segundos))
-  const agora = proximo.segundos < 60 || proximo.situacao === 'no-ponto'
-  return (
-    <>
-      <div className="tempos">
-        <div className={`pop-num${agora ? ' agora' : ''}`}>
-          {agora ? (
-            'Agora'
-          ) : (
-            <>
-              {minutosAte(proximo.segundos)} <small>min</small>
-            </>
-          )}
-        </div>
-        <div className="depois">
-          <small>Depois</small>
-          <b>{seguintes.length > 0 ? `${seguintes.join(' e ')} min` : 'só este'}</b>
-        </div>
-      </div>
-      {proximo.situacao === 'no-terminal' && (
-        <p className="tempos-nota">Ou mais: ele ainda não saiu do ponto final.</p>
-      )}
     </>
   )
 }

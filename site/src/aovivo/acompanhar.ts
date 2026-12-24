@@ -2,7 +2,8 @@
 // functions/api/onibus.js. Consulta só com a página à vista e por 30 min, para não gastar à toa.
 import { useCallback, useEffect, useState } from 'react'
 import type { UltimaConsulta } from '@/utils/armazenamento'
-import { memoriaVazia, type AlvoDoGrupo, type SituacaoOnibus } from '@/utils/eta'
+import { onibusNoMapa, type OnibusNoMapa } from '@/mapa/cena'
+import { memoriaVazia, type AlvoDoGrupo } from '@/utils/eta'
 import { buscarFeed } from '@/utils/feed'
 import { passoDoCiclo, type EstadoDoCiclo } from '@/utils/passo'
 
@@ -11,18 +12,6 @@ const INTERVALO_MS = 30_000
 const INTERVALO_LONGE_MS = 60_000
 const LONGE_S = 15 * 60
 const DURACAO_MS = 30 * 60_000
-
-export interface OnibusNoMapa {
-  veiculo: string
-  segundos: number
-  situacao: SituacaoOnibus
-  padraoId: string
-  /** índice do ponto da pessoa no padrão */
-  indice: number
-  lat: number
-  lon: number
-  dt: number
-}
 
 export interface Acompanhamento {
   consulta: UltimaConsulta | null
@@ -84,12 +73,7 @@ export function useAcompanhar(alvos: AlvoDoGrupo[] | null): Acompanhamento {
         if ((chegadas[0]?.segundos ?? 0) > LONGE_S) espera = INTERVALO_LONGE_MS
         setResultado({
           consulta: { instante: agora, situacao: passo.situacao },
-          onibus: chegadas.flatMap(({ veiculo, segundos, situacao, padraoId, indice }) => {
-            const v = estado.memoria.veiculos[veiculo]
-            return v
-              ? [{ veiculo, segundos, situacao, padraoId, indice, lat: v.lat, lon: v.lon, dt: v.dt }]
-              : []
-          }),
+          onibus: onibusNoMapa(passo.situacao, estado.memoria),
         })
       }
       timer = setTimeout(() => void consultar(), espera)

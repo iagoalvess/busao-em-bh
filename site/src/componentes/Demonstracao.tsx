@@ -7,6 +7,7 @@ import type { Configuracao, UltimaConsulta } from '@/utils/armazenamento'
 import { linhasDoPonto, padroesPorId } from '@/utils/dados'
 import { textoBadge } from '@/utils/regras'
 import { DADOS, PONTO_INICIAL } from './amostra'
+import { MapaDeExemplo } from './MapaDeExemplo'
 
 type Tela = 'ponto' | 'linha' | 'tempo' | 'principal' | 'ajustes'
 
@@ -151,6 +152,7 @@ export function Demonstracao() {
                 consulta={consulta}
                 consultando={false}
                 agora={relogio.agora}
+                mapa={<MapaDeExemplo minutos={relogio.minutos} agora={relogio.agora} />}
               />
             ) : tela === 'ajustes' ? (
               <Ajustes

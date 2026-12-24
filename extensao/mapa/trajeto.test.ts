@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { codificarPolyline } from '../../../dados/src/tracados.ts'
+import { codificarPolyline } from '../../dados/src/tracados.ts'
 import { lugarEm, metrosNoTrajeto, montarTrajeto, pedaco } from './trajeto'
 
 // Vai ~2,1 km para o leste e volta pela mesma rua.

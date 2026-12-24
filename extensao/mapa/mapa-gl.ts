@@ -9,6 +9,17 @@ setWorkerUrl(enderecoDoWorker)
 
 /** Praça Sete: o que aparece antes da escolha. */
 const CENTRO: Coordenada = [-43.9386, -19.9191]
+type Limites = [Coordenada, Coordenada]
+/** BH inteira com folga: a oeste sobra mais, porque na página o cartão cobre a esquerda do mapa. */
+const LIMITES_BH: Limites = [
+  [-44.25, -20.13],
+  [-43.72, -19.68],
+]
+/** Na extensão entram as linhas metropolitanas. */
+const LIMITES_RMBH: Limites = [
+  [-44.65, -20.5],
+  [-43.35, -19.3],
+]
 const DESLIZE_MS = 4000
 /** Pulo maior que isto entre duas leituras não é trajeto: vai direto. */
 const DESLIZE_MAXIMO_M = 1500
@@ -68,7 +79,8 @@ export class MapaDoBusao {
   private falta: Coordenada[] = []
   private tema: Tema
 
-  constructor(caixa: HTMLElement, tema: Tema, folga: () => Folga) {
+  /** `compacto`: o do popup, onde a página não rola e a roda do mouse pode aproximar direto. */
+  constructor(caixa: HTMLElement, tema: Tema, folga: () => Folga, compacto: boolean) {
     this.tema = tema
     this.folga = folga
     this.mapa = new MapaGl({
@@ -77,17 +89,14 @@ export class MapaDoBusao {
       center: CENTRO,
       zoom: 12.4,
       minZoom: 10,
+      maxBounds: compacto ? LIMITES_RMBH : LIMITES_BH,
       maxZoom: 17,
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
-      // Sem isto, rolar a página por cima do mapa prende a pessoa nele.
-      cooperativeGestures: true,
-      locale: {
-        'CooperativeGesturesHandler.WindowsHelpText': 'Segure Ctrl e role para aproximar',
-        'CooperativeGesturesHandler.MacHelpText': 'Segure ⌘ e role para aproximar',
-        'CooperativeGesturesHandler.MobileHelpText': 'Use dois dedos para mover o mapa',
-      },
+      // Sem isto, rolar a página por cima do mapa prende a pessoa nele. O aviso que vem junto
+      // ("segure Ctrl…") fica escondido em mapa.css.
+      cooperativeGestures: !compacto,
     })
     this.mapa.touchZoomRotate.disableRotation()
     this.mapa.jumpTo({ padding: folga() })

@@ -14,7 +14,7 @@ const ler = <T>(arquivo: string) => JSON.parse(readFileSync(join(RAIZ, arquivo),
 
 const { indice, linhas }: { indice: Indice; linhas: DadosDaLinha[] } = dividirDados(
   ler<DadosBH>('extensao/public/dados/bh.json'),
-  ler<Record<string, string>>('dados/tracados.json'),
+  ler<Record<string, string>>('extensao/public/dados/tracados.json'),
 )
 rmSync(SAIDA, { recursive: true, force: true })
 mkdirSync(join(SAIDA, 'linhas'), { recursive: true })

@@ -41,9 +41,8 @@
 
           <p>
             <strong>Em uma frase:</strong> a extensão não coleta nenhum dado seu. O que você configura fica só
-            no seu navegador, e a única coisa que ela busca na internet é a posição dos ônibus: no feed
-            público da Prefeitura de Belo Horizonte ou, nas linhas metropolitanas, na página pública de
-            horários da Mobilibus.
+            no seu navegador. Da internet, ela busca só a posição dos ônibus (na Prefeitura de Belo Horizonte
+            ou, nas linhas metropolitanas, na Mobilibus) e o desenho das ruas do mapa (no OpenFreeMap).
           </p>
 
           <h2>No mapa da página</h2>
@@ -83,21 +82,27 @@
               (<code>chrome.storage.session</code>) e some quando você fecha o navegador.
             </li>
           </ul>
-          <p>Nada disso é enviado para lugar nenhum.</p>
+          <p>A configuração e a memória do acompanhamento não são enviadas para lugar nenhum.</p>
 
           <h2>O que sai do navegador</h2>
           <p>
-            Só a leitura do feed público de posição dos ônibus da PBH (<code>temporeal.pbh.gov.br</code>), a
-            cada 30 segundos e apenas enquanto a extensão está acompanhando: por 30 minutos depois que você
-            abre o popup, ou na janela do seu horário habitual. É um pedido de leitura comum, sem o seu ponto,
-            a sua linha ou qualquer dado seu. Como em qualquer acesso a um site, o servidor da Prefeitura
-            recebe o endereço IP da conexão.
+            A leitura do feed público de posição dos ônibus da PBH (<code>temporeal.pbh.gov.br</code>), a cada
+            30 segundos e apenas enquanto a extensão está acompanhando: por 30 minutos depois que você abre o
+            popup, ou na janela do seu horário habitual. É um pedido de leitura comum, sem o seu ponto, a sua
+            linha ou qualquer dado seu. Como em qualquer acesso a um site, o servidor da Prefeitura recebe o
+            endereço IP da conexão.
           </p>
           <p>
             Nas <strong>linhas metropolitanas</strong> (DER-MG), a leitura vai para a página pública de
             horários da Mobilibus (<code>editor.mobilibus.com</code>), com a mesma frequência e só enquanto
             acompanha. Essa leitura é feita por linha, então leva o código da linha escolhida (não leva o
             ponto nem dado seu). O servidor da Mobilibus também recebe o endereço IP da conexão.
+          </p>
+          <p>
+            <strong>O desenho das ruas</strong> do mapa vem do OpenFreeMap
+            (<code>tiles.openfreemap.org</code>), só com o popup aberto. Ele recebe o endereço IP e a área do
+            mapa mostrada, que fica em volta do seu ponto e dos ônibus, mas não recebe o ponto nem a linha.
+            Veja a <a href="https://openfreemap.org/privacy/">política de privacidade dele</a>.
           </p>
           <p>
             Os dados de pontos e linhas já vêm dentro da extensão. Os de Belo Horizonte são da Prefeitura de

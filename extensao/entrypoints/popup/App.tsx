@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   configuracao,
   salvarConfiguracao,
@@ -11,8 +11,10 @@ import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
 import { Ajustes } from './Ajustes'
 import { Configurar } from './Configurar'
 import { Topo } from './componentes'
+import { MapaDoPonto } from './MapaDoPonto'
 import { Principal } from './Principal'
 
+const SEM_ONIBUS: never[] = []
 type Tela = 'principal' | 'ajustes' | 'configurar'
 const INTERVALO_MS = 30_000
 
@@ -74,7 +76,11 @@ export function App() {
   }
 
   const ponto = dados?.ok && config ? dados.dados.pontos.find((p) => p.id === config.pontoId) : undefined
-  const padrao = dados?.ok && config ? padroesPorId(dados.dados, config.padraoIds)[0] : undefined
+  const padroes = useMemo(
+    () => (dados?.ok && config ? padroesPorId(dados.dados, config.padraoIds) : []),
+    [dados, config],
+  )
+  const padrao = padroes[0]
 
   // Chamada como função, não como componente, para não remontar as telas a cada atualização.
   const corpo = () => {
@@ -116,6 +122,7 @@ export function App() {
         consulta={consulta}
         consultando={consultando}
         agora={agora}
+        mapa={<MapaDoPonto ponto={ponto} padroes={padroes} onibus={consulta?.onibus ?? SEM_ONIBUS} />}
       />
     )
   }

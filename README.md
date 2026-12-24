@@ -1,6 +1,6 @@
 # Uai, cadê o busão?
 
-Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
+Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte ou nas linhas metropolitanas da Grande BH e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra o ônibus vindo no mapa e a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura e, nas linhas metropolitanas (DER-MG), a página pública de horários da Mobilibus.
 
 Na página, [cadeobusao.pages.dev](https://cadeobusao.pages.dev), dá para ver os ônibus de BH no mapa sem instalar nada, no celular e no computador.
 
@@ -37,7 +37,7 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 
 - Não há conta. A configuração (ponto, linha, caminhada e horário) fica salva só no seu navegador.
 - **Na página:** a nossa função recebe o código da linha, nunca o ponto. As ruas do mapa vêm do OpenFreeMap, que recebe o IP e a área vista.
-- **Na extensão:** as únicas chamadas de rede são para o feed público da PBH e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
+- **Na extensão:** as chamadas de rede são para o feed público da PBH, para as ruas do mapa (OpenFreeMap, só com o popup aberto) e, nas linhas metropolitanas, para a página pública da Mobilibus (com o código da linha), e só enquanto o acompanhamento está ligado.
 - Permissões: `storage`, `alarms` e acesso apenas a `https://temporeal.pbh.gov.br/*` e `https://editor.mobilibus.com/*`. A extensão não lê abas, histórico nem outros sites.
 - Política de privacidade completa: [cadeobusao.pages.dev/privacidade](https://cadeobusao.pages.dev/privacidade).
 
@@ -47,7 +47,8 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 extensao/   a extensão (WXT, React, TypeScript, Manifest V3)
   entrypoints/   service worker (background.ts) e popup
   utils/         leitura do feed, conta do tempo, regras do ícone e do popup e armazenamento
-  public/        ícones, fotos, fontes, dados/bh.json e dados/rmbh.json
+  mapa/          o mapa com os ônibus, usado no popup e na página
+  public/        ícones, fontes e dados: bh.json, rmbh.json e tracados.json (o desenho das linhas)
 dados/      scripts que transformam o GTFS da PBH (bh.json) e as linhas metropolitanas da Mobilibus (rmbh.json) nos JSON da extensão
 functions/  a função do Cloudflare que entrega à página os ônibus de uma linha
 site/       página com o mapa ao vivo (Vite, React), no Cloudflare Pages

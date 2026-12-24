@@ -7,7 +7,7 @@ coverage
 extensao/public/dados
 dados/.cache
 dados/calibracao.json
-dados/tracados.json
+extensao/public/dados/tracados.json
 site/public/dados
 dados/fixtures
 

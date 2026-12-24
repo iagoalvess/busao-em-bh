@@ -140,24 +140,6 @@ export function App() {
               ))}
             </div>
           </section>
-
-          <section className="projeto final">
-            <picture>
-              <source media="(max-width: 720px)" srcSet="/fotos/vista-noturna-celular.webp" />
-              <img src="/fotos/vista-noturna.webp" alt="Belo Horizonte ao anoitecer" loading="lazy" />
-            </picture>
-            <div>
-              <h2>Sai agora que dá tempo</h2>
-              <p>Escolha seu ponto e veja onde o ônibus está.</p>
-              <a className="abrir" href="#ver">
-                <Icone tamanho={32} />
-                Ver meu ônibus
-              </a>
-            </div>
-            <Credito>
-              Belo Horizonte ao anoitecer · Foto de Pedro Vilela / Ministério do Turismo. Domínio público.
-            </Credito>
-          </section>
         </main>
       </div>
 

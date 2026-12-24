@@ -1,7 +1,7 @@
 // Transforma o GTFS estático da PBH + a bdlinha no JSON que a extensão empacota:
 // extensao/public/dados/bh.json (formato DadosBH, ver extensao/utils/tipos-dados.ts e docs/fase-0.md).
 //
-// Grava também dados/tracados.json: o desenho de cada padrão no mapa (tracados.ts).
+// Grava também extensao/public/dados/tracados.json: o desenho de cada padrão no mapa (tracados.ts).
 //
 // Uso: npm run gerar -w dados [-- --gtfs <zip ou pasta> --bdlinha <csv>]
 // Também lê GTFS_BH e BDLINHA_BH. Sem nada, baixa as fontes oficiais para dados/.cache/.
@@ -44,7 +44,7 @@ const AGENCIA_CONVENCIONAL = '37926'
 
 const RAIZ_DADOS = resolve(import.meta.dirname, '..')
 const CACHE = join(RAIZ_DADOS, '.cache')
-const SAIDA_TRACADOS = join(RAIZ_DADOS, 'tracados.json')
+const SAIDA_TRACADOS = join(RAIZ_DADOS, '../extensao/public/dados/tracados.json')
 const SAIDA = resolve(RAIZ_DADOS, '../extensao/public/dados/bh.json')
 /** Caminhos relativos valem a partir de onde o npm foi chamado (o npm -w roda dentro de dados/). */
 const deOndeChamou = (caminho: string) => resolve(process.env.INIT_CWD ?? process.cwd(), caminho)

@@ -3,6 +3,8 @@
   por isso tudo fica dentro de .pop e as cores vêm de variáveis: as da extensão estão em estilo.css, as do
   site em site/src/estilo.css. O âmbar é o do letreiro dos ônibus: só no número da linha e no selo do ícone.
 */
+@import '../../mapa/mapa.css';
+
 .pop {
   --ambar: #ffb020;
   position: relative;
@@ -23,7 +25,7 @@
   max-width: 100%;
   padding: 11px 17px;
   border: 0;
-  border-radius: 28px;
+  border-radius: 12px;
   background: var(--botao);
   color: var(--texto);
   font: inherit;
@@ -78,36 +80,8 @@
   border-radius: 50%;
 }
 
-/* Foto com a linha, o ponto e os minutos. Claro sobre a foto nos dois temas. */
-.pop-foto {
-  --foco: #fff;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 272px;
-  padding: 16px 18px 18px;
-  color: #fff;
-}
-/* A máscara junta a foto e o escurecido antes de arredondar: um a um, a foto clara vaza num fio na borda. */
-.pop-foto > i {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 22px;
-  mask: linear-gradient(#000 0 0);
-}
-.pop-foto > i::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(#000a, #0005 38%, #000d),
-    #171717 var(--foto) center / cover;
-}
 .pop-onde {
+  padding: 0 4px 10px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -116,15 +90,15 @@
 }
 .pop-onde small {
   display: block;
+  color: var(--texto-2);
   font-size: 13px;
   font-weight: 400;
-  opacity: 0.85;
 }
 .pop-letreiro {
   flex: none;
   min-width: 58px;
   padding: 7px 9px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #0b0b0b;
   color: var(--ambar);
   font: 700 16px/1 var(--sans);
@@ -143,17 +117,65 @@
   font-size: 76px;
   line-height: 1;
 }
-.pop-num.texto {
-  font-size: 38px;
-  line-height: 1;
+/* No popup o mapa é baixo, para a janelinha não ficar comprida. */
+.pop > .mapa {
+  height: 196px;
+  border-radius: 14px;
 }
-.pop .pop-num + p {
-  margin-top: 10px;
-  padding-right: 34px;
-  text-wrap: balance;
+.pop > .mapa .mapa-onibus i {
+  width: 32px;
+  height: 32px;
+}
+.pop > .mapa .mapa-onibus svg {
+  width: 20px;
+}
+.tempos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: last baseline;
+  padding-top: 12px;
+  white-space: nowrap;
+}
+.tempos > * {
+  padding-left: 16px;
+}
+.tempos .pop-num {
+  font-size: 80px;
+}
+.tempos .pop-num small {
+  font-size: 32px;
+}
+.tempos .pop-num.agora {
+  font-size: 50px;
+}
+.depois small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+.depois b {
+  font: 400 26px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop .tempos-nota {
+  padding: 8px 16px 0;
+  color: var(--texto-2);
+  font-size: 14px;
+}
+.aviso {
+  padding: 20px 16px 12px;
+  font: 400 30px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.pop .aviso p {
+  margin-top: 8px;
+  color: var(--texto-2);
+  font: 400 15px/1.45 var(--sans);
+  letter-spacing: -0.025em;
 }
 .pop .pop-frase {
-  padding: 16px 8px 12px;
+  padding: 14px 16px 12px;
   font: 400 21px/1.15 var(--serif);
   letter-spacing: -0.04em;
 }
@@ -164,7 +186,7 @@
 }
 .pop-horas div {
   padding: 13px 16px;
-  border-radius: 20px;
+  border-radius: 12px;
   background: var(--superficie);
 }
 .pop-horas div:first-child {
@@ -179,53 +201,31 @@
   font: 400 32px/1.1 var(--serif);
   letter-spacing: -0.05em;
 }
+.pop > .mapa ~ .tempos .pop-num {
+  font-size: 64px;
+}
+.pop > .mapa ~ .tempos .pop-num small {
+  font-size: 28px;
+}
+.pop > .mapa ~ .tempos .pop-num.agora {
+  font-size: 46px;
+}
+.pop > .mapa ~ .pop-frase {
+  padding-block: 10px;
+}
+.pop > .mapa ~ .pop-horas div {
+  padding-block: 9px;
+}
+.pop > .mapa ~ .pop-horas b {
+  font-size: 28px;
+}
 .pop-sumiu {
   display: block;
   margin-top: 8px;
   padding: 12px 16px;
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--superficie);
   font-size: 14px;
-}
-
-/* Crédito da foto: o mesmo ⓘ dos outros projetos */
-.pop .attr {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-}
-.pop .attr .info,
-.pop .attr .info:hover {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  min-height: 32px;
-  padding: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: rgb(255 255 255 / 0.82);
-}
-.pop .info svg {
-  filter: drop-shadow(0 1px 2px #000b) drop-shadow(0 0 1px #0008);
-}
-.pop .attr span {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  display: none;
-  width: 215px;
-  padding: 14px;
-  border-radius: 15px;
-  background: #101010ed;
-  color: #fff;
-  font-size: 13px;
-  line-height: 1.55;
-}
-.pop .attr:hover span,
-.pop .attr:focus-within span {
-  display: block;
 }
 
 /* Escolher ponto e linha, ajustes */
@@ -257,7 +257,7 @@
   margin: 8px 0 0;
   padding: 0;
   overflow-y: auto;
-  border-radius: 20px;
+  border-radius: 12px;
   list-style: none;
   scrollbar-width: thin;
 }
@@ -268,7 +268,7 @@
   width: 100%;
   min-height: 50px;
   padding: 8px 14px;
-  border-radius: 18px;
+  border-radius: 12px;
   background: none;
   line-height: 1.25;
   text-align: left;
@@ -296,7 +296,7 @@
   gap: 12px;
   margin-bottom: 8px;
   padding: 14px 14px 14px 18px;
-  border-radius: 22px;
+  border-radius: 12px;
   background: var(--superficie);
   line-height: 1.3;
 }

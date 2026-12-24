@@ -1,6 +1,7 @@
 // O que a extensão guarda. Configuração no local (fica); o resto no session (some ao fechar o navegador).
 import { storage } from 'wxt/utils/storage'
 import { montarRecorte, type Recorte } from './dados'
+import type { OnibusNoMapa } from '../mapa/cena'
 import type { MemoriaEta } from './eta'
 import type { EstadoDoManual, Situacao } from './regras'
 import type { DadosBH } from './tipos-dados'
@@ -22,6 +23,8 @@ export type EstadoManual = EstadoDoManual
 export interface UltimaConsulta {
   instante: number
   situacao: Situacao
+  /** onde estão os ônibus das chegadas, para o mapa */
+  onibus?: OnibusNoMapa[]
   /** o ônibus seguido sumiu sem passar há mais de 60 s: a última previsão dele, em segundos */
   alvoSemSinal?: { segundos: number }
 }

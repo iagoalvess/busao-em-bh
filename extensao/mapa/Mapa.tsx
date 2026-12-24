@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import type { Tema } from './estilo-mapa'
 import type { Cena, Folga, MapaDoBusao } from './mapa-gl'
 
-const temaAtual = (): Tema => (document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro')
+const sistemaClaro = matchMedia('(prefers-color-scheme: light)')
+/** O tema escolhido na página ou, na extensão, o do sistema. */
+const temaAtual = (): Tema => {
+  const tema = document.documentElement.dataset.tema
+  return (tema ? tema === 'claro' : sistemaClaro.matches) ? 'claro' : 'escuro'
+}
+const folgaCompacta = (): Folga => ({ top: 40, right: 44, bottom: 54, left: 44 })
 /** No computador o cartão fica por cima do mapa, à esquerda; no celular, embaixo. */
 const folga = (): Folga =>
   matchMedia('(max-width: 820px)').matches
@@ -10,7 +16,16 @@ const folga = (): Folga =>
     : { top: 90, right: 90, bottom: 80, left: 430 }
 
 /** `ligado`: a seção chegou perto da tela; só então a biblioteca do mapa é baixada. */
-export function Mapa({ ligado, cena }: { ligado: boolean; cena: Cena }) {
+export function Mapa({
+  ligado,
+  compacto = false,
+  cena,
+}: {
+  ligado: boolean
+  /** o do popup: pequeno e sem botões */
+  compacto?: boolean
+  cena: Cena
+}) {
   const caixa = useRef<HTMLDivElement>(null)
   const [mapa, setMapa] = useState<MapaDoBusao | null>(null)
   const [falhou, setFalhou] = useState(false)
@@ -22,20 +37,23 @@ export function Mapa({ ligado, cena }: { ligado: boolean; cena: Cena }) {
     void import('./mapa-gl')
       .then(({ MapaDoBusao: Classe }) => {
         if (cancelado || !caixa.current) return
-        novo = new Classe(caixa.current, temaAtual(), folga)
+        novo = new Classe(caixa.current, temaAtual(), compacto ? folgaCompacta : folga, compacto)
         setMapa(novo)
       })
       // Sem WebGL ou sem rede: a página continua com os minutos.
       .catch(() => setFalhou(true))
-    const vigia = new MutationObserver(() => novo?.trocarTema(temaAtual()))
+    const aoTrocarTema = () => novo?.trocarTema(temaAtual())
+    const vigia = new MutationObserver(aoTrocarTema)
+    sistemaClaro.addEventListener('change', aoTrocarTema)
     vigia.observe(document.documentElement, { attributeFilter: ['data-tema'] })
     return () => {
       cancelado = true
       vigia.disconnect()
+      sistemaClaro.removeEventListener('change', aoTrocarTema)
       novo?.remover()
       setMapa(null)
     }
-  }, [ligado])
+  }, [ligado, compacto])
 
   useEffect(() => mapa?.mostrar(cena), [mapa, cena])
 
@@ -43,7 +61,7 @@ export function Mapa({ ligado, cena }: { ligado: boolean; cena: Cena }) {
     <>
       <div className="mapa-tela" ref={caixa} aria-hidden="true" inert={falhou} />
       {falhou && <p className="mapa-falhou">Não deu para abrir o mapa. Os minutos continuam aqui.</p>}
-      {mapa && (
+      {mapa && !compacto && (
         <div className="mapa-zoom">
           <button type="button" aria-label="Aproximar" onClick={() => mapa.aproximar(1)}>
             +
@@ -68,11 +86,45 @@ export function Mapa({ ligado, cena }: { ligado: boolean; cena: Cena }) {
           </button>
         </div>
       )}
-      <p className="mapa-fonte">
-        <a href="https://openfreemap.org">OpenFreeMap</a> ©{' '}
-        <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · dados{' '}
-        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
-      </p>
+      {mapa && <Fonte />}
     </>
+  )
+}
+
+/**
+ * O crédito que a licença das ruas exige. Pode recolher depois de 5 s, desde que o ⓘ fique no mapa:
+ * https://osmfoundation.org/wiki/Licence/Attribution_Guidelines
+ */
+function Fonte() {
+  const [aberta, setAberta] = useState(true)
+  useEffect(() => {
+    const id = setTimeout(() => setAberta(false), 5000)
+    return () => clearTimeout(id)
+  }, [])
+  return (
+    <div className={`mapa-fonte${aberta ? '' : ' recolhida'}`}>
+      <span>
+        ©{' '}
+        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">
+          OpenMapTiles
+        </a>{' '}
+        ©{' '}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+          OpenStreetMap
+        </a>
+      </span>
+      <button
+        type="button"
+        aria-label="Fonte do mapa"
+        aria-expanded={aberta}
+        onClick={() => setAberta(!aberta)}
+      >
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.75" stroke="currentColor" strokeWidth="1.35" />
+          <circle cx="9" cy="5.65" r="1" fill="currentColor" />
+          <path d="M9 8.4v4.15" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
+        </svg>
+      </button>
+    </div>
   )
 }

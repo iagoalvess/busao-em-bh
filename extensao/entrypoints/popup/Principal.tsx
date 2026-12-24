@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { ReactNode } from 'react'
 import type { UltimaConsulta } from '@/utils/armazenamento'
 import type { Chegada } from '@/utils/eta'
 import { formatarHora } from '@/utils/horario'
@@ -12,7 +12,7 @@ import {
   type Situacao,
 } from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
-import { Credito, Letreiro } from './componentes'
+import { Letreiro } from './componentes'
 
 /** Também na página (site/src/aovivo/Rastreador.tsx). */
 export const MENSAGENS: Record<Exclude<Situacao['tipo'], 'chegadas'>, { titulo: string; texto: string }> = {
@@ -41,6 +41,7 @@ export function Principal({
   consulta,
   consultando,
   agora,
+  mapa,
 }: {
   caminhadaMin: number
   ponto: Pick<Ponto, 'nome'> | undefined
@@ -48,73 +49,65 @@ export function Principal({
   consulta: UltimaConsulta | null
   consultando: boolean
   agora: number
+  mapa: ReactNode
 }) {
-  const situacao = consulta?.situacao ?? null
-  const chegadas = situacao?.tipo === 'chegadas' ? situacao.chegadas : null
-  const noite = situacao?.tipo === 'fora-de-operacao'
-  const foto = { '--foto': `url(/fotos/${noite ? 'noite' : 'dia'}.webp)` } as CSSProperties
-
+  const situacao = consulta?.situacao
   return (
     <>
-      <div className="pop-foto" style={foto}>
-        <i />
-        <div className="pop-onde">
-          <Letreiro numero={padrao?.linha ?? '?'} />
-          <span>
-            {ponto?.nome ?? 'Ponto não encontrado'}
-            {padrao && <small>sentido {padrao.destino}</small>}
-          </span>
-        </div>
-        <div>
-          {chegadas ? (
-            <Minutos chegadas={chegadas} />
-          ) : situacao && situacao.tipo !== 'chegadas' ? (
-            <>
-              <div className="pop-num texto">{MENSAGENS[situacao.tipo].titulo}</div>
-              <p>{MENSAGENS[situacao.tipo].texto}</p>
-            </>
-          ) : (
-            <div className="pop-num texto">{consultando ? 'Procurando o busão…' : '—'}</div>
-          )}
-        </div>
-        <Credito>
-          {noite ? 'Belo Horizonte ao anoitecer' : 'Praça da Savassi'} · Foto de Pedro Vilela / Ministério do
-          Turismo. Domínio público.
-        </Credito>
+      <div className="pop-onde">
+        <Letreiro numero={padrao?.linha ?? '?'} />
+        <span>
+          {ponto?.nome ?? 'Ponto não encontrado'}
+          {padrao && <small>sentido {padrao.destino}</small>}
+        </span>
       </div>
-      {consulta?.alvoSemSinal && (
-        <output className="pop-sumiu">{textoAlvoSemSinal(consulta.alvoSemSinal.segundos)}</output>
+      <div className="mapa">{mapa}</div>
+      {situacao?.tipo === 'chegadas' ? (
+        <>
+          <Tempos chegadas={situacao.chegadas} />
+          {consulta?.alvoSemSinal && (
+            <output className="pop-sumiu">{textoAlvoSemSinal(consulta.alvoSemSinal.segundos)}</output>
+          )}
+          <HoraDeSair chegadas={situacao.chegadas} caminhadaMin={caminhadaMin} agora={agora} />
+        </>
+      ) : situacao ? (
+        <div className="aviso">
+          {MENSAGENS[situacao.tipo].titulo}
+          <p>{MENSAGENS[situacao.tipo].texto}</p>
+        </div>
+      ) : (
+        <p className="aviso">{consultando ? 'Procurando o busão…' : '—'}</p>
       )}
-      {chegadas && <HoraDeSair chegadas={chegadas} caminhadaMin={caminhadaMin} agora={agora} />}
     </>
   )
 }
 
-function Minutos({ chegadas }: { chegadas: readonly Chegada[] }) {
-  // O ônibus parado no ponto final só fica em destaque se for o único (caso 2.1).
+/** O próximo em destaque e os seguintes ao lado, na mesma grade dos cartões de hora. */
+export function Tempos({ chegadas }: { chegadas: readonly Chegada[] }) {
   const proximo = chegadaDoBadge(chegadas)
   if (!proximo) return null
-  const seguintes = chegadas
-    .filter((c) => c !== proximo)
-    .map((c) => `${minutosAte(c.segundos)} min${c.situacao === 'no-terminal' ? ' ou mais' : ''}`)
-  const noPonto = proximo.situacao === 'no-ponto'
-  const depois =
-    seguintes.length > 0 ? `Depois, em ${seguintes.join(' e ')}.` : noPonto ? '' : 'É o único a caminho.'
-
+  const seguintes = chegadas.filter((c) => c !== proximo).map((c) => minutosAte(c.segundos))
+  const agora = proximo.segundos < 60 || proximo.situacao === 'no-ponto'
   return (
     <>
-      {noPonto || proximo.segundos < 60 ? (
-        <div className="pop-num agora">Agora</div>
-      ) : (
-        <div className="pop-num">
-          {minutosAte(proximo.segundos)} <small>min</small>
+      <div className="tempos">
+        <div className={`pop-num${agora ? ' agora' : ''}`}>
+          {agora ? (
+            'Agora'
+          ) : (
+            <>
+              {minutosAte(proximo.segundos)} <small>min</small>
+            </>
+          )}
         </div>
+        <div className="depois">
+          <small>Depois</small>
+          <b>{seguintes.length > 0 ? `${seguintes.join(' e ')} min` : 'só este'}</b>
+        </div>
+      </div>
+      {proximo.situacao === 'no-terminal' && (
+        <p className="tempos-nota">Ou mais: ele ainda não saiu do ponto final.</p>
       )}
-      <p>
-        {proximo.situacao === 'no-terminal'
-          ? 'Ou mais: ele ainda não saiu do ponto final.'
-          : `${noPonto ? 'Ele está no ponto. ' : ''}${depois}`}
-      </p>
     </>
   )
 }
