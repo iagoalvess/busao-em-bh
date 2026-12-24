@@ -90,6 +90,25 @@ export function App() {
             <p className="sob">A chegada é uma estimativa. Trânsito e semáforo podem mudar a conta.</p>
           </section>
 
+          <section className="bloco" id="computador">
+            <div className="pc">
+              <div className="pc-texto">
+                <h2>Passa o dia no computador?</h2>
+                <p>Deixe o Busão no alto da tela. Ele conta os minutos enquanto você faz outra coisa.</p>
+                <a className="abrir" href={LOJA} target="_blank" rel="noopener noreferrer">
+                  <Icone tamanho={32} />
+                  Instalar de graça
+                </a>
+                {/* Tirar a segunda frase quando a 3.3.0, com o nome novo, estiver na loja. */}
+                <small className="so-pc">
+                  Para Google Chrome e Microsoft Edge. Na loja, ainda se chama "Uai, cadê o busão?".
+                </small>
+                <small className="so-cel">Para instalar, abra esta página no computador.</small>
+              </div>
+              <Janelinha />
+            </div>
+          </section>
+
           <section className="bloco duo">
             <div className="projeto">
               <picture>
@@ -111,25 +130,6 @@ export function App() {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section className="bloco" id="computador">
-            <div className="pc">
-              <div className="pc-texto">
-                <h2>Passa o dia no computador?</h2>
-                <p>Deixe o Busão no alto da tela. Ele conta os minutos enquanto você faz outra coisa.</p>
-                <a className="abrir" href={LOJA} target="_blank" rel="noopener noreferrer">
-                  <Icone tamanho={32} />
-                  Instalar de graça
-                </a>
-                {/* Tirar a segunda frase quando a 3.3.0, com o nome novo, estiver na loja. */}
-                <small className="so-pc">
-                  Para Google Chrome e Microsoft Edge. Na loja, ainda se chama "Uai, cadê o busão?".
-                </small>
-                <small className="so-cel">Para instalar, abra esta página no computador.</small>
-              </div>
-              <Janelinha />
-            </div>
           </section>
 
           <section className="bloco" id="perguntas">

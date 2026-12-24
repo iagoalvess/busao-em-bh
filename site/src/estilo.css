@@ -545,7 +545,16 @@ details p {
     padding-bottom: 24px;
   }
   main:not(.pop) {
+    display: flex;
+    flex-direction: column;
     padding: 0 12px;
+  }
+  /* No celular não dá para instalar: o convite do computador fica no fim. */
+  #computador {
+    order: 1;
+  }
+  #perguntas {
+    order: 2;
   }
   .artigo {
     padding: 24px 12px;
