@@ -30,14 +30,12 @@ export function Principal({
   ponto,
   padrao,
   consulta,
-  consultando,
   agora,
   mapa,
 }: {
   ponto: Pick<Ponto, 'nome'> | undefined
   padrao: Pick<Padrao, 'linha' | 'destino'> | undefined
   consulta: UltimaConsulta | null
-  consultando: boolean
   agora: number
   mapa: ReactNode
 }) {
@@ -65,7 +63,7 @@ export function Principal({
           <p>{MENSAGENS[situacao.tipo].texto}</p>
         </div>
       ) : (
-        <p className="aviso">{consultando ? 'Procurando o busão…' : '—'}</p>
+        <p className="aviso">Procurando o busão…</p>
       )}
     </>
   )

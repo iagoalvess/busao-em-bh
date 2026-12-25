@@ -144,7 +144,6 @@ export function Demonstracao() {
                 ponto={ponto}
                 padrao={padrao}
                 consulta={consulta}
-                consultando={false}
                 agora={relogio.agora}
                 mapa={<MapaDeExemplo minutos={relogio.minutos} agora={relogio.agora} />}
               />

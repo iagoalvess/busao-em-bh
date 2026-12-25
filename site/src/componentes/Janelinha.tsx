@@ -95,7 +95,6 @@ export function Janelinha() {
             ponto={{ nome: 'Avenida Amazonas 1518' }}
             padrao={{ linha: '9202', destino: 'Pompéia' }}
             consulta={consulta}
-            consultando={false}
             agora={relogio.agora}
             mapa={<MapaDeExemplo minutos={relogio.minutos} agora={relogio.agora} />}
           />

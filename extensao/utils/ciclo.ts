@@ -83,8 +83,15 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
       )
     : await buscarFeed({ nl, sv: [1, 2] }, agora)
   const passo = passoDoCiclo({ memoria, totais, manual }, alvos, feed, agora)
-  // Resposta parcial: nada muda (nem badge, nem memória).
-  if (passo.descartado || !passo.situacao) return ultimaConsulta.getValue()
+  // Resposta parcial: nada muda (nem badge, nem memória). Sem consulta anterior, o popup avisa que não
+  // deu e que tenta de novo, em vez de ficar sem resposta.
+  if (passo.descartado || !passo.situacao)
+    return (
+      (await ultimaConsulta.getValue()) ?? {
+        instante: agora,
+        situacao: { tipo: 'fora-do-ar', detalhe: 'Resposta parcial do feed' },
+      }
+    )
 
   const alvo = passo.estado.manual.alvo
   const consulta: UltimaConsulta = {

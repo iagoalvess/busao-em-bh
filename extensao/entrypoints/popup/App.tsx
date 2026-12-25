@@ -21,7 +21,6 @@ export function App() {
   const [dados, setDados] = useState<ResultadoDados | null>(null)
   const [config, setConfig] = useState<Configuracao | null | undefined>(undefined)
   const [consulta, setConsulta] = useState<UltimaConsulta | null>(null)
-  const [consultando, setConsultando] = useState(false)
   const [tela, setTela] = useState<Tela>('principal')
   const [agora, setAgora] = useState(() => Date.now())
 
@@ -35,13 +34,11 @@ export function App() {
   }, [])
 
   const consultar = useCallback(async () => {
-    setConsultando(true)
     try {
       const nova = await executarCiclo()
       if (nova) setConsulta(nova)
     } finally {
       setAgora(Date.now())
-      setConsultando(false)
     }
   }, [])
 
@@ -103,7 +100,6 @@ export function App() {
         ponto={ponto}
         padrao={padrao}
         consulta={consulta}
-        consultando={consultando}
         agora={agora}
         mapa={<MapaDoPonto ponto={ponto} padroes={padroes} onibus={consulta?.onibus ?? SEM_ONIBUS} />}
       />
