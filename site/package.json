@@ -7,7 +7,7 @@
   "scripts": {
     "dados": "node ../dados/src/site.ts",
     "dev": "npm run dados && vite",
-    "build": "npm run dados && vite build",
+    "build": "npm run dados && vite build && node pronto.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

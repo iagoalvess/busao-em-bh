@@ -48,12 +48,13 @@ function salvarTema(tema: Tema) {
 export function Menu({ ref }: { ref: Ref<MenuAberto> }) {
   const dialogo = useRef<HTMLDialogElement>(null)
   const [tela, setTela] = useState<Tela>('links')
-  const [tema, setTema] = useState(temaSalvo)
+  const [tema, setTema] = useState<Tema>('auto')
   const fechar = () => dialogo.current?.close()
 
   useImperativeHandle(ref, () => ({
     abrir: (nova) => {
       setTela(nova)
+      setTema(temaSalvo())
       dialogo.current?.showModal()
       // No ✕, senão o anel de foco parece um segundo tema ativo.
       dialogo.current?.querySelector<HTMLElement>('.menu-x')?.focus()

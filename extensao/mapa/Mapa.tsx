@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { Tema } from './estilo-mapa'
 import type { Cena, Folga, MapaDoBusao } from './mapa-gl'
 
-const sistemaClaro = matchMedia('(prefers-color-scheme: light)')
+// Função, não constante: o build do site roda este arquivo no Node para deixar o texto pronto no HTML.
+const sistemaClaro = () => matchMedia('(prefers-color-scheme: light)')
 /** O tema escolhido na página ou, na extensão, o do sistema. */
 const temaAtual = (): Tema => {
   const tema = document.documentElement.dataset.tema
-  return (tema ? tema === 'claro' : sistemaClaro.matches) ? 'claro' : 'escuro'
+  return (tema ? tema === 'claro' : sistemaClaro().matches) ? 'claro' : 'escuro'
 }
 const folgaCompacta = (): Folga => ({ top: 40, right: 44, bottom: 54, left: 44 })
 /** No computador o cartão fica por cima do mapa, à esquerda; no celular, embaixo. */
@@ -43,13 +44,14 @@ export function Mapa({
       // Sem WebGL ou sem rede: a página continua com os minutos.
       .catch(() => setFalhou(true))
     const aoTrocarTema = () => novo?.trocarTema(temaAtual())
+    const sistema = sistemaClaro()
     const vigia = new MutationObserver(aoTrocarTema)
-    sistemaClaro.addEventListener('change', aoTrocarTema)
+    sistema.addEventListener('change', aoTrocarTema)
     vigia.observe(document.documentElement, { attributeFilter: ['data-tema'] })
     return () => {
       cancelado = true
       vigia.disconnect()
-      sistemaClaro.removeEventListener('change', aoTrocarTema)
+      sistema.removeEventListener('change', aoTrocarTema)
       novo?.remover()
       setMapa(null)
     }
